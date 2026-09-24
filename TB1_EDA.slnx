@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="TB1_EDA.vcxproj" Id="fd7b84bf-f46d-4f33-8d3d-4467979a0dce" />
+</Solution>
