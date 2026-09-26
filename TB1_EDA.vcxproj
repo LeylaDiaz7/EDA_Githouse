@@ -141,6 +141,12 @@
   <ItemGroup>
     <ClCompile Include="TB1_EDA.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Desarrollador.h" />
+    <ClInclude Include="Entidad.h" />
+    <ClInclude Include="Etiqueta.h" />
+    <ClInclude Include="Usuario.h" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
