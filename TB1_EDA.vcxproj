@@ -153,7 +153,10 @@
     <ClInclude Include="ListaSimple.h" />
     <ClInclude Include="Nodo.h" />
     <ClInclude Include="NodoDoble.h" />
+    <ClInclude Include="Notificacion.h" />
     <ClInclude Include="Pila.h" />
+    <ClInclude Include="PullRequest.h" />
+    <ClInclude Include="Rama.h" />
     <ClInclude Include="Revisor.h" />
     <ClInclude Include="Usuario.h" />
   </ItemGroup>

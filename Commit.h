@@ -12,21 +12,8 @@ private:
 	string archivosModificados;
 
 public:
-	Commit() {
-		this->hash = "";
-		this->mensaje = "";
-		this->fecha = "";
-		this->archivosModificados = "";
-	}
-
-	Commit(string hash, string mensaje, Usuario autor, string fecha, string archivosModificados) {
-		this->hash = hash;
-		this->mensaje = mensaje;
-		this->autor = autor;
-		this->fecha = fecha;
-		this->archivosModificados = archivosModificados;
-	}
-
+	Commit();
+	Commit(string hash, string mensaje, Usuario autor, string fecha, string archivosModificados);
 	~Commit() {}
 
 	string getHash();
@@ -39,17 +26,23 @@ public:
 	void setAutor(Usuario autor);
 	void setFecha(string fecha);
 	void setArchivosModificados(string archivos);
-	void toString() {
-		cout << " # Commit # " << endl;
-		cout << "Hash: " << hash << endl;
-		cout << "Mensaje: " << mensaje << endl;
-		cout << "Autor: " << autor.getNombre() << endl;
-		cout << "Fecha: " << fecha << endl;
-		cout << "Archivos modificados: " << archivosModificados << endl;
-	}
+	string toString();
 };
 
+Commit::Commit() {
+	this->hash = "";
+	this->mensaje = "";
+	this->fecha = "";
+	this->archivosModificados = "";
+}
 
+Commit::Commit(string hash, string mensaje, Usuario autor, string fecha, string archivosModificados) {
+	this->hash = hash;
+	this->mensaje = mensaje;
+	this->autor = autor;
+	this->fecha = fecha;
+	this->archivosModificados = archivosModificados;
+}
 string Commit::getHash() { 
 	return hash; 
 }
@@ -79,4 +72,11 @@ void Commit::setFecha(string fecha) {
 }
 void Commit::setArchivosModificados(string archivos) {
 	this->archivosModificados = archivos;
+}
+string Commit::toString() {
+	return "Commit [Hash: " + hash +
+		", Mensaje: " + mensaje +
+		", Autor: " + autor.getNombre() +
+		", Fecha: " + fecha +
+		", Archivos: " + archivosModificados + "]";
 }
