@@ -144,13 +144,16 @@
   <ItemGroup>
     <ClInclude Include="Administrador.h" />
     <ClInclude Include="Cola.h" />
+    <ClInclude Include="Commit.h" />
     <ClInclude Include="Desarrollador.h" />
     <ClInclude Include="Entidad.h" />
     <ClInclude Include="Etiqueta.h" />
+    <ClInclude Include="GestorRepositorio.h" />
     <ClInclude Include="ListaDoble.h" />
     <ClInclude Include="ListaSimple.h" />
     <ClInclude Include="Nodo.h" />
     <ClInclude Include="NodoDoble.h" />
+    <ClInclude Include="Pila.h" />
     <ClInclude Include="Revisor.h" />
     <ClInclude Include="Usuario.h" />
   </ItemGroup>

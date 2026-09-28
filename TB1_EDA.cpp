@@ -1,9 +1,10 @@
-// TB1_EDA.cpp : Este archivo contiene la función "main". La ejecución del programa comienza y termina ahí.
-//
 #include <iostream>
+#include "GestorRepositorio.h"
 
 int main()
 {
+    GestorRepositorio gestor;
+    gestor.ejecutar();
 
-    std::cout << "Hello World!\n";
+    return 0;
 }
