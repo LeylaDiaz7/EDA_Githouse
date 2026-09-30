@@ -3,31 +3,30 @@
 #include "Nodo.h"
 
 using namespace std;
-typedef unsigned int uint;
 
 template<typename T>
 class Pila {
-	private:
-		Nodo<T>* tope;
-		uint longitud;
+private:
+	Nodo<T>* tope;
+	int longitud;
 
-	public:
-		Pila() {
-			this->tope = nullptr;
-			this->longitud = 0;
-		}
+public:
+	Pila() {
+		this->tope = nullptr;
+		this->longitud = 0;
+	}
 
-		void push(T v);
-		void pop();
-		T peek();
-		bool estaVacia();
-		int getLongitud();
+	void push(T v);
+	void pop();
+	T peek();
+	bool estaVacia();
+	int getLongitud();
 };
 
 template<class T>
 void Pila<T>::push(T valor) {
 	Nodo<T>* nuevo = new Nodo<T>(valor);
-	nuevo->siguiente = tope;
+	nuevo->setSiguiente(tope);
 	tope = nuevo;
 	longitud++;
 }
@@ -37,14 +36,14 @@ void Pila<T>::pop() {
 	if (estaVacia()) return;
 
 	Nodo<T>* temp = tope;
-	tope = tope->siguiente;
+	tope = tope->getSiguiente();
 	delete temp;
 	longitud--;
 }
 
 template<class T>
 T Pila<T>::peek() {
-	return tope ? tope->dato : T();
+	return tope ? tope->getDato() : T();
 }
 
 template<class T>
@@ -57,7 +56,7 @@ int Pila<T>::getLongitud() {
 	return longitud;
 }
 
-/* 
+/*
 * contarCommitsConPalabra(string p)
 * obtenerUltimoCommitPorAutor(string aut)
 * invertirPila()

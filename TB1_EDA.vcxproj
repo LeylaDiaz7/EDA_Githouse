@@ -158,6 +158,7 @@
     <ClInclude Include="Pila.h" />
     <ClInclude Include="PullRequest.h" />
     <ClInclude Include="Rama.h" />
+    <ClInclude Include="Repositorio.h" />
     <ClInclude Include="Revisor.h" />
     <ClInclude Include="Usuario.h" />
   </ItemGroup>

@@ -1,82 +1,41 @@
 #pragma once
 #include <iostream>
-#include "Usuario.h"
+#include <string>
+#include "Entidad.h" 
 
-class Commit
-{
+using namespace std;
+
+class Commit : public Entidad {
 private:
-	string hash;
-	string mensaje;
-	Usuario autor;
-	string fecha;
-	string archivosModificados;
+    string hash;
+    string mensaje;
+    string fecha;
+    string archivosModificados;
 
 public:
-	Commit();
-	Commit(string hash, string mensaje, Usuario autor, string fecha, string archivosModificados);
-	~Commit() {}
+    Commit() : Entidad() {
+        this->hash = "";
+        this->mensaje = "";
+        this->fecha = "";
+        this->archivosModificados = "";
+    }
 
-	string getHash();
-	string getMensaje();
-	Usuario getAutor();
-	string getFecha();
-	string getArchivosModificados();
-	void setHash(string hash);
-	void setMensaje(string mensaje);
-	void setAutor(Usuario autor);
-	void setFecha(string fecha);
-	void setArchivosModificados(string archivos);
-	string toString();
+    Commit(int id, string fechaCreacion, string hash, string mensaje, string fecha, string archivosModificados)
+        : Entidad(id, fechaCreacion) {
+        this->hash = hash;
+        this->mensaje = mensaje;
+        this->fecha = fecha;
+        this->archivosModificados = archivosModificados;
+    }
+    string getHash() { return hash; }
+    string getMensaje() { return mensaje; }
+    string getFecha() { return fecha; }
+    string getArchivosModificados() { return archivosModificados; }
+    void setHash(string h) { hash = h; }
+    void setMensaje(string m) { mensaje = m; }
+    void setFecha(string f) { fecha = f; }
+    void setArchivosModificados(string a) { archivosModificados = a; }
+    string toString() override {
+        return "Commit [ID: " + to_string(getIdEntidad()) + " | Hash: " + hash + "] - " + mensaje + " (" + fecha + ") | Archivos: " + archivosModificados;
+    }
 };
-
-Commit::Commit() {
-	this->hash = "";
-	this->mensaje = "";
-	this->fecha = "";
-	this->archivosModificados = "";
-}
-
-Commit::Commit(string hash, string mensaje, Usuario autor, string fecha, string archivosModificados) {
-	this->hash = hash;
-	this->mensaje = mensaje;
-	this->autor = autor;
-	this->fecha = fecha;
-	this->archivosModificados = archivosModificados;
-}
-string Commit::getHash() { 
-	return hash; 
-}
-string Commit::getMensaje() { 
-	return mensaje;
-}
-Usuario Commit::getAutor() {
-	return autor;
-}
-string Commit::getFecha() { 
-	return fecha;
-}
-string Commit::getArchivosModificados() {
-	return archivosModificados;
-}
-void Commit::setHash(string hash) { 
-	this->hash = hash; 
-}
-void Commit::setMensaje(string mensaje) { 
-	this->mensaje = mensaje; 
-}
-void Commit::setAutor(Usuario autor) { 
-	this->autor = autor; 
-}
-void Commit::setFecha(string fecha) { 
-	this->fecha = fecha;
-}
-void Commit::setArchivosModificados(string archivos) {
-	this->archivosModificados = archivos;
-}
-string Commit::toString() {
-	return "Commit [Hash: " + hash +
-		", Mensaje: " + mensaje +
-		", Autor: " + autor.getNombre() +
-		", Fecha: " + fecha +
-		", Archivos: " + archivosModificados + "]";
-}
