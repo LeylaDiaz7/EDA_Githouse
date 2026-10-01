@@ -57,6 +57,8 @@ public:
     void agregarNotificacion(Notificacion* n);
     void listarIssues();
     void listarCommits();
+    void listarPullRequests();
+    void ordenarPullRequestsPorPrioridad();
 };
 
 Usuario* Repositorio::getDueno() {
@@ -93,6 +95,22 @@ void Repositorio::agregarPullRequest(PullRequest* pr) {
 void Repositorio::agregarNotificacion(Notificacion* n) {
     notificaciones->enqueue(n);
     cout << "Notificacion encolada.\n";
+}
+
+void Repositorio::ordenarPullRequestsPorPrioridad() {
+    pullRequests->heapSort([](PullRequest* a, PullRequest* b) -> bool {
+        return a->getPrioridad() < b->getPrioridad();
+        });
+    cout << "Los Pull Requests han sido ordenados por prioridad (HeapSort aplicado).\n";
+}
+
+void Repositorio::listarPullRequests() {
+    cout << "\n--- LISTA DE PULL REQUESTS ---\n";
+    if (pullRequests->getTamanio() == 0) {
+        cout << "No hay Pull Requests registrados.\n";
+        return;
+    }
+    pullRequests->recorrerHaciaAdelante();
 }
 
 void Repositorio::listarIssues() {

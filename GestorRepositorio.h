@@ -13,12 +13,12 @@ private:
 
     void menuIssues();
     void menuCommits();
+    void menuPullRequests();
     void menuNotificaciones();
 
 public:
     GestorRepositorio() {
         Usuario* admin = new Usuario(1, "29/09/2026", "admin_root", "admin@empresa.com", "Administrador Principal", "29/09/2026");
-
         repo = new Repositorio(100, "29/09/2026", 1, "Proyecto_EDA", "Repositorio Central", true, admin);
     }
 
@@ -85,8 +85,7 @@ void GestorRepositorio::ejecutar() {
             menuCommits();
             break;
         case 3:
-            cout << "\n>> Modulo de Pull Requests (En construccion por el equipo)...\n";
-            system("pause");
+            menuPullRequests();
             break;
         case 4:
             menuNotificaciones();
@@ -114,8 +113,7 @@ void GestorRepositorio::menuIssues() {
     int opc = -1;
     do {
         system("cls");
-
-		mostrarTituloSubmenu("GESTION DE ISSUES");
+        mostrarTituloSubmenu("GESTION DE ISSUES");
         cout << endl;
         cout << "\t1. Reportar nuevo Issue\n";
         cout << "\t2. Ver todos los Issues\n";
@@ -153,7 +151,6 @@ void GestorRepositorio::menuCommits() {
     int opc = -1;
     do {
         system("cls");
-
         mostrarTituloSubmenu("GESTION DE COMMITS (PILA)");
         cout << endl;
         cout << "\t1. Hacer un nuevo Commit (Push)\n";
@@ -162,7 +159,7 @@ void GestorRepositorio::menuCommits() {
         cout << "\t4. Ver historial completo de Commits\n";
         cout << "\t5. Invertir el orden de la Pila\n";
         cout << "\t6. Contar commits con una palabra\n";
-        cout << "\t7. Listar cmomits del autor\n";
+        cout << "\t7. Listar commits del autor\n";
         cout << "\t0. Volver\n";
         cout << endl;
         cout << " Opcion: ";
@@ -178,7 +175,6 @@ void GestorRepositorio::menuCommits() {
             getline(cin, archivos);
 
             Commit* c = new Commit(1, "29/09/2026", "", msg, repo->getDueno(), nullptr, archivos);
-
             repo->agregarCommit(c);
             cout << "\n>>> Hash generado: " << c->getHash() << endl;
             system("pause");
@@ -211,7 +207,7 @@ void GestorRepositorio::menuCommits() {
             break;
         case 5:
             repo->getCommits()->invertir();
-            cout << "\n Pila invertida correctamente. ;D \n";
+            cout << "\n Pila invertida correctamente.\n";
             system("pause");
             break;
         case 6: {
@@ -234,12 +230,57 @@ void GestorRepositorio::menuCommits() {
     } while (opc != 0);
 }
 
+void GestorRepositorio::menuPullRequests() {
+    int opc = -1;
+    do {
+        system("cls");
+        mostrarTituloSubmenu("GESTION DE PULL REQUESTS");
+        cout << endl;
+        cout << "\t1. Crear Pull Request\n";
+        cout << "\t2. Ver todos los Pull Requests\n";
+        cout << "\t3. Ordenar PRs por Prioridad (HeapSort)\n";
+        cout << "\t0. Volver\n";
+        cout << endl;
+        cout << " Opcion: ";
+        cin >> opc;
+
+        if (opc == 1) {
+            string titulo, ramaOrigen, ramaDestino;
+            int prioridad;
+
+            cout << "Titulo del PR: ";
+            cin.ignore();
+            getline(cin, titulo);
+            cout << "Rama origen: ";
+            getline(cin, ramaOrigen);
+            cout << "Rama destino: ";
+            getline(cin, ramaDestino);
+            cout << "Prioridad (3-Alta, 2-Media, 1-Baja): ";
+            cin >> prioridad;
+
+            Usuario* autor = repo->getDueno();
+            Usuario* revisor = repo->getDueno();
+
+            PullRequest* pr = new PullRequest(1, "29/09/2026", titulo, ramaOrigen, ramaDestino, "abierto", prioridad, *autor, *revisor);
+            repo->agregarPullRequest(pr);
+            system("pause");
+        }
+        else if (opc == 2) {
+            repo->listarPullRequests();
+            system("pause");
+        }
+        else if (opc == 3) {
+            repo->ordenarPullRequestsPorPrioridad();
+            system("pause");
+        }
+    } while (opc != 0);
+}
+
 void GestorRepositorio::menuNotificaciones() {
     int opc = -1;
     do {
         system("cls");
-
-		mostrarTituloSubmenu("GESTION DE NOTIFICACIONES (COLA)");
+        mostrarTituloSubmenu("GESTION DE NOTIFICACIONES (COLA)");
         cout << endl;
         cout << "\t1. Generar notificacion de prueba (Enqueue)\n";
         cout << "\t2. Leer y borrar notificacion mas antigua (Dequeue)\n";
@@ -258,11 +299,10 @@ void GestorRepositorio::menuNotificaciones() {
         }
     } while (opc != 0);
 }
-
 void GestorRepositorio::cargarDatosDePrueba() {
     Usuario* u1 = new Usuario(2, "29/09/2026", "vicky", "v@mail.com", "Vicky Santos", "29/09/2026");
     Usuario* u2 = new Usuario(3, "29/09/2026", "bruno", "m@mail.com", "Bruno Santos", "29/09/2026");
-    Usuario* u3 = repo->getDueno();  // admin_root
+    Usuario* u3 = repo->getDueno();
 
     repo->agregarCommit(new Commit(1, "29/09/2026", "", "feat: login de usuario", u3, nullptr, "login.cpp"));
     repo->agregarCommit(new Commit(2, "29/09/2026", "", "fix: corregir bug de sesion", u1, nullptr, "session.cpp"));
