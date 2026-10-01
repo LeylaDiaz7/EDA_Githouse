@@ -11,6 +11,7 @@ private:
 
     void menuIssues();
     void menuCommits();
+    void menuPullRequests();
     void menuNotificaciones();
 
 public:
@@ -80,8 +81,7 @@ void GestorRepositorio::ejecutar() {
             menuCommits();
             break;
         case 3:
-            cout << "\n>> Modulo de Pull Requests (En construccion por el equipo)...\n";
-            system("pause");
+            menuPullRequests();
             break;
         case 4:
             menuNotificaciones();
@@ -149,6 +149,7 @@ void GestorRepositorio::menuCommits() {
         cout << "1. Hacer un nuevo Commit (Push)\n";
         cout << "2. Deshacer ultimo Commit (Pop)\n";
         cout << "3. Ver historial de Commits\n";
+        cout << "4. Invertir historial (Recursividad)\n";
         cout << "0. Volver\n";
         cout << "Opcion: ";
         cin >> opc;
@@ -173,6 +174,54 @@ void GestorRepositorio::menuCommits() {
         }
         else if (opc == 3) {
             repo->listarCommits();
+            system("pause");
+        }
+        else if (opc == 4) {
+            repo->invertirHistorialCommits();
+            system("pause");
+        }
+    } while (opc != 0);
+}
+
+void GestorRepositorio::menuPullRequests() {
+    int opc = -1;
+    do {
+        system("cls");
+        cout << "\n--- GESTION DE PULL REQUESTS (LISTA DOBLE) ---\n";
+        cout << "1. Crear Pull Request\n";
+        cout << "2. Ver todos los Pull Requests\n";
+        cout << "3. Ordenar PRs por Prioridad (HeapSort)\n";
+        cout << "0. Volver\n";
+        cout << "Opcion: ";
+        cin >> opc;
+
+        if (opc == 1) {
+            string titulo, ramaOrigen, ramaDestino;
+            int prioridad;
+
+            cout << "Titulo del PR: ";
+            cin.ignore();
+            getline(cin, titulo);
+            cout << "Rama origen: ";
+            getline(cin, ramaOrigen);
+            cout << "Rama destino: ";
+            getline(cin, ramaDestino);
+            cout << "Prioridad (3-Alta, 2-Media, 1-Baja): ";
+            cin >> prioridad;
+
+            Usuario autor(1, "29/09/2026", "dev_user", "dev@upc.edu.pe", "Desarrollador", "29/09/2026");
+            Usuario revisor(2, "29/09/2026", "rev_user", "rev@upc.edu.pe", "Revisor", "29/09/2026");
+
+            PullRequest* pr = new PullRequest(1, "29/09/2026", titulo, ramaOrigen, ramaDestino, "abierto", prioridad, autor, revisor);
+            repo->agregarPullRequest(pr);
+            system("pause");
+        }
+        else if (opc == 2) {
+            repo->listarPullRequests();
+            system("pause");
+        }
+        else if (opc == 3) {
+            repo->ordenarPullRequestsPorPrioridad();
             system("pause");
         }
     } while (opc != 0);
