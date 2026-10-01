@@ -36,6 +36,10 @@ public:
         return this->email;
     }
 
+	string getUsername() {
+		return this->username;
+	}
+
     void setNombre(string nombreCompleto) {
         this->nombreCompleto = nombreCompleto;
     }
