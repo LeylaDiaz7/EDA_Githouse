@@ -12,6 +12,7 @@ class Pila {
 private:
     Nodo<T>* tope;
     int longitud;
+    void insertarEnFondo(T dato);
 
 public:
     Pila() {
@@ -93,17 +94,30 @@ T Pila<T>::buscarSi(function<bool(T)> condicion) {
     }
     return T();
 }
+
+// --- MÉTODO RECURSIVO PRINCIPAL (RÚBRICA) ---
 template<class T>
 void Pila<T>::invertir() {
-    Nodo<T>* anterior = nullptr;
-    Nodo<T>* actual = tope;
-    while (actual != nullptr) {
-        Nodo<T>* siguiente = actual->getSiguiente();
-        actual->setSiguiente(anterior);
-        anterior = actual;
-        actual = siguiente;
+    if (!estaVacia()) {
+        T datoTope = peek();
+        pop();
+        invertir(); // Llamada recursiva
+        insertarEnFondo(datoTope);
     }
-    tope = anterior;
+}
+
+// --- MÉTODO RECURSIVO AUXILIAR (RÚBRICA) ---
+template<class T>
+void Pila<T>::insertarEnFondo(T dato) {
+    if (estaVacia()) {
+        push(dato);
+    }
+    else {
+        T datoTope = peek();
+        pop();
+        insertarEnFondo(dato); // Llamada recursiva
+        push(datoTope);
+    }
 }
 
 template<class T>
