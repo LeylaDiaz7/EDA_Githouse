@@ -6,10 +6,7 @@
 int main()
 {
     srand(time(0));
-
     GestorRepositorio gestor;
-    gestor.cargarDatosDePrueba();
     gestor.ejecutar();
-
     return 0;
 }

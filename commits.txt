@@ -1,0 +1,2 @@
+1;29/09/2026;394032d;Refactorizacion de codigo empleando Poo;Gestor;admin_root
+1;29/09/2026;7ac4035;;;admin_root

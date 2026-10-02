@@ -3,6 +3,7 @@
 #include <string>
 #include "Repositorio.h"
 #include "Utils.h"
+#include "GestorArchivos.h"
 
 using namespace Utils;
 using namespace std;
@@ -20,6 +21,8 @@ public:
     GestorRepositorio() {
         Usuario* admin = new Usuario(1, "29/09/2026", "admin_root", "admin@empresa.com", "Administrador Principal", "29/09/2026");
         repo = new Repositorio(100, "29/09/2026", 1, "Proyecto_EDA", "Repositorio Central", true, admin);
+
+        GestorArchivos::cargarDatos(repo);
     }
 
     ~GestorRepositorio() {
@@ -35,14 +38,14 @@ public:
 void GestorRepositorio::mostrarLogo() {
     cout << "\n";
     cout << "\t" << "  " << string(82, '=') << endl;
-    cout << "\t" << "||      /$$$$$$  /$$   /$$     /$$   /$$                                            ||" << endl;
-    cout << "\t" << "||     /$$__  $$|__/  | $$    | $$  | $$                                            ||" << endl;
-    cout << "\t" << "||    | $$  \\__/ /$$ /$$$$$$  | $$  | $$  /$$$$$$  /$$   /$$  /$$$$$$$  /$$$$$$     ||" << endl;
-    cout << "\t" << "||    | $$ /$$$$| $$|_  $$_/  | $$$$$$$$ /$$__  $$| $$  | $$ /$$_____/ /$$__  $$    ||" << endl;
-    cout << "\t" << "||    | $$|_  $$| $$  | $$    | $$__  $$| $$  \\ $$| $$  | $$|  $$$$$$ | $$$$$$$$    ||" << endl;
-    cout << "\t" << "||    | $$  \\ $$| $$  | $$ /$$| $$  | $$| $$  | $$| $$  | $$ \\____  $$| $$_____/    ||" << endl;
-    cout << "\t" << "||    |  $$$$$$/| $$  |  $$$$/| $$  | $$|  $$$$$$/|  $$$$$$/ /$$$$$$$/|  $$$$$$$    ||" << endl;
-    cout << "\t" << "||     \\______/ |__/   \\___/  |__/  |__/ \\______/  \\______/ |_______/  \\_______/    ||" << endl;
+    cout << "\t" << "||      /$$$$$$  /$$   /$$     /$$   /$$                                          ||" << endl;
+    cout << "\t" << "||     /$$__  $$|__/  | $$    | $$  | $$                                          ||" << endl;
+    cout << "\t" << "||    | $$  \\__/ /$$ /$$$$$$  | $$  | $$  /$$$$$$  /$$   /$$  /$$$$$$$  /$$$$$$   ||" << endl;
+    cout << "\t" << "||    | $$ /$$$$| $$|_  $$_/  | $$$$$$$$ /$$__  $$| $$  | $$ /$$_____/ /$$__  $$  ||" << endl;
+    cout << "\t" << "||    | $$|_  $$| $$  | $$    | $$__  $$| $$  \\ $$| $$  | $$|  $$$$$$ | $$$$$$$$  ||" << endl;
+    cout << "\t" << "||    | $$  \\ $$| $$  | $$ /$$| $$  | $$| $$  | $$| $$  | $$ \\____  $$| $$_____/  ||" << endl;
+    cout << "\t" << "||    |  $$$$$$/| $$  |  $$$$/| $$  | $$|  $$$$$$/|  $$$$$$/ /$$$$$$$/|  $$$$$$$  ||" << endl;
+    cout << "\t" << "||     \\______/ |__/   \\___/  |__/  |__/ \\______/  \\______/ |_______/  \\_______/  ||" << endl;
     cout << "\t" << "  " << string(82, '=') << endl;
 }
 
@@ -55,7 +58,7 @@ void GestorRepositorio::mostrarMenuGeneral() {
     cout << "\t 3. Gestion de Pull Requests " << endl;
     cout << "\t 4. Gestion de Notificaciones " << endl;
     cout << "\t 5. Gestion de Ramas " << endl;
-    cout << "\t 6. Persistencia (Archivos) " << endl;
+    cout << "\t 6. Guardar Datos (Persistencia) " << endl;
     cout << "\t 0. Salir del sistema " << endl;
     cout << endl;
     cout << string(10, ' ') << " Ingrese una opcion: ";
@@ -95,7 +98,7 @@ void GestorRepositorio::ejecutar() {
             system("pause");
             break;
         case 6:
-            cout << "\n>> Guardando datos en archivos .txt y .bin...\n";
+            GestorArchivos::guardarDatos(repo);
             system("pause");
             break;
         case 0:
@@ -157,7 +160,7 @@ void GestorRepositorio::menuCommits() {
         cout << "\t2. Deshacer ultimo Commit (Pop)\n";
         cout << "\t3. Ver commit mas reciente (Peek)\n";
         cout << "\t4. Ver historial completo de Commits\n";
-        cout << "\t5. Invertir el orden de la Pila\n";
+        cout << "\t5. Invertir el orden de la Pila (Recursivo)\n";
         cout << "\t6. Contar commits con una palabra\n";
         cout << "\t7. Listar commits del autor\n";
         cout << "\t0. Volver\n";
@@ -207,7 +210,7 @@ void GestorRepositorio::menuCommits() {
             break;
         case 5:
             repo->getCommits()->invertir();
-            cout << "\n Pila invertida correctamente.\n";
+            cout << "\n Pila invertida correctamente mediante recursividad.\n";
             system("pause");
             break;
         case 6: {
@@ -294,11 +297,19 @@ void GestorRepositorio::menuNotificaciones() {
             system("pause");
         }
         else if (opc == 2) {
-            cout << "\nExtrayendo la notificacion del frente de la cola...\n";
+            if (repo->getNotificaciones()->estaVacia()) {
+                cout << "\n[!] No hay notificaciones pendientes.\n";
+            }
+            else {
+                Notificacion* extraida = repo->getNotificaciones()->desencolar();
+                cout << "\nNotificacion extraida: " << extraida->toString() << endl;
+                delete extraida; 
+            }
             system("pause");
         }
     } while (opc != 0);
 }
+
 void GestorRepositorio::cargarDatosDePrueba() {
     Usuario* u1 = new Usuario(2, "29/09/2026", "vicky", "v@mail.com", "Vicky Santos", "29/09/2026");
     Usuario* u2 = new Usuario(3, "29/09/2026", "bruno", "m@mail.com", "Bruno Santos", "29/09/2026");

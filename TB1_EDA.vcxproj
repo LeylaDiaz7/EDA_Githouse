@@ -148,6 +148,7 @@
     <ClInclude Include="Desarrollador.h" />
     <ClInclude Include="Entidad.h" />
     <ClInclude Include="Etiqueta.h" />
+    <ClInclude Include="GestorArchivos.h" />
     <ClInclude Include="GestorRepositorio.h" />
     <ClInclude Include="Issue.h" />
     <ClInclude Include="ListaDoble.h" />
