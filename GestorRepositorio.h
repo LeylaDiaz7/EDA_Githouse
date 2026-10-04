@@ -3,7 +3,7 @@
 #include <string>
 #include "Repositorio.h"
 #include "Utils.h"
-#include "GestorArchivos.h"
+#include "GestorArchivos.h" 
 
 using namespace Utils;
 using namespace std;
@@ -16,6 +16,7 @@ private:
     void menuCommits();
     void menuPullRequests();
     void menuNotificaciones();
+    void menuRamas();
 
 public:
     GestorRepositorio() {
@@ -32,7 +33,6 @@ public:
     void mostrarLogo();
     void mostrarMenuGeneral();
     void ejecutar();
-    void cargarDatosDePrueba();
 };
 
 void GestorRepositorio::mostrarLogo() {
@@ -94,8 +94,7 @@ void GestorRepositorio::ejecutar() {
             menuNotificaciones();
             break;
         case 5:
-            cout << "\n>> Modulo de Ramas (En construccion por el equipo)...\n";
-            system("pause");
+            menuRamas();
             break;
         case 6:
             GestorArchivos::guardarDatos(repo);
@@ -303,23 +302,46 @@ void GestorRepositorio::menuNotificaciones() {
             else {
                 Notificacion* extraida = repo->getNotificaciones()->desencolar();
                 cout << "\nNotificacion extraida: " << extraida->toString() << endl;
-                delete extraida; 
+                delete extraida;
             }
             system("pause");
         }
     } while (opc != 0);
 }
 
-void GestorRepositorio::cargarDatosDePrueba() {
-    Usuario* u1 = new Usuario(2, "29/09/2026", "vicky", "v@mail.com", "Vicky Santos", "29/09/2026");
-    Usuario* u2 = new Usuario(3, "29/09/2026", "bruno", "m@mail.com", "Bruno Santos", "29/09/2026");
-    Usuario* u3 = repo->getDueno();
+void GestorRepositorio::menuRamas() {
+    int opc = -1;
+    do {
+        system("cls");
+        mostrarTituloSubmenu("GESTION DE RAMAS (LISTA SIMPLE)");
+        cout << endl;
+        cout << "\t1. Crear nueva Rama\n";
+        cout << "\t2. Ver todas las Ramas\n";
+        cout << "\t0. Volver al menu principal\n";
+        cout << endl;
+        cout << " Opcion: ";
+        cin >> opc;
 
-    repo->agregarCommit(new Commit(1, "29/09/2026", "", "feat: login de usuario", u3, nullptr, "login.cpp"));
-    repo->agregarCommit(new Commit(2, "29/09/2026", "", "fix: corregir bug de sesion", u1, nullptr, "session.cpp"));
-    repo->agregarCommit(new Commit(3, "29/09/2026", "", "feat: agregar registro", u2, nullptr, "registro.cpp"));
-    repo->agregarCommit(new Commit(4, "29/09/2026", "", "feat: mejorar login", u1, nullptr, "login.cpp"));
+        if (opc == 1) {
+            string nombreRama;
+            cout << "Ingrese el nombre de la nueva rama (ej. develop, bugfix): ";
+            cin >> nombreRama;
 
-    repo->agregarNotificacion(new Notificacion(1, "29/09/2026", "Nuevo PR pendiente", "PullRequest", false, "29/09/2026"));
-    repo->agregarNotificacion(new Notificacion(2, "29/09/2026", "Comentario en tu issue", "Issue", false, "29/09/2026"));
+            Rama* nuevaRama = new Rama(1, "04/10/2026", nombreRama);
+            repo->getRamas()->insertar(nuevaRama);
+
+            cout << "\nRama '" << nombreRama << "' creada exitosamente.\n";
+            system("pause");
+        }
+        else if (opc == 2) {
+            cout << "\n--- LISTA DE RAMAS ---\n";
+            if (repo->getRamas()->estaVacia()) {
+                cout << "No hay ramas adicionales registradas.\n";
+            }
+            else {
+                repo->getRamas()->recorrer();
+            }
+            system("pause");
+        }
+    } while (opc != 0);
 }
