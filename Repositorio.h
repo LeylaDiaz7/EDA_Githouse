@@ -31,7 +31,6 @@ private:
     ListaSimple<Rama*>* ramas;
 
 public:
-
     Repositorio(int idEntidad, string fechaCreacion, int idRepo, string nombre, string descripcion, bool visibilidad, Usuario* dueno)
         : Entidad(idEntidad, fechaCreacion) {
         this->idRepo = idRepo;
@@ -47,10 +46,20 @@ public:
         this->ramas = new ListaSimple<Rama*>();
     }
 
+    ~Repositorio() {
+        delete issues;
+        delete commits;
+        delete pullRequests;
+        delete notificaciones;
+        delete ramas;
+    }
+
     Usuario* getDueno();
     ListaSimple<Rama*>* getRamas();
     Pila<Commit*>* getCommits();
     Cola<Notificacion*>* getNotificaciones();
+    ListaSimple<Issue*>* getIssues(); 
+
     void agregarIssue(Issue* i);
     void agregarCommit(Commit* c);
     void agregarPullRequest(PullRequest* pr);
@@ -61,21 +70,11 @@ public:
     void ordenarPullRequestsPorPrioridad();
 };
 
-Usuario* Repositorio::getDueno() {
-    return dueno;
-}
-
-ListaSimple<Rama*>* Repositorio::getRamas() {
-    return ramas;
-}
-
-Pila<Commit*>* Repositorio::getCommits() {
-    return commits;
-}
-
-Cola<Notificacion*>* Repositorio::getNotificaciones() {
-    return notificaciones;
-}
+Usuario* Repositorio::getDueno() { return dueno; }
+ListaSimple<Rama*>* Repositorio::getRamas() { return ramas; }
+Pila<Commit*>* Repositorio::getCommits() { return commits; }
+Cola<Notificacion*>* Repositorio::getNotificaciones() { return notificaciones; }
+ListaSimple<Issue*>* Repositorio::getIssues() { return issues; }
 
 void Repositorio::agregarIssue(Issue* i) {
     issues->insertar(i);
@@ -114,8 +113,8 @@ void Repositorio::listarPullRequests() {
 }
 
 void Repositorio::listarIssues() {
-    cout << "\n--- LISTA DE ISSUES ---\n";
-    issues->recorrer();
+    cout << "\n--- LISTA DE ISSUES (Recursiva) ---\n";
+    issues->recorrerRecursivo(); 
 }
 
 void Repositorio::listarCommits() {
@@ -138,7 +137,7 @@ void Repositorio::listarCommits() {
     Pila<Commit*> auxiliar;
     while (!commits->estaVacia()) {
         Commit* c = commits->peek();
-        cout << "| " << ajustarTexto(c->getHash(), 10) 
+        cout << "| " << ajustarTexto(c->getHash(), 10)
             << "| " << ajustarTexto(c->getMensaje(), 35)
             << "| " << ajustarTexto(c->getUsernameAutor(), 20)
             << "| " << ajustarTexto(c->getArchivosModificados(), 20)

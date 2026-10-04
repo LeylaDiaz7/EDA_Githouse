@@ -11,6 +11,12 @@ private:
     Nodo<T>* cabeza;
     int tamanio;
 
+    void recorrerRecursivoAux(Nodo<T>* nodo) {
+        if (nodo == nullptr) return;
+        cout << nodo->getDato()->toString() << endl;
+        recorrerRecursivoAux(nodo->getSiguiente());
+    }
+
 public:
     ListaSimple() {
         this->cabeza = nullptr;
@@ -23,7 +29,9 @@ public:
 
     void insertar(T dato);
     void eliminar(int posicion);
-    void recorrer();
+    void recorrer(); 
+    void recorrerRecursivo(); 
+
     int getTamanio();
     bool estaVacia();
     void vaciar();
@@ -79,6 +87,15 @@ void ListaSimple<T>::recorrer() {
 }
 
 template <class T>
+void ListaSimple<T>::recorrerRecursivo() {
+    if (estaVacia()) {
+        cout << " [!] La lista esta vacia.\n";
+        return;
+    }
+    recorrerRecursivoAux(this->cabeza);
+}
+
+template <class T>
 int ListaSimple<T>::getTamanio() { return this->tamanio; }
 
 template <class T>
@@ -90,6 +107,7 @@ void ListaSimple<T>::vaciar() {
         eliminar(0);
     }
 }
+
 template <class T>
 int ListaSimple<T>::contarSi(function<bool(T)> condicion) {
     int contador = 0;
@@ -112,7 +130,7 @@ T ListaSimple<T>::buscarSi(function<bool(T)> condicion) {
         }
         actual = actual->getSiguiente();
     }
-    return T(); 
+    return T();
 }
 
 template <class T>
