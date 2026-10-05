@@ -17,6 +17,27 @@ private:
         recorrerRecursivoAux(nodo->getSiguiente());
     }
 
+    void quickSortAux(T* arr, int low, int high, function<bool(T, T)> comp) {
+        if (low < high) {
+            int pi = particion(arr, low, high, comp);
+            quickSortAux(arr, low, pi - 1, comp);
+            quickSortAux(arr, pi + 1, high, comp);
+        }
+    }
+
+    int particion(T* arr, int low, int high, function<bool(T, T)> comp) {
+        T pivote = arr[high];
+        int i = low - 1;
+        for (int j = low; j < high; j++) {
+            if (comp(arr[j], pivote)) {
+                i++;
+                T temp = arr[i]; arr[i] = arr[j]; arr[j] = temp;
+            }
+        }
+        T temp = arr[i + 1]; arr[i + 1] = arr[high]; arr[high] = temp;
+        return i + 1;
+    }
+
 public:
     ListaSimple() {
         this->cabeza = nullptr;
@@ -39,6 +60,20 @@ public:
     int contarSi(function<bool(T)> condicion);
     T buscarSi(function<bool(T)> condicion);
     void listarSi(function<bool(T)> condicion);
+
+    void quickSort(function<bool(T, T)> comparador) {
+        if (tamanio <= 1) return;
+        T* arr = new T[tamanio];
+        Nodo<T>* act = cabeza;
+        for (int i = 0; i < tamanio; i++) { arr[i] = act->getDato(); act = act->getSiguiente(); }
+        quickSortAux(arr, 0, tamanio - 1, comparador);
+        act = cabeza;
+        for (int i = 0; i < tamanio; i++) { act->setDato(arr[i]); act = act->getSiguiente(); }
+        delete[] arr;
+    }
+
+    Nodo<T>* getCabeza() { return cabeza; }
+
 };
 
 template <class T>

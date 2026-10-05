@@ -1,0 +1,2 @@
+1;29/09/2026;Bug en login;No carga;Bug;1
+2;29/09/2026;Mejora UI;Rediseñar;Mejora;2

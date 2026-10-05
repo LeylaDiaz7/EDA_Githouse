@@ -38,7 +38,7 @@ public:
     void setTipo(string t);
     void setLeido(bool l);
     void setFecha(string f);
-
+    void marcarLeido();
     string toString();
 };
 
@@ -65,6 +65,8 @@ void Notificacion::setLeido(bool l) {
     this->leido = l; 
 }
 void Notificacion::setFecha(string f) { this->fecha = f; }
+
+void Notificacion::marcarLeido() { this->leido = true; }
 
 string Notificacion::toString() {
     return "Notificacion [ ID: " + to_string(getIdEntidad()) +

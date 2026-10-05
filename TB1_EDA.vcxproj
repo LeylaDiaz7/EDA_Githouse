@@ -151,6 +151,7 @@
     <ClInclude Include="GestorArchivos.h" />
     <ClInclude Include="GestorRepositorio.h" />
     <ClInclude Include="Issue.h" />
+    <ClInclude Include="ListaCircular.h" />
     <ClInclude Include="ListaDoble.h" />
     <ClInclude Include="ListaSimple.h" />
     <ClInclude Include="Nodo.h" />

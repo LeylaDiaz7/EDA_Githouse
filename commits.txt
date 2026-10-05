@@ -1,2 +1,2 @@
-1;29/09/2026;394032d;Refactorizacion de codigo empleando Poo;Gestor;admin_root
-1;29/09/2026;7ac4035;;;admin_root
+1;29/09/2026;a1b2c3d;Refactorizacion de codigo;Gestor;admin_root
+2;29/09/2026;e4f5g6h;Nuevo fix;main.cpp;admin_root

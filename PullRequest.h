@@ -37,6 +37,9 @@ public:
     void setPrioridad(int p);
     void setAutor(Usuario a);
     void setRevisor(Usuario r);
+    void aprobar();
+    void rechazar();
+    void mergear();
 
     string toString();
 };
@@ -102,6 +105,15 @@ void PullRequest::setAutor(Usuario a) {
 }
 void PullRequest::setRevisor(Usuario r) { 
     this->revisor = r; 
+}
+void PullRequest::aprobar() { 
+    this->estado = "aprobado";
+}
+void PullRequest::rechazar() { 
+    this->estado = "rechazado"; 
+}
+void PullRequest::mergear() { 
+    this->estado = "fusionado"; 
 }
 
 string PullRequest::toString() {

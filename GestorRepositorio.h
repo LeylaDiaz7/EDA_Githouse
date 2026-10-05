@@ -18,6 +18,8 @@ private:
     void menuNotificaciones();
     void menuRamas();
 
+    PullRequest* obtenerPRPorIndice(int indice);
+
 public:
     GestorRepositorio() {
         Usuario* admin = new Usuario(1, "29/09/2026", "admin_root", "admin@empresa.com", "Administrador Principal", "29/09/2026");
@@ -116,12 +118,10 @@ void GestorRepositorio::menuIssues() {
     do {
         system("cls");
         mostrarTituloSubmenu("GESTION DE ISSUES");
-        cout << endl;
-        cout << "\t1. Reportar nuevo Issue\n";
+        cout << "\n\t1. Reportar nuevo Issue\n";
         cout << "\t2. Ver todos los Issues\n";
-        cout << "\t0. Volver al menu principal\n";
-        cout << endl;
-        cout << " Opcion: ";
+        cout << "\t3. Ordenar Issues por Prioridad (QuickSort)\n";
+        cout << "\t0. Volver\n\n Opcion: ";
         cin >> opc;
 
         if (opc == 1) {
@@ -146,6 +146,10 @@ void GestorRepositorio::menuIssues() {
             repo->listarIssues();
             system("pause");
         }
+        else if (opc == 3) {
+            repo->ordenarIssuesPorPrioridad();
+            system("pause");
+        }
     } while (opc != 0);
 }
 
@@ -162,6 +166,7 @@ void GestorRepositorio::menuCommits() {
         cout << "\t5. Invertir el orden de la Pila (Recursivo)\n";
         cout << "\t6. Contar commits con una palabra\n";
         cout << "\t7. Listar commits del autor\n";
+        cout << "\t8. Ordenar commits por mensaje (MergeSort)\n";
         cout << "\t0. Volver\n";
         cout << endl;
         cout << " Opcion: ";
@@ -228,6 +233,10 @@ void GestorRepositorio::menuCommits() {
             system("pause");
             break;
         }
+        case 8:
+            repo->ordenarCommitsPorMensaje();
+            system("pause");
+            break;
         }
     } while (opc != 0);
 }
@@ -241,6 +250,9 @@ void GestorRepositorio::menuPullRequests() {
         cout << "\t1. Crear Pull Request\n";
         cout << "\t2. Ver todos los Pull Requests\n";
         cout << "\t3. Ordenar PRs por Prioridad (HeapSort)\n";
+        cout << "\t4. Aprobar PR\n";
+        cout << "\t5. Rechazar PR\n";
+        cout << "\t6. Mergear PR\n";
         cout << "\t0. Volver\n";
         cout << endl;
         cout << " Opcion: ";
@@ -263,7 +275,8 @@ void GestorRepositorio::menuPullRequests() {
             Usuario* autor = repo->getDueno();
             Usuario* revisor = repo->getDueno();
 
-            PullRequest* pr = new PullRequest(1, "29/09/2026", titulo, ramaOrigen, ramaDestino, "abierto", prioridad, *autor, *revisor);
+            PullRequest* pr = new PullRequest(1, "29/09/2026", titulo, ramaOrigen,
+                ramaDestino, "abierto", prioridad, *autor, *revisor);
             repo->agregarPullRequest(pr);
             system("pause");
         }
@@ -273,6 +286,45 @@ void GestorRepositorio::menuPullRequests() {
         }
         else if (opc == 3) {
             repo->ordenarPullRequestsPorPrioridad();
+            system("pause");
+        }
+        else if (opc == 4 || opc == 5 || opc == 6) {
+            ListaDoble<PullRequest*>* prs = repo->getPullRequests();
+            if (prs->getTamanio() == 0) {
+                cout << "\n[!] No hay Pull Requests registrados.\n";
+                system("pause");
+                continue;
+            }
+
+            cout << "\n--- PRs DISPONIBLES ---\n";
+            NodoDoble<PullRequest*>* aux = prs->getCabeza();
+            int idx = 0;
+            while (aux != nullptr) {
+                cout << " [" << idx << "] " << aux->getDato()->toString() << endl;
+                aux = aux->getSiguiente();
+                idx++;
+            }
+
+            int seleccion;
+            cout << "\nSeleccione el indice del PR: ";
+            cin >> seleccion;
+
+            PullRequest* pr = obtenerPRPorIndice(seleccion);
+            if (pr == nullptr) {
+                cout << "[!] Indice invalido.\n";
+                system("pause");
+                continue;
+            }
+
+            if (opc == 4) {
+                pr->aprobar();
+            }
+            else if (opc == 5) {
+                pr->rechazar();
+            }
+            else if (opc == 6) {
+                pr->mergear();
+            }
             system("pause");
         }
     } while (opc != 0);
@@ -286,12 +338,14 @@ void GestorRepositorio::menuNotificaciones() {
         cout << endl;
         cout << "\t1. Generar notificacion de prueba (Enqueue)\n";
         cout << "\t2. Leer y borrar notificacion mas antigua (Dequeue)\n";
+        cout << "\t3. Marcar la primera notificacion como leida\n";
         cout << "\t0. Volver\n";
         cout << " Opcion: ";
         cin >> opc;
 
         if (opc == 1) {
-            Notificacion* n = new Notificacion(1, "29/09/2026", "Alguien comento tu PR", "PullRequest", false, "29/09/2026");
+            Notificacion* n = new Notificacion(1, "29/09/2026",
+                "Alguien comento tu PR", "PullRequest", false, "29/09/2026");
             repo->agregarNotificacion(n);
             system("pause");
         }
@@ -306,6 +360,17 @@ void GestorRepositorio::menuNotificaciones() {
             }
             system("pause");
         }
+        else if (opc == 3) {
+            if (repo->getNotificaciones()->estaVacia()) {
+                cout << "\n[!] No hay notificaciones.\n";
+            }
+            else {
+                Notificacion* n = repo->getNotificaciones()->frente();
+                n->marcarLeido();
+                cout << "\nNotificacion marcada como leida:\n " << n->toString() << endl;
+            }
+            system("pause");
+        }
     } while (opc != 0);
 }
 
@@ -313,35 +378,94 @@ void GestorRepositorio::menuRamas() {
     int opc = -1;
     do {
         system("cls");
-        mostrarTituloSubmenu("GESTION DE RAMAS (LISTA SIMPLE)");
-        cout << endl;
-        cout << "\t1. Crear nueva Rama\n";
+        mostrarTituloSubmenu("GESTION DE RAMAS (LISTA CIRCULAR)");
+        cout << "\n\t1. Crear nueva Rama\n";
         cout << "\t2. Ver todas las Ramas\n";
-        cout << "\t0. Volver al menu principal\n";
-        cout << endl;
-        cout << " Opcion: ";
+        cout << "\t3. Recorrido recursivo de Ramas\n";
+        cout << "\t4. Contar subramas de una rama\n";
+        cout << "\t5. Buscar rama por nombre\n";
+        cout << "\t0. Volver\n\n Opcion: ";
         cin >> opc;
 
         if (opc == 1) {
             string nombreRama;
-            cout << "Ingrese el nombre de la nueva rama (ej. develop, bugfix): ";
+            cout << "Ingrese el nombre de la nueva rama: ";
             cin >> nombreRama;
-
             Rama* nuevaRama = new Rama(1, "04/10/2026", nombreRama);
             repo->getRamas()->insertar(nuevaRama);
-
-            cout << "\nRama '" << nombreRama << "' creada exitosamente.\n";
+            cout << "\nRama '" << nombreRama << "' creada.\n";
             system("pause");
         }
         else if (opc == 2) {
             cout << "\n--- LISTA DE RAMAS ---\n";
             if (repo->getRamas()->estaVacia()) {
-                cout << "No hay ramas adicionales registradas.\n";
+                cout << "No hay ramas registradas.\n";
             }
             else {
                 repo->getRamas()->recorrer();
             }
             system("pause");
         }
+        else if (opc == 3) {
+            repo->recorrerRamas();
+            system("pause");
+        }
+        else if (opc == 4) {
+            string nombre;
+            cout << "Nombre de la rama: ";
+            cin >> nombre;
+
+            ListaCircular<Rama*>* ramas = repo->getRamas();
+            if (ramas->estaVacia()) {
+                cout << "[!] No hay ramas registradas.\n";
+            }
+            else {
+                Rama* encontrada = ramas->buscarSi([&nombre](Rama* r) {
+                    return r->getNombre() == nombre;
+                    });
+
+                if (encontrada != nullptr) {
+                    cout << "\nRama '" << nombre << "' tiene "
+                        << encontrada->contarSubramas() << " subramas.\n";
+                }
+                else {
+                    cout << "[!] No se encontro la rama '" << nombre << "'.\n";
+                }
+            }
+            system("pause");
+        }
+        else if (opc == 5) {
+            string nombre;
+            cout << "Nombre a buscar: ";
+            cin >> nombre;
+
+            ListaCircular<Rama*>* ramas = repo->getRamas();
+            if (ramas->estaVacia()) {
+                cout << "[!] No hay ramas.\n";
+            }
+            else {
+                Rama* encontrada = ramas->buscarSi([&nombre](Rama* r) {
+                    return r->getNombre() == nombre;
+                    });
+
+                if (encontrada != nullptr) {
+                    cout << "\n" << encontrada->toString() << endl;
+                }
+                else {
+                    cout << "[!] No se encontro.\n";
+                }
+            }
+            system("pause");
+        }
     } while (opc != 0);
+}
+
+PullRequest* GestorRepositorio::obtenerPRPorIndice(int indice) {
+    ListaDoble<PullRequest*>* prs = repo->getPullRequests();
+    if (indice < 0 || indice >= prs->getTamanio()) return nullptr;
+    NodoDoble<PullRequest*>* aux = prs->getCabeza();
+    for (int i = 0; i < indice && aux != nullptr; i++) {
+        aux = aux->getSiguiente();
+    }
+    return aux ? aux->getDato() : nullptr;
 }
