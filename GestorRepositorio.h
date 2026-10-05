@@ -264,7 +264,7 @@ void GestorRepositorio::menuPullRequests() {
         cin >> opc;
 
         if (opc == 1) {
-            string titulo, ramaOrigen, ramaDestino;
+            string titulo, ramaOrigen, ramaDestino, usernameAutor, usernameRevisor;
             int prioridad;
 
             cout << "Titulo del PR: ";
@@ -274,14 +274,16 @@ void GestorRepositorio::menuPullRequests() {
             getline(cin, ramaOrigen);
             cout << "Rama destino: ";
             getline(cin, ramaDestino);
+            cout << "Username del autor: ";
+            getline(cin, usernameAutor);
+            cout << "Username del revisor asignado: ";
+            getline(cin, usernameRevisor);
             cout << "Prioridad (3-Alta, 2-Media, 1-Baja): ";
             cin >> prioridad;
-
-            Usuario* autor = repo->getDueno();
-            Usuario* revisor = repo->getDueno();
-
-            PullRequest* pr = new PullRequest(1, "29/09/2026", titulo, ramaOrigen,
-                ramaDestino, "abierto", prioridad, *autor, *revisor);
+            Usuario autorPR(1, "04/10/2026", usernameAutor, usernameAutor + "@mail.com", usernameAutor, "04/10/2026");
+            Usuario revisorPR(2, "04/10/2026", usernameRevisor, usernameRevisor + "@mail.com", usernameRevisor, "04/10/2026");
+            PullRequest* pr = new PullRequest(1, "04/10/2026", titulo, ramaOrigen,
+                ramaDestino, "abierto", prioridad, autorPR, revisorPR);
             repo->agregarPullRequest(pr);
             system("pause");
         }
