@@ -174,15 +174,20 @@ void GestorRepositorio::menuCommits() {
 
         switch (opc) {
         case 1: {
-            string msg, archivos;
+            string msg, archivos, usernameAutor;
             cout << "Mensaje del commit: ";
             cin.ignore();
             getline(cin, msg);
             cout << "Archivos modificados: ";
             getline(cin, archivos);
+            cout << "Username del autor: ";
+            getline(cin, usernameAutor);
 
-            Commit* c = new Commit(1, "29/09/2026", "", msg, repo->getDueno(), nullptr, archivos);
+            Usuario* autorCommit = new Usuario(1, "04/10/2026", usernameAutor, usernameAutor + "@mail.com", usernameAutor, "04/10/2026");
+
+            Commit* c = new Commit(1, "04/10/2026", "", msg, autorCommit, nullptr, archivos);
             repo->agregarCommit(c);
+
             cout << "\n>>> Hash generado: " << c->getHash() << endl;
             system("pause");
             break;

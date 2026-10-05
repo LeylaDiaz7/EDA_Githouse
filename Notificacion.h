@@ -8,7 +8,7 @@ using namespace std;
 class Notificacion : public Entidad {
 private:
     string mensaje;
-    string tipo; //Commit, PullRequest o Issue
+    string tipo; 
     bool leido;
     string fecha;
 

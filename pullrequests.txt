@@ -1,1 +1,2 @@
 1;29/09/2026;Feature A;main.cpp;master.cpp;abierto;2
+1;29/09/2026;Ayuda;Master;Main;aprobado;1

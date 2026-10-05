@@ -11,8 +11,8 @@ private:
     string titulo;
     string ramaOrigen;
     string ramaDestino;
-	string estado; // abierto, cerrado, fusionado
-    int prioridad; // 1 = Baja, 2 = Media, 3 = Alta
+	string estado; 
+    int prioridad; 
     Usuario autor;
     Usuario revisor;
 
