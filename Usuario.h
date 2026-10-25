@@ -9,6 +9,7 @@ protected:
     string email;
     string nombreCompleto;
     string fechaRegistro; 
+    string claveHash = ""; // guardado de una la contrasenia encriptada para no mostrarlo en el archivo txt de los usuarios
 
 public:
     Usuario() : Entidad() {
@@ -46,6 +47,29 @@ public:
 
     void setEmail(string email) {
         this->email = email;
+    }
+
+    string hashClave(const string& clave) {
+        unsigned long h = 0;
+        for (char c : clave) {
+            h = (h * 31) + c;
+        }
+        return to_string(h);
+    }
+
+    void setClave(const string& clave) { 
+        this->claveHash = hashClave(clave); 
+    }
+
+    void setClaveHash(const string& hash) { 
+        this->claveHash = hash;
+    }
+    string getClaveHash() {
+        return this->claveHash;
+    }
+
+    bool validarClave(const string& clave) {
+        return !claveHash.empty() && claveHash == hashClave(clave);
     }
 
     string toString() override {

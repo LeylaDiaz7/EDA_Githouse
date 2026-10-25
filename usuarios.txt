@@ -1,0 +1,4 @@
+1;04/10/2026;admin_root;admin@gmail.com;Administrador Principal;Administrador;3325805699;Total
+2;04/10/2026;michael;michael@gmail.com;Michael Ustua;Desarrollador;2959754749;C++
+3;04/10/2026;leyla;leyla@gmail.com;Leyla Diaz;Desarrollador;2959754749;C++
+4;04/10/2026;valeria;valeria@gmail.com;Valeria Villa;Revisor;3360562863;Backend

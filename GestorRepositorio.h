@@ -1,9 +1,12 @@
 #pragma once
 #include <iostream>
 #include <string>
+#include "ConsoleHelpers.h"
 #include "Repositorio.h"
 #include "Utils.h"
-#include "GestorArchivos.h" 
+#include "GestorArchivos.h"
+#include "GestorUsuarios.h"
+#include "VistaLogin.h"
 
 using namespace Utils;
 using namespace std;
@@ -11,6 +14,12 @@ using namespace std;
 class GestorRepositorio {
 private:
     Repositorio* repo;
+    GestorUsuarios usuarios;
+    Usuario* usuarioActual = nullptr;
+    bool cerrarSesion = false;
+
+    bool tieneRol(const string& rol1, const string& rol2 = "");
+    void accesoDenegado();
 
     void menuIssues();
     void menuCommits();
@@ -20,9 +29,11 @@ private:
 
     PullRequest* obtenerPRPorIndice(int indice);
 
+    
+
 public:
     GestorRepositorio() {
-        Usuario* admin = new Usuario(1, "29/09/2026", "admin_root", "admin@empresa.com", "Administrador Principal", "29/09/2026");
+        Usuario* admin = new Usuario(1, "29/09/2026", "admin_root", "admin@gmail.com", "Administrador Principal", "29/09/2026");
         repo = new Repositorio(100, "29/09/2026", 1, "Proyecto_EDA", "Repositorio Central", true, admin);
 
         GestorArchivos::cargarDatos(repo);
@@ -54,6 +65,8 @@ void GestorRepositorio::mostrarLogo() {
 void GestorRepositorio::mostrarMenuGeneral() {
     cout << endl;
     cout << string(10, ' ') << " MENU PRINCIPAL" << endl;
+    cout << string(10, ' ') << " Sesion: " << usuarioActual->getUsername()
+        << "  [" << usuarioActual->getRol() << "]" << endl;
     cout << endl;
     cout << "\t 1. Gestion de Issues " << endl;
     cout << "\t 2. Gestion de Commits " << endl;
@@ -61,56 +74,89 @@ void GestorRepositorio::mostrarMenuGeneral() {
     cout << "\t 4. Gestion de Notificaciones " << endl;
     cout << "\t 5. Gestion de Ramas " << endl;
     cout << "\t 6. Guardar Datos (Persistencia) " << endl;
+    cout << "\t 7. Cerrar sesion " << endl;
     cout << "\t 0. Salir del sistema " << endl;
     cout << endl;
     cout << string(10, ' ') << " Ingrese una opcion: ";
 }
 
 void GestorRepositorio::ejecutar() {
-    int opcion = -1;
+    bool salir = false;
 
-    do {
+    while (!salir) {
+
+        cin.clear();
+        cin.ignore(1000, '\n');
         system("cls");
-        mostrarLogo();
-        mostrarMenuGeneral();
 
-        if (!(cin >> opcion)) {
-            cin.clear();
-            cin.ignore(1000, '\n');
-            cout << "Entrada invalida. Por favor, ingrese un numero.\n";
-            system("pause");
-            continue;
-        }
+        usuarioActual = VistaLogin::pedirCredenciales(usuarios);
+        if (usuarioActual == nullptr) break;
 
-        switch (opcion) {
-        case 1:
-            menuIssues();
-            break;
-        case 2:
-            menuCommits();
-            break;
-        case 3:
-            menuPullRequests();
-            break;
-        case 4:
-            menuNotificaciones();
-            break;
-        case 5:
-            menuRamas();
-            break;
-        case 6:
-            GestorArchivos::guardarDatos(repo);
-            system("pause");
-            break;
-        case 0:
-            cout << "\nSaliendo del sistema... ¡bye bye!\n";
-            break;
-        default:
-            cout << "\nOpcion no valida. Intente de nuevo.\n";
-            system("pause");
-            break;
-        }
-    } while (opcion != 0);
+        ConsoleHelpers::restaurarConsolaClasica();
+        cerrarSesion = false;
+        int opcion = -1;
+
+        do {
+            system("cls");
+            mostrarLogo();
+            mostrarMenuGeneral();
+
+            if (!(cin >> opcion)) {
+                cin.clear();
+                cin.ignore(1000, '\n');
+                opcion = -1;
+                cout << "Entrada invalida. Por favor, ingrese un numero.\n";
+                system("pause");
+                continue;
+            }
+
+            switch (opcion) {
+            case 1:
+                menuIssues();
+                break;
+            case 2:
+                menuCommits();
+                break;
+            case 3:
+                menuPullRequests();
+                break;
+            case 4:
+                menuNotificaciones();
+                break;
+            case 5:
+                menuRamas();
+                break;
+            case 6:
+                GestorArchivos::guardarDatos(repo);
+                usuarios.guardar();
+                system("pause");
+                break;
+            case 7:
+                cerrarSesion = true;
+                break;
+            case 0:
+                cout << "\nSaliendo del sistema... bye bye!\n";
+                salir = true;
+                break;
+            default:
+                cout << "\nOpcion no valida. Intente de nuevo.\n";
+                system("pause");
+                break;
+            }
+        } while (opcion != 0 && !cerrarSesion);
+    }
+}
+
+
+bool GestorRepositorio::tieneRol(const string& rol1, const string& rol2) {
+    string rolActual = usuarioActual->getRol();
+    return rolActual == rol1 || rolActual == rol2;
+}
+
+void GestorRepositorio::accesoDenegado() {
+    cout << "\n[x] Acceso denegado: tu rol (" << usuarioActual->getRol()
+        << ") no permite esta accion.\n";
+    system("pause");
 }
 
 void GestorRepositorio::menuIssues() {

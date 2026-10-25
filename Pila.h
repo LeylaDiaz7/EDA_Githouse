@@ -80,6 +80,7 @@ int Pila<T>::contarSi(function<bool(T)> condicion) {
         }
         actual = actual->getSiguiente();
     }
+
     return contador;
 }
 
@@ -95,18 +96,16 @@ T Pila<T>::buscarSi(function<bool(T)> condicion) {
     return T();
 }
 
-// --- MÉTODO RECURSIVO PRINCIPAL (RÚBRICA) ---
 template<class T>
 void Pila<T>::invertir() {
     if (!estaVacia()) {
         T datoTope = peek();
         pop();
-        invertir(); // Llamada recursiva
+        invertir();
         insertarEnFondo(datoTope);
     }
 }
 
-// --- MÉTODO RECURSIVO AUXILIAR (RÚBRICA) ---
 template<class T>
 void Pila<T>::insertarEnFondo(T dato) {
     if (estaVacia()) {
@@ -115,7 +114,7 @@ void Pila<T>::insertarEnFondo(T dato) {
     else {
         T datoTope = peek();
         pop();
-        insertarEnFondo(dato); // Llamada recursiva
+        insertarEnFondo(dato);
         push(datoTope);
     }
 }

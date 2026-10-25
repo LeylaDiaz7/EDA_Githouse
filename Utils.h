@@ -4,7 +4,7 @@
 
 using namespace std;
 
-namespace Utils {
+namespace Utils { // luego lo podriamos quitarlo, por que la estrucutra visual de los otros modulos podria cambiar a matrices que pídió el profe (si hay tiempo claro :v)
 
     string ajustarTexto(string texto, int ancho) {
         if (texto.length() >= ancho) {
