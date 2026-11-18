@@ -122,5 +122,11 @@
     <ClInclude Include="VistaLogin.h">
       <Filter>Archivos de encabezado\Vista</Filter>
     </ClInclude>
+    <ClInclude Include="HashTable.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="GeneradorDataset.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

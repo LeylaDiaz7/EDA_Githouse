@@ -7,6 +7,7 @@
 #include "GestorArchivos.h"
 #include "GestorUsuarios.h"
 #include "VistaLogin.h"
+#include "GeneradorDataset.h"
 
 using namespace Utils;
 using namespace std;
@@ -28,8 +29,6 @@ private:
     void menuRamas();
 
     PullRequest* obtenerPRPorIndice(int indice);
-
-    
 
 public:
     GestorRepositorio() {
@@ -74,7 +73,8 @@ void GestorRepositorio::mostrarMenuGeneral() {
     cout << "\t 4. Gestion de Notificaciones " << endl;
     cout << "\t 5. Gestion de Ramas " << endl;
     cout << "\t 6. Guardar Datos (Persistencia) " << endl;
-    cout << "\t 7. Cerrar sesion " << endl;
+    cout << "\t 7. Generar Dataset Masivo (Pruebas de Estres) " << endl; // <-- Nueva opcion
+    cout << "\t 8. Cerrar sesion " << endl;
     cout << "\t 0. Salir del sistema " << endl;
     cout << endl;
     cout << string(10, ' ') << " Ingrese una opcion: ";
@@ -132,6 +132,10 @@ void GestorRepositorio::ejecutar() {
                 system("pause");
                 break;
             case 7:
+               
+                GeneradorDataset::poblarRepositorio(repo, 500, 200, 150);
+                break;
+            case 8:
                 cerrarSesion = true;
                 break;
             case 0:
@@ -146,7 +150,6 @@ void GestorRepositorio::ejecutar() {
         } while (opcion != 0 && !cerrarSesion);
     }
 }
-
 
 bool GestorRepositorio::tieneRol(const string& rol1, const string& rol2) {
     string rolActual = usuarioActual->getRol();
@@ -213,6 +216,7 @@ void GestorRepositorio::menuCommits() {
         cout << "\t6. Contar commits con una palabra\n";
         cout << "\t7. Listar commits del autor\n";
         cout << "\t8. Ordenar commits por mensaje (MergeSort)\n";
+        cout << "\t9. Buscar commit por Hash (HashTable O(1))\n"; // <-- Nueva opcion
         cout << "\t0. Volver\n";
         cout << endl;
         cout << " Opcion: ";
@@ -288,6 +292,20 @@ void GestorRepositorio::menuCommits() {
             repo->ordenarCommitsPorMensaje();
             system("pause");
             break;
+        case 9: { 
+            string hashBuscado;
+            cout << " Ingrese el Hash del commit a buscar: ";
+            cin >> hashBuscado;
+            Commit* c = repo->buscarCommitPorHash(hashBuscado);
+            if (c != nullptr) {
+                cout << "\n [OK] Commit encontrado (O(1)):\n " << c->toString() << endl;
+            }
+            else {
+                cout << "\n [!] No se encontro ningun commit con el hash: " << hashBuscado << endl;
+            }
+            system("pause");
+            break;
+        }
         }
     } while (opc != 0);
 }

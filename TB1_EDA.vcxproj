@@ -158,9 +158,11 @@
     <ClInclude Include="Desarrollador.h" />
     <ClInclude Include="Entidad.h" />
     <ClInclude Include="Etiqueta.h" />
+    <ClInclude Include="GeneradorDataset.h" />
     <ClInclude Include="GestorArchivos.h" />
     <ClInclude Include="GestorRepositorio.h" />
     <ClInclude Include="GestorUsuarios.h" />
+    <ClInclude Include="HashTable.h" />
     <ClInclude Include="Issue.h" />
     <ClInclude Include="ListaCircular.h" />
     <ClInclude Include="ListaDoble.h" />

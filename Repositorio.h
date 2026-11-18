@@ -13,6 +13,7 @@
 #include "ListaCircular.h"
 #include "Pila.h"
 #include "Cola.h"
+#include "HashTable.h" 
 #include "Utils.h"
 
 using namespace std;
@@ -27,6 +28,7 @@ private:
     Usuario* dueno;
     ListaSimple<Issue*>* issues;
     Pila<Commit*>* commits;
+    HashTable<string, Commit*>* tablaCommits; // <-- Atributo añadido para búsquedas O(1) de commits[cite: 2]
     ListaDoble<PullRequest*>* pullRequests;
     Cola<Notificacion*>* notificaciones;
     ListaCircular<Rama*>* ramas;
@@ -42,6 +44,7 @@ public:
         this->dueno = dueno;
         this->issues = new ListaSimple<Issue*>();
         this->commits = new Pila<Commit*>();
+        this->tablaCommits = new HashTable<string, Commit*>(100); // <-- Inicializado
         this->pullRequests = new ListaDoble<PullRequest*>();
         this->notificaciones = new Cola<Notificacion*>();
         this->ramas = new ListaCircular<Rama*>();
@@ -50,6 +53,7 @@ public:
     ~Repositorio() {
         delete issues;
         delete commits;
+        delete tablaCommits; // <-- Liberación de memoria añadida
         delete pullRequests;
         delete notificaciones;
         delete ramas;
@@ -58,6 +62,7 @@ public:
     Usuario* getDueno() { return dueno; }
     ListaCircular<Rama*>* getRamas() { return ramas; }
     Pila<Commit*>* getCommits() { return commits; }
+    HashTable<string, Commit*>* getTablaCommits() { return tablaCommits; } // <-- Getter añadido
     Cola<Notificacion*>* getNotificaciones() { return notificaciones; }
     ListaSimple<Issue*>* getIssues() { return issues; }
     ListaDoble<PullRequest*>* getPullRequests() { return pullRequests; }
@@ -69,7 +74,13 @@ public:
 
     void agregarCommit(Commit* c) {
         commits->push(c);
-        cout << "Commit apilado correctamente.\n";
+        tablaCommits->insertar(c->getHash(), c); // <-- Se guarda simultáneamente en la tabla hash[cite: 2]
+        cout << "Commit apilado y guardado en Hash Table correctamente.\n";
+    }
+
+    // Nuevo método para aprovechar la estructura Hash[cite: 2, 4]
+    Commit* buscarCommitPorHash(string hash) {
+        return tablaCommits->buscar(hash);
     }
 
     void agregarPullRequest(PullRequest* pr) {
@@ -137,6 +148,7 @@ public:
         cout << "\n--- ESTRUCTURA DE RAMAS ---\n";
         ramas->recorrerRecursivo();
     }
+
     void listarPullRequests() {
         cout << "\n--- LISTA DE PULL REQUESTS ---\n";
         if (pullRequests->getTamanio() == 0) {
@@ -145,6 +157,7 @@ public:
         }
         pullRequests->recorrerHaciaAdelante();
     }
+
     void listarIssues() {
         cout << "\n--- LISTA DE ISSUES (Recursiva) ---\n";
         if (issues->estaVacia()) {
