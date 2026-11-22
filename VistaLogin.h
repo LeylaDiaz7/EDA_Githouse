@@ -18,7 +18,7 @@ namespace VistaLogin {
     const int POS_FINAL_Y = 2;
 
     //coordenadas para la escritura
-    const int COL_CAMPO = 69; 
+    const int COL_CAMPO = 69;
     const int ANCHO_CAMPO = 39;
     const int FILA_LBL_USER = 14;
     const int FILA_TXT_USER = 16;
@@ -73,8 +73,8 @@ namespace VistaLogin {
 
     void dibujarPantalla() {
         ConsoleHelpers::habilitarANSI();
-        ConsoleHelpers::changeWindowSize(160, 50);
-        ConsoleHelpers::lockNoScroll(160, 50);
+        ConsoleHelpers::changeWindowSize(200, 50);
+        ConsoleHelpers::lockNoScroll(200, 50);
         ConsoleHelpers::fillBackgroundRGB(ColorFondo1);
         Pantalla::dibujarMatriz(Vistas::mostrarLogin, POS_INICIAL_X, POS_FINAL_Y);
 
