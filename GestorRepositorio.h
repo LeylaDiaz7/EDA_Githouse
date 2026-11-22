@@ -14,11 +14,6 @@
 using namespace Utils;
 using namespace std;
 
-// =========================================================
-// FUNCIONES AUXILIARES
-// =========================================================
-
-// Función auxiliar para pedir datos sin usar cin >>
 string leerTextoEn(int x, int y, const string& placeholder, int maxCaracteres = 30) {
     string texto = "";
     ConsoleHelpers::mostrarCursor(true);
@@ -31,9 +26,9 @@ string leerTextoEn(int x, int y, const string& placeholder, int maxCaracteres = 
         ConsoleHelpers::goToXY(x + texto.size(), y);
 
         int tecla = _getch();
-        if (tecla == 13) break; // Enter
-        if (tecla == 27) { texto = ""; break; } // ESC cancela
-        if (tecla == 8) { if (!texto.empty()) texto.pop_back(); continue; } // Backspace
+        if (tecla == 13) break;
+        if (tecla == 27) { texto = ""; break; }
+        if (tecla == 8) { if (!texto.empty()) texto.pop_back(); continue; }
         if (tecla >= 32 && tecla < 127 && texto.size() < maxCaracteres) {
             texto.push_back((char)tecla);
         }
@@ -43,7 +38,12 @@ string leerTextoEn(int x, int y, const string& placeholder, int maxCaracteres = 
     return texto;
 }
 
-// Función que dibuja el Dashboard de Issues en la parte derecha
+void dibujarTarjetaMatriz(int x, int y, const string& titulo, const string& valor, const Color& colorValor) {
+    Pantalla::dibujarMatriz(Vistas::tarjetaResumen, x, y);
+    Pantalla::escribirEn(x + 2, y + 1, Pantalla::rellenar(titulo, 20), Lila, ColorFondo2);
+    Pantalla::escribirEn(x + 2, y + 2, Pantalla::rellenar(valor, 20), colorValor, ColorFondo2);
+}
+
 void dibujarDashboardIssues(Repositorio* repo) {
     VistaMenu::dibujarTituloPanel("ISSUES", "Lista simple: reportar, listar, ordenar");
 
@@ -52,89 +52,92 @@ void dibujarDashboardIssues(Repositorio* repo) {
     int cantPRs = repo->getPullRequests()->getTamanio();
     int cantNotis = repo->getNotificaciones()->getTamanio();
 
-    // Tarjetas superiores (repartidas en el nuevo ancho)
-    VistaMenu::dibujarTarjeta(45, 5, "Issues", to_string(cantIssues), "ListaSimple");
-    VistaMenu::dibujarTarjeta(75, 5, "Commits", to_string(cantCommits), "Pila");
-    VistaMenu::dibujarTarjeta(105, 5, "Pull requests", to_string(cantPRs), "ListaDoble");
-    VistaMenu::dibujarTarjeta(135, 5, "Notificaciones", to_string(cantNotis), "Cola");
+    dibujarTarjetaMatriz(45, 5, "ISSUES", to_string(cantIssues), Blanco);
+    dibujarTarjetaMatriz(71, 5, "COMMITS", to_string(cantCommits), Amarillo);
+    dibujarTarjetaMatriz(97, 5, "PULL REQUESTS", to_string(cantPRs), Cian);
+    dibujarTarjetaMatriz(123, 5, "NOTIFICACIONES", to_string(cantNotis), Verde);
 
-    // Línea divisoria para la lista
-    Pantalla::escribirEn(45, 10, string(85, '-'), ColorFondo3, ColorFondo1); // Un poco más corta para no chocar con el formulario
-    int y = 12;
-    int contador = 0;
+    Pantalla::dibujarMatriz(Vistas::barraTablaPR, 45, 12);
+    Pantalla::escribirEn(47, 13, "ID", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(52, 13, "TITULO", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(82, 13, "ETIQUETA", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(96, 13, "PRIORIDAD", Amarillo, ColorFondo2);
+
+    for (int f = 16; f < 36; f++) {
+        Pantalla::escribirEn(45, f, string(64, ' '), Blanco, ColorFondo1);
+    }
+
+    if (repo->getIssues()->estaVacia()) {
+        Pantalla::escribirEn(47, 17, "No hay issues registrados.", Lila, ColorFondo1);
+        return;
+    }
 
     Nodo<Issue*>* actual = repo->getIssues()->getCabeza();
-    while (actual != nullptr && contador < 5) {
-        Issue* i = actual->getDato();
-        string titulo = " #" + to_string(i->getIdEntidad()) + "  " + i->getTitulo();
-        Pantalla::escribirEn(45, y, Pantalla::rellenar(titulo, 55), Blanco, ColorFondo1);
+    int y = 16;
+    int contador = 0;
 
-        Pantalla::escribirEn(105, y, " " + i->getEtiqueta() + " ", Cian, ColorFondo2);
-        Pantalla::escribirEn(120, y, " PRIORIDAD " + to_string(i->getPrioridad()) + " ", Rosa, ColorFondo2);
+    while (actual != nullptr && contador < 9) {
+        Issue* i = actual->getDato();
+        Pantalla::escribirEn(47, y, "#" + to_string(i->getIdEntidad()), Cian, ColorFondo1);
+        Pantalla::escribirEn(52, y, Pantalla::rellenar(i->getTitulo(), 28), Blanco, ColorFondo1);
+        Pantalla::escribirEn(82, y, Pantalla::centrar(i->getEtiqueta(), 12), Cian, ColorFondo2);
+        Pantalla::escribirEn(96, y, " PRIO " + to_string(i->getPrioridad()) + " ", Rosa, ColorFondo2);
 
         actual = actual->getSiguiente();
         y += 2;
         contador++;
     }
-
-    if (repo->getIssues()->estaVacia()) {
-        Pantalla::escribirEn(45, 12, "No hay issues registrados.", Lila, ColorFondo1);
-    }
-    Pantalla::escribirEn(45, 10, string(85, '-'), ColorFondo3, ColorFondo1);
 }
 
 void dibujarFormularioIssue() {
-    int xInicio = 140;
-    int ancho = 45;
-    int yBase = 20;
+    int x = 111;
+    int y = 12;
 
-    Pantalla::escribirEn(xInicio, yBase - 2, "NUEVO ISSUE", Amarillo, ColorFondo1);
-
-    for (int i = 0; i < 20; i++) {
-        Pantalla::escribirEn(xInicio, yBase + i, string(ancho, ' '), Blanco, ColorFondo2);
-    }
-
-    Pantalla::escribirEn(xInicio + 2, yBase + 1, "Titulo", Blanco, ColorFondo2);
-
-    Pantalla::escribirEn(xInicio + 2, yBase + 4, "Descripcion", Blanco, ColorFondo2);
-
-    Pantalla::escribirEn(xInicio + 2, yBase + 7, "Etiqueta", Blanco, ColorFondo2);
-    Pantalla::escribirEn(xInicio + 25, yBase + 7, "Prioridad (1-3)", Blanco, ColorFondo2);
-
-    Pantalla::escribirEn(xInicio + 2, yBase + 11, "      [ GUARDAR ISSUE ]      ", ColorFondo1, Rosa);
+    Pantalla::dibujarMatriz(Vistas::panelFormularioPR, x, y);
+    Pantalla::escribirEn(x + 3, y + 2, "TITULO DEL ISSUE:", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 5, "DESCRIPCION:", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 8, "ETIQUETA (Bug / Mejora):", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 11, "PRIORIDAD (1-Alta, 2-Med, 3-Baja):", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 18, Pantalla::centrar("GUARDAR ISSUE", 32), ColorFondo1, Rosa);
 }
 
-// Función que dibuja el Dashboard de Commits (Lista en el centro)
 void dibujarDashboardCommits(Repositorio* repo) {
-    VistaMenu::dibujarTituloPanel("COMMITS", "Pila LIFO: el mas reciente queda arriba");
+    VistaMenu::dibujarTituloPanel("COMMITS", "Pila LIFO + HashTable O(1): historial de cambios");
 
     int cantCommits = repo->getCommits()->getLongitud();
 
-    Pantalla::escribirEn(45, 5, "Total:", ColorFondo3, ColorFondo1);
-    Pantalla::escribirEn(52, 5, to_string(cantCommits) + " commits", Amarillo, ColorFondo1);
+    dibujarTarjetaMatriz(45, 5, "TOTAL COMMITS", to_string(cantCommits), Amarillo);
+    dibujarTarjetaMatriz(71, 5, "ESTRUCTURA", "Pila + HashTable", Cian);
 
-    Pantalla::escribirEn(45, 7, string(105, '-'), ColorFondo3, ColorFondo1);
+    Pantalla::dibujarMatriz(Vistas::barraTablaPR, 45, 12);
+    Pantalla::escribirEn(47, 13, "HASH", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(57, 13, "MENSAJE", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(88, 13, "AUTOR", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(101, 13, "TAG", Amarillo, ColorFondo2);
+
+    for (int f = 16; f < 36; f++) {
+        Pantalla::escribirEn(45, f, string(64, ' '), Blanco, ColorFondo1);
+    }
 
     Pila<Commit*>* pila = repo->getCommits();
     if (pila->estaVacia()) {
-        Pantalla::escribirEn(45, 9, "No hay commits en el repositorio.", Lila, ColorFondo1);
+        Pantalla::escribirEn(47, 17, "No hay commits en el repositorio.", Lila, ColorFondo1);
         return;
     }
 
     Pila<Commit*> aux;
-    int y = 9;
+    int y = 16;
     int contador = 0;
 
-    while (!pila->estaVacia() && contador < 5) {
+    while (!pila->estaVacia() && contador < 9) {
         Commit* c = pila->peek();
 
-        Pantalla::escribirEn(45, y, Pantalla::rellenar(" " + c->getHash(), 10), Cian, ColorFondo2);
-        Pantalla::escribirEn(56, y, Pantalla::rellenar(" " + c->getMensaje(), 50), Blanco, ColorFondo1);
-
-        Pantalla::escribirEn(108, y, Pantalla::rellenar(" " + c->getUsernameAutor(), 12), Lila, ColorFondo2);
+        Pantalla::escribirEn(47, y, Pantalla::rellenar(c->getHash(), 8), Cian, ColorFondo2);
+        Pantalla::escribirEn(57, y, Pantalla::rellenar(c->getMensaje(), 29), Blanco, ColorFondo1);
+        Pantalla::escribirEn(88, y, Pantalla::rellenar(c->getUsernameAutor(), 11), Lila, ColorFondo2);
 
         if (contador == 0) {
-            Pantalla::escribirEn(122, y, " [ TOP ] ", ColorFondo1, Amarillo);
+            Pantalla::escribirEn(101, y, "[TOP]", ColorFondo1, Amarillo);
         }
 
         aux.push(c);
@@ -147,40 +150,191 @@ void dibujarDashboardCommits(Repositorio* repo) {
         pila->push(aux.peek());
         aux.pop();
     }
-
-    Pantalla::escribirEn(45, 7, string(105, '-'), ColorFondo3, ColorFondo1);
 }
-
 
 void dibujarAccionesCommits() {
-    int xInicio = 135;
-    int ancho = 50;
+    int x = 111;
+    int y = 12;
 
-    Pantalla::escribirEn(xInicio, 2, "PUSH (Nuevo Commit)", Amarillo, ColorFondo1);
-    for (int i = 0; i < 11; i++) Pantalla::escribirEn(xInicio, 4 + i, string(ancho, ' '), Blanco, ColorFondo2);
-
-    Pantalla::escribirEn(xInicio + 2, 5, "Mensaje:", Blanco, ColorFondo2);
-    Pantalla::escribirEn(xInicio + 2, 7, string(ancho - 4, '_'), ColorFondo3, ColorFondo2);
-
-    Pantalla::escribirEn(xInicio + 2, 9, "Archivos modificados:", Blanco, ColorFondo2);
-    Pantalla::escribirEn(xInicio + 2, 11, string(ancho - 4, '_'), ColorFondo3, ColorFondo2);
-
-    Pantalla::escribirEn(xInicio + 2, 13, "      [ HACER COMMIT ]      ", ColorFondo1, Rosa);
-
-    Pantalla::escribirEn(xInicio, 17, "FILTROS DE BUSQUEDA", Amarillo, ColorFondo1);
-    for (int i = 0; i < 10; i++) Pantalla::escribirEn(xInicio, 19 + i, string(ancho, ' '), Blanco, ColorFondo2);
-
-    Pantalla::escribirEn(xInicio + 2, 20, "Palabra en mensaje:", Blanco, ColorFondo2);
-    Pantalla::escribirEn(xInicio + 2, 22, string(ancho - 4, '_'), ColorFondo3, ColorFondo2);
-
-    Pantalla::escribirEn(xInicio + 2, 24, "Autor (username):", Blanco, ColorFondo2);
-    Pantalla::escribirEn(xInicio + 2, 26, string(ancho - 4, '_'), ColorFondo3, ColorFondo2);
+    Pantalla::dibujarMatriz(Vistas::panelFormularioCorto, x, y);
+    Pantalla::escribirEn(x + 3, y + 2, "MENSAJE / BUSQUEDA:", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 5, "ARCHIVOS MODIFICADOS:", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 10, Pantalla::centrar("EJECUTAR ACCION", 32), ColorFondo1, Rosa);
 }
 
+void dibujarDashboardPR(Repositorio* repo) {
+    VistaMenu::dibujarTituloPanel("PULL REQUESTS", "Lista Doble + HeapSort: revision y merge de ramas");
 
-// =========================================================
-// CLASE GESTOR REPOSITORIO
-// =========================================================
+    ListaDoble<PullRequest*>* prs = repo->getPullRequests();
+    int total = prs->getTamanio();
+    int abiertos = prs->contarSi([](PullRequest* p) { return p->getEstado() == "abierto"; });
+    int aprobados = prs->contarSi([](PullRequest* p) { return p->getEstado() == "aprobado"; });
+    int fusionados = prs->contarSi([](PullRequest* p) { return p->getEstado() == "fusionado"; });
+
+    dibujarTarjetaMatriz(45, 5, "TOTAL PRs", to_string(total), Blanco);
+    dibujarTarjetaMatriz(71, 5, "ABIERTOS", to_string(abiertos), Amarillo);
+    dibujarTarjetaMatriz(97, 5, "APROBADOS", to_string(aprobados), Cian);
+    dibujarTarjetaMatriz(123, 5, "FUSIONADOS", to_string(fusionados), Verde);
+
+    Pantalla::dibujarMatriz(Vistas::barraTablaPR, 45, 12);
+    Pantalla::escribirEn(47, 13, "IDX", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(52, 13, "TITULO", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(73, 13, "RAMAS", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(90, 13, "ESTADO", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(102, 13, "PRIO", Amarillo, ColorFondo2);
+
+    for (int f = 16; f < 36; f++) {
+        Pantalla::escribirEn(45, f, string(64, ' '), Blanco, ColorFondo1);
+    }
+
+    if (prs->estaVacia()) {
+        Pantalla::escribirEn(47, 17, "No hay Pull Requests registrados.", Lila, ColorFondo1);
+        return;
+    }
+
+    NodoDoble<PullRequest*>* actual = prs->getCabeza();
+    int y = 16;
+    int idx = 0;
+
+    while (actual != nullptr && idx < 9) {
+        PullRequest* pr = actual->getDato();
+        string ramas = pr->getRamaOrigen() + "->" + pr->getRamaDestino();
+
+        Color colorEstado = Amarillo;
+        if (pr->getEstado() == "aprobado") colorEstado = Cian;
+        else if (pr->getEstado() == "fusionado") colorEstado = Verde;
+        else if (pr->getEstado() == "rechazado") colorEstado = Rosa;
+
+        Pantalla::escribirEn(47, y, "[" + to_string(idx) + "]", Cian, ColorFondo1);
+        Pantalla::escribirEn(52, y, Pantalla::rellenar(pr->getTitulo(), 19), Blanco, ColorFondo1);
+        Pantalla::escribirEn(73, y, Pantalla::rellenar(ramas, 15), Lila, ColorFondo1);
+        Pantalla::escribirEn(90, y, Pantalla::centrar(pr->getEstado(), 10), colorEstado, ColorFondo2);
+        Pantalla::escribirEn(102, y, " P" + to_string(pr->getPrioridad()) + " ", Blanco, ColorFondo3);
+
+        actual = actual->getSiguiente();
+        y += 2;
+        idx++;
+    }
+}
+
+void dibujarFormularioPR() {
+    int x = 111;
+    int y = 12;
+
+    Pantalla::dibujarMatriz(Vistas::panelFormularioPR, x, y);
+    Pantalla::escribirEn(x + 3, y + 2, "TITULO DEL PR:", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 5, "RAMA ORIGEN:", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 8, "RAMA DESTINO:", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 11, "REVISOR (USERNAME):", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 14, "PRIORIDAD (1-Baja, 2-Med, 3-Alta):", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 18, Pantalla::centrar("CREAR PULL REQUEST", 32), ColorFondo1, Rosa);
+}
+
+void dibujarDashboardNotificaciones(Repositorio* repo) {
+    VistaMenu::dibujarTituloPanel("NOTIFICACIONES", "Cola FIFO: la primera en llegar es la primera en salir");
+
+    Cola<Notificacion*>* noti = repo->getNotificaciones();
+    int total = noti->getTamanio();
+    int noLeidas = noti->contarSi([](Notificacion* n) { return !n->estaLeido(); });
+    int leidas = noti->contarSi([](Notificacion* n) { return n->estaLeido(); });
+
+    dibujarTarjetaMatriz(45, 5, "TOTAL", to_string(total), Blanco);
+    dibujarTarjetaMatriz(71, 5, "PENDIENTES", to_string(noLeidas), Amarillo);
+    dibujarTarjetaMatriz(97, 5, "LEIDAS", to_string(leidas), Verde);
+
+    Pantalla::dibujarMatriz(Vistas::barraTablaPR, 45, 12);
+    Pantalla::escribirEn(47, 13, "ID", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(52, 13, "TIPO", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(64, 13, "MENSAJE", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(90, 13, "ESTADO", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(99, 13, "FECHA", Amarillo, ColorFondo2);
+
+    for (int f = 16; f < 36; f++) {
+        Pantalla::escribirEn(45, f, string(64, ' '), Blanco, ColorFondo1);
+    }
+
+    if (noti->estaVacia()) {
+        Pantalla::escribirEn(47, 17, "No hay notificaciones en la cola.", Lila, ColorFondo1);
+        return;
+    }
+
+    int iter = noti->getTamanio();
+    int y = 16;
+    for (int i = 0; i < iter; i++) {
+        Notificacion* n = noti->desencolar();
+        if (i < 9) {
+            Color colorEst = n->estaLeido() ? Verde : Amarillo;
+            string estTxt = n->estaLeido() ? "LEIDA" : "NUEVA";
+
+            Pantalla::escribirEn(47, y, "#" + to_string(n->getIdEntidad()), Cian, ColorFondo1);
+            Pantalla::escribirEn(52, y, Pantalla::rellenar(n->getTipo(), 10), Lila, ColorFondo1);
+            Pantalla::escribirEn(64, y, Pantalla::rellenar(n->getMensaje(), 24), Blanco, ColorFondo1);
+            Pantalla::escribirEn(90, y, Pantalla::centrar(estTxt, 7), colorEst, ColorFondo2);
+            Pantalla::escribirEn(99, y, Pantalla::rellenar(n->getFecha(), 10), Blanco, ColorFondo1);
+            y += 2;
+        }
+        noti->enqueue(n);
+    }
+}
+
+void dibujarFormularioNotificacion() {
+    int x = 111;
+    int y = 12;
+
+    Pantalla::dibujarMatriz(Vistas::panelFormularioCorto, x, y);
+    Pantalla::escribirEn(x + 3, y + 2, "MENSAJE DE NOTIFICACION:", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 5, "TIPO (PR / Issue / Info):", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 10, Pantalla::centrar("ENCOLAR NOTIFICACION", 32), ColorFondo1, Rosa);
+}
+
+void dibujarDashboardRamas(Repositorio* repo) {
+    VistaMenu::dibujarTituloPanel("RAMAS", "Lista Circular: navegacion ciclica y subramas recursivas");
+
+    ListaCircular<Rama*>* ramas = repo->getRamas();
+    int total = ramas->getTamanio();
+
+    dibujarTarjetaMatriz(45, 5, "TOTAL RAMAS", to_string(total), Cian);
+    dibujarTarjetaMatriz(71, 5, "ESTRUCTURA", "Lista Circular", Amarillo);
+
+    Pantalla::dibujarMatriz(Vistas::barraTablaPR, 45, 12);
+    Pantalla::escribirEn(47, 13, "ID", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(53, 13, "NOMBRE DE RAMA", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(82, 13, "FECHA", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(97, 13, "SUBRAMAS", Amarillo, ColorFondo2);
+
+    for (int f = 16; f < 36; f++) {
+        Pantalla::escribirEn(45, f, string(64, ' '), Blanco, ColorFondo1);
+    }
+
+    if (ramas->estaVacia()) {
+        Pantalla::escribirEn(47, 17, "No hay ramas registradas.", Lila, ColorFondo1);
+        return;
+    }
+
+    int y = 16;
+    int idx = 0;
+    ramas->contarSi([&y, &idx](Rama* r) {
+        if (idx < 9) {
+            Pantalla::escribirEn(47, y, "#" + to_string(r->getIdEntidad()), Cian, ColorFondo1);
+            Pantalla::escribirEn(53, y, Pantalla::rellenar(r->getNombre(), 27), Blanco, ColorFondo1);
+            Pantalla::escribirEn(82, y, Pantalla::rellenar(r->getFechaCreacion(), 12), Lila, ColorFondo1);
+            Pantalla::escribirEn(97, y, Pantalla::centrar(to_string(r->contarSubramas()), 8), Verde, ColorFondo2);
+            y += 2;
+            idx++;
+        }
+        return false;
+        });
+}
+
+void dibujarFormularioRama() {
+    int x = 111;
+    int y = 12;
+
+    Pantalla::dibujarMatriz(Vistas::panelFormularioCorto, x, y);
+    Pantalla::escribirEn(x + 3, y + 2, "NOMBRE DE LA RAMA:", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 5, "RAMA PADRE (OPCIONAL):", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 10, Pantalla::centrar("CREAR / BUSCAR RAMA", 32), ColorFondo1, Rosa);
+}
 
 class GestorRepositorio {
 private:
@@ -216,7 +370,6 @@ public:
     void ejecutar();
 };
 
-
 void GestorRepositorio::ejecutar() {
     bool salir = false;
 
@@ -249,7 +402,7 @@ void GestorRepositorio::ejecutar() {
                 }
             );
 
-            if (accion == -1) accion = 8; // ESC cierra sesión
+            if (accion == -1) accion = 8;
 
             switch (accion) {
             case 1: menuIssues(); break;
@@ -292,36 +445,28 @@ void GestorRepositorio::menuIssues() {
                 { "Ordenar Issues", 3 },
                 { "Volver al Menu", 0 }
             },
-            [this]() { dibujarDashboardIssues(this->repo); }
+            [this]() {
+                dibujarDashboardIssues(this->repo);
+                dibujarFormularioIssue();
+            }
         );
+
+        Pantalla::escribirEn(45, 38, string(90, ' '), Blanco, ColorFondo1);
 
         switch (accion) {
         case 1:
-            dibujarDashboardIssues(repo);
             break;
 
         case 2: {
+            int x = 114;
+            int y = 12;
 
-            dibujarDashboardIssues(repo);
-
-            dibujarFormularioIssue();
-
-            int xForm = 142;
-            int yForm = 20;
-
-            Pantalla::escribirEn(xForm, yForm + 2, string(40, '_'), ColorFondo3, ColorFondo2);
-            string titulo = leerTextoEn(xForm + 1, yForm + 2, "Ingrese titulo", 38);
+            string titulo = leerTextoEn(x, y + 3, "Ingrese titulo", 30);
             if (titulo.empty()) break;
 
-
-            Pantalla::escribirEn(xForm, yForm + 5, string(40, '_'), ColorFondo3, ColorFondo2);
-            string desc = leerTextoEn(xForm + 1, yForm + 5, "Ingrese descripcion", 38);
-
-            Pantalla::escribirEn(xForm, yForm + 8, string(20, '_'), ColorFondo3, ColorFondo2);
-            string etiqueta = leerTextoEn(xForm + 1, yForm + 8, "Ej. Bug", 18);
-
-            Pantalla::escribirEn(xForm + 23, yForm + 8, string(10, '_'), ColorFondo3, ColorFondo2);
-            string prioridadStr = leerTextoEn(xForm + 24, yForm + 8, "1", 2);
+            string desc = leerTextoEn(x, y + 6, "Ingrese descripcion", 30);
+            string etiqueta = leerTextoEn(x, y + 9, "Bug", 30);
+            string prioridadStr = leerTextoEn(x, y + 12, "1", 2);
 
             int prioridad = 1;
             try { prioridad = stoi(prioridadStr); }
@@ -331,19 +476,15 @@ void GestorRepositorio::menuIssues() {
             Issue* nuevoIssue = new Issue(nuevoId, "29/09/2026", titulo, desc, etiqueta, prioridad);
             repo->agregarIssue(nuevoIssue);
 
-            Pantalla::escribirEn(xForm, yForm + 13, ">>> Issue creado exitosamente!", Verde, ColorFondo1);
-            Pantalla::escribirEn(xForm, yForm + 14, "Presione una tecla para volver...", Lila, ColorFondo1);
+            Pantalla::escribirEn(45, 38, ">>> Issue #" + to_string(nuevoId) + " creado exitosamente.", Verde, ColorFondo1);
             _getch();
-
-            dibujarDashboardIssues(repo);
             break;
         }
         case 3: {
             repo->ordenarIssuesPorPrioridad();
             dibujarDashboardIssues(repo);
-            Pantalla::escribirEn(45, 25, ">>> Issues ordenados por prioridad.", Amarillo, ColorFondo1);
+            Pantalla::escribirEn(45, 38, ">>> Issues ordenados por prioridad (QuickSort).", Amarillo, ColorFondo1);
             _getch();
-            dibujarDashboardIssues(repo);
             break;
         }
         }
@@ -357,16 +498,15 @@ void GestorRepositorio::menuCommits() {
             usuarioActual->getUsername(),
             usuarioActual->getRol(),
             {
-                { "Ver Historial",      1 },
-                { "Hacer Commit (Push)", 2 },
-                { "Deshacer Commit",    3 },
-                { "Ver Tope (Peek)",    4 },
-                { "Invertir Pila",      5 },
-                { "Ordenar (MergeSort)",6 },
-                { "Buscar por Hash",    7 },
-                { "Filtrar Palabra",    8 },
-                { "Filtrar Autor",      9 },
-                { "Volver al Menu",     0 }
+                { "Hacer Commit (Push)", 1 },
+                { "Deshacer Commit",     2 },
+                { "Ver Tope (Peek)",     3 },
+                { "Invertir Pila",       4 },
+                { "Ordenar (MergeSort)", 5 },
+                { "Buscar por Hash",     6 },
+                { "Filtrar Palabra",     7 },
+                { "Filtrar Autor",       8 },
+                { "Volver al Menu",      0 }
             },
             [this]() {
                 dibujarDashboardCommits(this->repo);
@@ -374,167 +514,248 @@ void GestorRepositorio::menuCommits() {
             }
         );
 
-        Pantalla::escribirEn(45, 25, string(100, ' '), Blanco, ColorFondo1);
+        Pantalla::escribirEn(45, 38, string(90, ' '), Blanco, ColorFondo1);
+
+        switch (accion) {
+        case 1: {
+            int x = 114;
+            int y = 12;
+
+            string msg = leerTextoEn(x, y + 3, "feat: cambio...", 30);
+            if (msg.empty()) break;
+
+            string arch = leerTextoEn(x, y + 6, "main.cpp", 30);
+
+            Usuario* autorCommit = new Usuario(1, "04/10/2026", usuarioActual->getUsername(), "mail@mail.com", usuarioActual->getNombre(), "04/10/2026");
+            Commit* c = new Commit(1, "04/10/2026", "", msg, autorCommit, nullptr, arch);
+            repo->agregarCommit(c);
+
+            Pantalla::escribirEn(45, 38, ">>> Commit guardado: " + c->getHash(), Verde, ColorFondo1);
+            _getch();
+            break;
+        }
+        case 2: {
+            if (repo->getCommits()->estaVacia()) {
+                Pantalla::escribirEn(45, 38, "[!] La pila esta vacia.", Rosa, ColorFondo1);
+            }
+            else {
+                Commit* c = repo->getCommits()->peek();
+                repo->getCommits()->pop();
+                Pantalla::escribirEn(45, 38, ">>> Commit deshecho: " + c->getMensaje(), Amarillo, ColorFondo1);
+            }
+            _getch();
+            break;
+        }
+        case 3: {
+            if (!repo->getCommits()->estaVacia()) {
+                Commit* c = repo->getCommits()->peek();
+                Pantalla::escribirEn(45, 38, ">>> TOPE: " + c->getHash() + " - " + c->getMensaje(), Cian, ColorFondo1);
+            }
+            else {
+                Pantalla::escribirEn(45, 38, "[!] La pila esta vacia.", Rosa, ColorFondo1);
+            }
+            _getch();
+            break;
+        }
+        case 4: {
+            repo->getCommits()->invertir();
+            Pantalla::escribirEn(45, 38, ">>> Pila invertida correctamente.", Verde, ColorFondo1);
+            _getch();
+            break;
+        }
+        case 5: {
+            repo->ordenarCommitsPorMensaje();
+            Pantalla::escribirEn(45, 38, ">>> Commits ordenados por mensaje (MergeSort).", Verde, ColorFondo1);
+            _getch();
+            break;
+        }
+        case 6: {
+            int x = 114;
+            int y = 12;
+            string hash = leerTextoEn(x, y + 3, "Hash a buscar...", 30);
+            if (hash.empty()) break;
+
+            Commit* c = repo->buscarCommitPorHash(hash);
+            if (c != nullptr) {
+                Pantalla::escribirEn(45, 38, ">>> [OK] Encontrado: " + c->getMensaje(), Verde, ColorFondo1);
+            }
+            else {
+                Pantalla::escribirEn(45, 38, "[!] No existe el hash: " + hash, Rosa, ColorFondo1);
+            }
+            _getch();
+            break;
+        }
+        case 7: {
+            int x = 114;
+            int y = 12;
+            string palabra = leerTextoEn(x, y + 3, "Palabra en mensaje...", 30);
+            if (palabra.empty()) break;
+
+            for (int f = 16; f < 36; f++) Pantalla::escribirEn(45, f, string(64, ' '), Blanco, ColorFondo1);
+
+            int yRow = 16;
+            int contador = 0;
+            Pila<Commit*>* pila = repo->getCommits();
+            Pila<Commit*> aux;
+
+            while (!pila->estaVacia()) {
+                Commit* c = pila->peek();
+                if (c->getMensaje().find(palabra) != string::npos && contador < 9) {
+                    Pantalla::escribirEn(47, yRow, Pantalla::rellenar(c->getHash(), 8), Cian, ColorFondo2);
+                    Pantalla::escribirEn(57, yRow, Pantalla::rellenar(c->getMensaje(), 29), Blanco, ColorFondo1);
+                    Pantalla::escribirEn(88, yRow, Pantalla::rellenar(c->getUsernameAutor(), 11), Lila, ColorFondo2);
+                    yRow += 2;
+                    contador++;
+                }
+                aux.push(c);
+                pila->pop();
+            }
+
+            while (!aux.estaVacia()) {
+                pila->push(aux.peek());
+                aux.pop();
+            }
+
+            Pantalla::escribirEn(45, 38, ">>> " + to_string(contador) + " commits encontrados con '" + palabra + "'.", Verde, ColorFondo1);
+            _getch();
+            break;
+        }
+        case 8: {
+            int x = 114;
+            int y = 12;
+            string autor = leerTextoEn(x, y + 3, "Username del autor...", 30);
+            if (autor.empty()) break;
+
+            for (int f = 16; f < 36; f++) Pantalla::escribirEn(45, f, string(64, ' '), Blanco, ColorFondo1);
+
+            int yRow = 16;
+            int contador = 0;
+            Pila<Commit*>* pila = repo->getCommits();
+            Pila<Commit*> aux;
+
+            while (!pila->estaVacia()) {
+                Commit* c = pila->peek();
+                if (c->getUsernameAutor() == autor && contador < 9) {
+                    Pantalla::escribirEn(47, yRow, Pantalla::rellenar(c->getHash(), 8), Cian, ColorFondo2);
+                    Pantalla::escribirEn(57, yRow, Pantalla::rellenar(c->getMensaje(), 29), Blanco, ColorFondo1);
+                    Pantalla::escribirEn(88, yRow, Pantalla::rellenar(c->getUsernameAutor(), 11), Lila, ColorFondo2);
+                    yRow += 2;
+                    contador++;
+                }
+                aux.push(c);
+                pila->pop();
+            }
+
+            while (!aux.estaVacia()) {
+                pila->push(aux.peek());
+                aux.pop();
+            }
+
+            Pantalla::escribirEn(45, 38, ">>> " + to_string(contador) + " commits de '" + autor + "'.", Verde, ColorFondo1);
+            _getch();
+            break;
+        }
+        }
+    } while (accion != 0);
+}
+
+void GestorRepositorio::menuPullRequests() {
+    int accion = -1;
+    do {
+        accion = VistaMenu::ejecutarSubMenu(
+            usuarioActual->getUsername(),
+            usuarioActual->getRol(),
+            {
+                { "Ver Pull Requests",    1 },
+                { "Crear Pull Request",   2 },
+                { "Ordenar (HeapSort)",   3 },
+                { "Aprobar PR",           4 },
+                { "Rechazar PR",          5 },
+                { "Mergear PR",           6 },
+                { "Volver al Menu",       0 }
+            },
+            [this]() {
+                dibujarDashboardPR(this->repo);
+                dibujarFormularioPR();
+            }
+        );
+
+        Pantalla::escribirEn(45, 38, string(90, ' '), Blanco, ColorFondo1);
 
         switch (accion) {
         case 1:
             break;
 
         case 2: {
-            int xForm = 137;
-            int yForm = 4;
+            int x = 114;
+            int y = 12;
 
-            string msg = leerTextoEn(xForm, yForm + 3, "feat: describe el cambio", 44);
-            if (msg.empty()) break;
+            string titulo = leerTextoEn(x, y + 3, "feat: nuevo modulo...", 30);
+            if (titulo.empty()) break;
 
-            string arch = leerTextoEn(xForm, yForm + 7, "main.cpp, pila.h", 44);
+            string ramaOrigen = leerTextoEn(x, y + 6, "feature/login", 30);
+            string ramaDestino = leerTextoEn(x, y + 9, "develop", 30);
+            string usernameRevisor = leerTextoEn(x, y + 12, "valeria", 30);
+            string prioStr = leerTextoEn(x, y + 15, "3", 2);
 
-            Usuario* autorCommit = new Usuario(1, "04/10/2026", usuarioActual->getUsername(), "mail@mail.com", usuarioActual->getNombre(), "04/10/2026");
-            Commit* c = new Commit(1, "04/10/2026", "", msg, autorCommit, nullptr, arch);
-            repo->agregarCommit(c);
+            int prioridad = 1;
+            try { prioridad = stoi(prioStr); }
+            catch (...) {}
 
-            Pantalla::escribirEn(45, 25, ">>> Commit guardado: " + c->getHash(), Verde, ColorFondo1);
+            Usuario autorPR(1, "04/10/2026", usuarioActual->getUsername(), "mail@mail.com", usuarioActual->getNombre(), "04/10/2026");
+            Usuario revisorPR(2, "04/10/2026", usernameRevisor, usernameRevisor + "@mail.com", usernameRevisor, "04/10/2026");
+
+            int nuevoId = repo->getPullRequests()->getTamanio() + 1;
+            PullRequest* pr = new PullRequest(nuevoId, "04/10/2026", titulo, ramaOrigen,
+                ramaDestino, "abierto", prioridad, autorPR, revisorPR);
+            repo->agregarPullRequest(pr);
+
+            Pantalla::escribirEn(45, 38, ">>> Pull Request #" + to_string(nuevoId) + " creado correctamente.", Verde, ColorFondo1);
             _getch();
             break;
         }
         case 3: {
-            if (repo->getCommits()->estaVacia()) {
-                Pantalla::escribirEn(45, 25, "[!] La pila esta vacia.", Rosa, ColorFondo1);
-            }
-            else {
-                Commit* c = repo->getCommits()->peek();
-                repo->getCommits()->pop();
-                Pantalla::escribirEn(45, 25, ">>> Commit deshecho: " + c->getMensaje(), Amarillo, ColorFondo1);
-            }
+            repo->ordenarPullRequestsPorPrioridad();
+            dibujarDashboardPR(repo);
+            Pantalla::escribirEn(45, 38, ">>> Pull Requests ordenados por prioridad (HeapSort).", Amarillo, ColorFondo1);
             _getch();
             break;
         }
-        case 4: {
-            if (!repo->getCommits()->estaVacia()) {
-                Commit* c = repo->getCommits()->peek();
-                Pantalla::escribirEn(45, 25, ">>> TOPE: " + c->getHash() + " - " + c->getMensaje(), Cian, ColorFondo1);
-            }
-            _getch();
-            break;
-        }
-        case 5: {
-            repo->getCommits()->invertir();
-            Pantalla::escribirEn(45, 25, ">>> Pila invertida correctamente.", Verde, ColorFondo1);
-            _getch();
-            break;
-        }
+        case 4:
+        case 5:
         case 6: {
-            repo->ordenarCommitsPorMensaje();
-            Pantalla::escribirEn(45, 25, ">>> Pila ordenada por mensaje.", Verde, ColorFondo1);
-            _getch();
-            break;
-        }
-        case 7: {
-            int xForm = 137;
-            int yForm = 19;
-            string hash = leerTextoEn(xForm, yForm + 8, "Ingrese Hash a buscar...", 44); // Ajustado
-            if (hash.empty()) break;
-
-            Commit* c = repo->buscarCommitPorHash(hash);
-            if (c != nullptr) {
-                Pantalla::escribirEn(45, 25, ">>> [OK] Hash encontrado: " + c->getMensaje(), Verde, ColorFondo1);
-            }
-            else {
-                Pantalla::escribirEn(45, 25, ">>> [!] No existe el hash: " + hash, Rosa, ColorFondo1);
-            }
-            _getch();
-            break;
-        }
-        case 8: {
-            int xForm = 137;
-            int yForm = 19;
-            string palabra = leerTextoEn(xForm, yForm + 3, "Ej. fix, login...", 44);
-            if (palabra.empty()) break;
-
-            for (int i = 9; i < 24; i++) Pantalla::escribirEn(45, i, string(105, ' '), Blanco, ColorFondo1);
-            Pantalla::escribirEn(45, 7, string(105, '-'), ColorFondo3, ColorFondo1);
-
-            int y = 9;
-            int contador = 0;
-            Pila<Commit*>* pila = repo->getCommits();
-            Pila<Commit*> aux;
-
-            while (!pila->estaVacia()) {
-                Commit* c = pila->peek();
-
-                if (c->getMensaje().find(palabra) != string::npos) {
-                    Pantalla::escribirEn(45, y, Pantalla::rellenar(" " + c->getHash(), 10), Cian, ColorFondo2);
-                    Pantalla::escribirEn(56, y, Pantalla::rellenar(" " + c->getMensaje(), 50), Blanco, ColorFondo1);
-                    Pantalla::escribirEn(108, y, Pantalla::rellenar(" " + c->getUsernameAutor(), 12), Lila, ColorFondo2);
-
-                    if (contador == 0) {
-                        Pantalla::escribirEn(122, y, " [ TOP ] ", ColorFondo1, Amarillo);
-                    }
-                    y += 2;
-                    contador++;
-                }
-
-                aux.push(c);
-                pila->pop();
+            if (repo->getPullRequests()->estaVacia()) {
+                Pantalla::escribirEn(45, 38, "[!] No hay Pull Requests registrados.", Rosa, ColorFondo1);
+                _getch();
+                break;
             }
 
-            while (!aux.estaVacia()) {
-                pila->push(aux.peek());
-                aux.pop();
+            Pantalla::escribirEn(45, 38, "Ingrese el IDX del PR a modificar: ", Amarillo, ColorFondo1);
+            string idxStr = leerTextoEn(80, 38, "0", 4);
+            if (idxStr.empty()) break;
+
+            int idx = -1;
+            try { idx = stoi(idxStr); }
+            catch (...) {}
+
+            PullRequest* pr = obtenerPRPorIndice(idx);
+            if (pr == nullptr) {
+                Pantalla::escribirEn(45, 38, "[!] Indice invalido. Intente nuevamente.          ", Rosa, ColorFondo1);
+                _getch();
+                break;
             }
 
-            if (contador == 0) {
-                Pantalla::escribirEn(45, 9, "No se encontraron commits con la palabra: " + palabra, Lila, ColorFondo1);
+            if (accion == 4) {
+                pr->aprobar();
+                Pantalla::escribirEn(45, 38, ">>> PR [" + to_string(idx) + "] APROBADO correctamente.              ", Cian, ColorFondo1);
             }
-            else {
-                Pantalla::escribirEn(45, y + 1, ">>> " + to_string(contador) + " commits encontrados con '" + palabra + "'", Verde, ColorFondo1);
+            else if (accion == 5) {
+                pr->rechazar();
+                Pantalla::escribirEn(45, 38, ">>> PR [" + to_string(idx) + "] RECHAZADO.                           ", Rosa, ColorFondo1);
             }
-            _getch();
-            break;
-        }
-        case 9: {
-            int xForm = 137;
-            int yForm = 19;
-            string autor = leerTextoEn(xForm, yForm + 7, "Ej. michael, admin_root", 44);
-            if (autor.empty()) break;
-
-            for (int i = 9; i < 24; i++) Pantalla::escribirEn(45, i, string(105, ' '), Blanco, ColorFondo1);
-            Pantalla::escribirEn(45, 7, string(105, '-'), ColorFondo3, ColorFondo1);
-
-            int y = 9;
-            int contador = 0;
-            Pila<Commit*>* pila = repo->getCommits();
-            Pila<Commit*> aux;
-
-            while (!pila->estaVacia()) {
-                Commit* c = pila->peek();
-
-                if (c->getUsernameAutor() == autor) {
-                    Pantalla::escribirEn(45, y, Pantalla::rellenar(" " + c->getHash(), 10), Cian, ColorFondo2);
-                    Pantalla::escribirEn(56, y, Pantalla::rellenar(" " + c->getMensaje(), 50), Blanco, ColorFondo1);
-                    Pantalla::escribirEn(108, y, Pantalla::rellenar(" " + c->getUsernameAutor(), 12), Lila, ColorFondo2);
-
-                    if (contador == 0) {
-                        Pantalla::escribirEn(122, y, " [ TOP ] ", ColorFondo1, Amarillo);
-                    }
-                    y += 2;
-                    contador++;
-                }
-
-                aux.push(c);
-                pila->pop();
-            }
-
-            while (!aux.estaVacia()) {
-                pila->push(aux.peek());
-                aux.pop();
-            }
-
-            if (contador == 0) {
-                Pantalla::escribirEn(45, 9, "No se encontraron commits del autor: " + autor, Lila, ColorFondo1);
-            }
-            else {
-                Pantalla::escribirEn(45, y + 1, ">>> " + to_string(contador) + " commits de '" + autor + "'", Verde, ColorFondo1);
+            else if (accion == 6) {
+                pr->mergear();
+                Pantalla::escribirEn(45, 38, ">>> PR [" + to_string(idx) + "] FUSIONADO (Merged) correctamente.    ", Verde, ColorFondo1);
             }
             _getch();
             break;
@@ -543,226 +764,197 @@ void GestorRepositorio::menuCommits() {
     } while (accion != 0);
 }
 
-
-void GestorRepositorio::menuPullRequests() {
-    int opc = -1;
-    do {
-        system("cls");
-        mostrarTituloSubmenu("GESTION DE PULL REQUESTS");
-        cout << endl;
-        cout << "\t1. Crear Pull Request\n";
-        cout << "\t2. Ver todos los Pull Requests\n";
-        cout << "\t3. Ordenar PRs por Prioridad (HeapSort)\n";
-        cout << "\t4. Aprobar PR\n";
-        cout << "\t5. Rechazar PR\n";
-        cout << "\t6. Mergear PR\n";
-        cout << "\t0. Volver\n";
-        cout << endl;
-        cout << " Opcion: ";
-        cin >> opc;
-
-        if (opc == 1) {
-            string titulo, ramaOrigen, ramaDestino, usernameAutor, usernameRevisor;
-            int prioridad;
-
-            cout << "Titulo del PR: ";
-            cin.ignore();
-            getline(cin, titulo);
-            cout << "Rama origen: ";
-            getline(cin, ramaOrigen);
-            cout << "Rama destino: ";
-            getline(cin, ramaDestino);
-            cout << "Username del autor: ";
-            getline(cin, usernameAutor);
-            cout << "Username del revisor asignado: ";
-            getline(cin, usernameRevisor);
-            cout << "Prioridad (3-Alta, 2-Media, 1-Baja): ";
-            cin >> prioridad;
-            Usuario autorPR(1, "04/10/2026", usernameAutor, usernameAutor + "@mail.com", usernameAutor, "04/10/2026");
-            Usuario revisorPR(2, "04/10/2026", usernameRevisor, usernameRevisor + "@mail.com", usernameRevisor, "04/10/2026");
-            PullRequest* pr = new PullRequest(1, "04/10/2026", titulo, ramaOrigen,
-                ramaDestino, "abierto", prioridad, autorPR, revisorPR);
-            repo->agregarPullRequest(pr);
-            system("pause");
-        }
-        else if (opc == 2) {
-            repo->listarPullRequests();
-            system("pause");
-        }
-        else if (opc == 3) {
-            repo->ordenarPullRequestsPorPrioridad();
-            system("pause");
-        }
-        else if (opc == 4 || opc == 5 || opc == 6) {
-            ListaDoble<PullRequest*>* prs = repo->getPullRequests();
-            if (prs->getTamanio() == 0) {
-                cout << "\n[!] No hay Pull Requests registrados.\n";
-                system("pause");
-                continue;
-            }
-
-            cout << "\n--- PRs DISPONIBLES ---\n";
-            NodoDoble<PullRequest*>* aux = prs->getCabeza();
-            int idx = 0;
-            while (aux != nullptr) {
-                cout << " [" << idx << "] " << aux->getDato()->toString() << endl;
-                aux = aux->getSiguiente();
-                idx++;
-            }
-
-            int seleccion;
-            cout << "\nSeleccione el indice del PR: ";
-            cin >> seleccion;
-
-            PullRequest* pr = obtenerPRPorIndice(seleccion);
-            if (pr == nullptr) {
-                cout << "[!] Indice invalido.\n";
-                system("pause");
-                continue;
-            }
-
-            if (opc == 4) {
-                pr->aprobar();
-            }
-            else if (opc == 5) {
-                pr->rechazar();
-            }
-            else if (opc == 6) {
-                pr->mergear();
-            }
-            system("pause");
-        }
-    } while (opc != 0);
-}
-
 void GestorRepositorio::menuNotificaciones() {
-    int opc = -1;
+    int accion = -1;
     do {
-        system("cls");
-        mostrarTituloSubmenu("GESTION DE NOTIFICACIONES (COLA)");
-        cout << endl;
-        cout << "\t1. Generar notificacion de prueba (Enqueue)\n";
-        cout << "\t2. Leer y borrar notificacion mas antigua (Dequeue)\n";
-        cout << "\t3. Marcar la primera notificacion como leida\n";
-        cout << "\t0. Volver\n";
-        cout << " Opcion: ";
-        cin >> opc;
+        accion = VistaMenu::ejecutarSubMenu(
+            usuarioActual->getUsername(),
+            usuarioActual->getRol(),
+            {
+                { "Ver Notificaciones",    1 },
+                { "Nueva Notificacion",    2 },
+                { "Desencolar (Dequeue)",  3 },
+                { "Marcar Frente Leida",   4 },
+                { "Eliminar Leidas",       5 },
+                { "Volver al Menu",        0 }
+            },
+            [this]() {
+                dibujarDashboardNotificaciones(this->repo);
+                dibujarFormularioNotificacion();
+            }
+        );
 
-        if (opc == 1) {
-            Notificacion* n = new Notificacion(1, "29/09/2026",
-                "Alguien comento tu PR", "PullRequest", false, "29/09/2026");
+        Pantalla::escribirEn(45, 38, string(90, ' '), Blanco, ColorFondo1);
+
+        switch (accion) {
+        case 1:
+            break;
+
+        case 2: {
+            int x = 114;
+            int y = 12;
+
+            string msg = leerTextoEn(x, y + 3, "Nuevo comentario...", 30);
+            if (msg.empty()) break;
+
+            string tipo = leerTextoEn(x, y + 6, "PullRequest", 30);
+            if (tipo.empty()) tipo = "Info";
+
+            int nuevoId = repo->getNotificaciones()->getTamanio() + 1;
+            Notificacion* n = new Notificacion(nuevoId, "22/11/2026", msg, tipo, false, "22/11/2026");
             repo->agregarNotificacion(n);
-            system("pause");
+
+            Pantalla::escribirEn(45, 38, ">>> Notificacion #" + to_string(nuevoId) + " encolada correctamente.", Verde, ColorFondo1);
+            _getch();
+            break;
         }
-        else if (opc == 2) {
+        case 3: {
             if (repo->getNotificaciones()->estaVacia()) {
-                cout << "\n[!] No hay notificaciones pendientes.\n";
+                Pantalla::escribirEn(45, 38, "[!] No hay notificaciones pendientes.", Rosa, ColorFondo1);
             }
             else {
                 Notificacion* extraida = repo->getNotificaciones()->desencolar();
-                cout << "\nNotificacion extraida: " << extraida->toString() << endl;
+                Pantalla::escribirEn(45, 38, ">>> Extraida: " + extraida->getMensaje(), Amarillo, ColorFondo1);
                 delete extraida;
             }
-            system("pause");
+            _getch();
+            break;
         }
-        else if (opc == 3) {
+        case 4: {
             if (repo->getNotificaciones()->estaVacia()) {
-                cout << "\n[!] No hay notificaciones.\n";
+                Pantalla::escribirEn(45, 38, "[!] No hay notificaciones.", Rosa, ColorFondo1);
             }
             else {
                 Notificacion* n = repo->getNotificaciones()->frente();
                 n->marcarLeido();
-                cout << "\nNotificacion marcada como leida:\n " << n->toString() << endl;
+                Pantalla::escribirEn(45, 38, ">>> Notificacion #" + to_string(n->getIdEntidad()) + " marcada como leida.", Cian, ColorFondo1);
             }
-            system("pause");
+            _getch();
+            break;
         }
-    } while (opc != 0);
+        case 5: {
+            if (repo->getNotificaciones()->estaVacia()) {
+                Pantalla::escribirEn(45, 38, "[!] La cola esta vacia.", Rosa, ColorFondo1);
+            }
+            else {
+                repo->getNotificaciones()->eliminarSi([](Notificacion* n) {
+                    return n->estaLeido();
+                    });
+                Pantalla::escribirEn(45, 38, ">>> Notificaciones leidas eliminadas de la cola.", Verde, ColorFondo1);
+            }
+            _getch();
+            break;
+        }
+        }
+    } while (accion != 0);
 }
 
 void GestorRepositorio::menuRamas() {
-    int opc = -1;
+    int accion = -1;
     do {
-        system("cls");
-        mostrarTituloSubmenu("GESTION DE RAMAS (LISTA CIRCULAR)");
-        cout << "\n\t1. Crear nueva Rama\n";
-        cout << "\t2. Ver todas las Ramas\n";
-        cout << "\t3. Recorrido recursivo de Ramas\n";
-        cout << "\t4. Contar subramas de una rama\n";
-        cout << "\t5. Buscar rama por nombre\n";
-        cout << "\t0. Volver\n\n Opcion: ";
-        cin >> opc;
+        accion = VistaMenu::ejecutarSubMenu(
+            usuarioActual->getUsername(),
+            usuarioActual->getRol(),
+            {
+                { "Ver Ramas",            1 },
+                { "Crear Nueva Rama",     2 },
+                { "Rotar Lista Circular", 3 },
+                { "Contar Subramas",      4 },
+                { "Buscar por Nombre",    5 },
+                { "Volver al Menu",       0 }
+            },
+            [this]() {
+                dibujarDashboardRamas(this->repo);
+                dibujarFormularioRama();
+            }
+        );
 
-        if (opc == 1) {
-            string nombreRama;
-            cout << "Ingrese el nombre de la nueva rama: ";
-            cin >> nombreRama;
-            Rama* nuevaRama = new Rama(1, "04/10/2026", nombreRama);
+        Pantalla::escribirEn(45, 38, string(90, ' '), Blanco, ColorFondo1);
+
+        switch (accion) {
+        case 1:
+            break;
+
+        case 2: {
+            int x = 114;
+            int y = 12;
+
+            string nombreRama = leerTextoEn(x, y + 3, "feature/nueva-rama", 30);
+            if (nombreRama.empty()) break;
+
+            string nombrePadre = leerTextoEn(x, y + 6, "(vacio = raiz)", 30);
+
+            int nuevoId = repo->getRamas()->getTamanio() + 1;
+            Rama* nuevaRama = new Rama(nuevoId, "22/11/2026", nombreRama);
+
+            if (!nombrePadre.empty()) {
+                Rama* padre = repo->getRamas()->buscarSi([&nombrePadre](Rama* r) {
+                    return r->getNombre() == nombrePadre;
+                    });
+                if (padre != nullptr) {
+                    padre->agregarSubrama(nuevaRama);
+                    Pantalla::escribirEn(45, 38, ">>> Subrama '" + nombreRama + "' agregada a '" + nombrePadre + "'.", Verde, ColorFondo1);
+                    _getch();
+                    break;
+                }
+            }
+
             repo->getRamas()->insertar(nuevaRama);
-            cout << "\nRama '" << nombreRama << "' creada.\n";
-            system("pause");
+            Pantalla::escribirEn(45, 38, ">>> Rama '" + nombreRama + "' creada correctamente.", Verde, ColorFondo1);
+            _getch();
+            break;
         }
-        else if (opc == 2) {
-            cout << "\n--- LISTA DE RAMAS ---\n";
+        case 3: {
             if (repo->getRamas()->estaVacia()) {
-                cout << "No hay ramas registradas.\n";
+                Pantalla::escribirEn(45, 38, "[!] No hay ramas para rotar.", Rosa, ColorFondo1);
             }
             else {
-                repo->getRamas()->recorrer();
+                repo->getRamas()->rotar();
+                Pantalla::escribirEn(45, 38, ">>> Lista circular rotada una posicion.", Cian, ColorFondo1);
             }
-            system("pause");
+            _getch();
+            break;
         }
-        else if (opc == 3) {
-            repo->recorrerRamas();
-            system("pause");
-        }
-        else if (opc == 4) {
-            string nombre;
-            cout << "Nombre de la rama: ";
-            cin >> nombre;
+        case 4: {
+            int x = 114;
+            int y = 12;
+            string nombre = leerTextoEn(x, y + 3, "Nombre de rama...", 30);
+            if (nombre.empty()) break;
 
-            ListaCircular<Rama*>* ramas = repo->getRamas();
-            if (ramas->estaVacia()) {
-                cout << "[!] No hay ramas registradas.\n";
+            Rama* encontrada = repo->getRamas()->buscarSi([&nombre](Rama* r) {
+                return r->getNombre() == nombre;
+                });
+
+            if (encontrada != nullptr) {
+                Pantalla::escribirEn(45, 38, ">>> Rama '" + nombre + "' tiene " + to_string(encontrada->contarSubramas()) + " subramas.", Amarillo, ColorFondo1);
             }
             else {
-                Rama* encontrada = ramas->buscarSi([&nombre](Rama* r) {
-                    return r->getNombre() == nombre;
-                    });
-
-                if (encontrada != nullptr) {
-                    cout << "\nRama '" << nombre << "' tiene "
-                        << encontrada->contarSubramas() << " subramas.\n";
-                }
-                else {
-                    cout << "[!] No se encontro la rama '" << nombre << "'.\n";
-                }
+                Pantalla::escribirEn(45, 38, "[!] No se encontro la rama '" + nombre + "'.", Rosa, ColorFondo1);
             }
-            system("pause");
+            _getch();
+            break;
         }
-        else if (opc == 5) {
-            string nombre;
-            cout << "Nombre a buscar: ";
-            cin >> nombre;
+        case 5: {
+            int x = 114;
+            int y = 12;
+            string nombre = leerTextoEn(x, y + 3, "Nombre a buscar...", 30);
+            if (nombre.empty()) break;
 
-            ListaCircular<Rama*>* ramas = repo->getRamas();
-            if (ramas->estaVacia()) {
-                cout << "[!] No hay ramas.\n";
+            Rama* encontrada = repo->getRamas()->buscarSi([&nombre](Rama* r) {
+                return r->getNombre() == nombre;
+                });
+
+            if (encontrada != nullptr) {
+                Pantalla::escribirEn(45, 38, ">>> " + encontrada->toString(), Verde, ColorFondo1);
             }
             else {
-                Rama* encontrada = ramas->buscarSi([&nombre](Rama* r) {
-                    return r->getNombre() == nombre;
-                    });
-
-                if (encontrada != nullptr) {
-                    cout << "\n" << encontrada->toString() << endl;
-                }
-                else {
-                    cout << "[!] No se encontro.\n";
-                }
+                Pantalla::escribirEn(45, 38, "[!] No se encontro la rama '" + nombre + "'.", Rosa, ColorFondo1);
             }
-            system("pause");
+            _getch();
+            break;
         }
-    } while (opc != 0);
+        }
+    } while (accion != 0);
 }
 
 PullRequest* GestorRepositorio::obtenerPRPorIndice(int indice) {
