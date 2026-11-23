@@ -1,3 +1,3 @@
-1;29/09/2026;a1b2c3d;Refactorizacion de codigo;Gestor;admin_root
-2;29/09/2026;e4f5g6h;Nuevo fix;main.cpp;admin_root
+1;04/10/2026;4300de0;Crear nuevo cpp;estilos.cpp;michael
 1;29/09/2026;ea8b07f;Refactorizacion de las clases "constructores";Entidad.h;admin_root
+2;29/09/2026;e4f5g6h;Nuevo fix;main.cpp;admin_root

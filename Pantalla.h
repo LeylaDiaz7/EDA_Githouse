@@ -20,6 +20,12 @@ namespace Pantalla {
         case 5:  return Rosa;
         case 6:  return Amarillo;
         case 7:  return Verde;
+
+        case 8:  return Beige;
+        case 9: return Negro;
+        case 10: return Azul;
+        case 11: return Marron;
+        case 12: return Gris;
         default: return ColorFondo1;
         }
     }

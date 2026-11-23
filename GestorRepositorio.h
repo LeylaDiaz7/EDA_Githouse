@@ -14,6 +14,10 @@
 using namespace Utils;
 using namespace std;
 
+// =========================================================
+// FUNCIONES AUXILIARES
+// =========================================================
+
 string leerTextoEn(int x, int y, const string& placeholder, int maxCaracteres = 30) {
     string texto = "";
     ConsoleHelpers::mostrarCursor(true);
@@ -336,6 +340,32 @@ void dibujarFormularioRama() {
     Pantalla::escribirEn(x + 3, y + 10, Pantalla::centrar("CREAR / BUSCAR RAMA", 32), ColorFondo1, Rosa);
 }
 
+void dibujarPanelIntegrantes() {
+    Pantalla::escribirEn(45, 3, "NUESTRO EQUIPO - Grupo 3", Amarillo, ColorFondo1);
+    Pantalla::escribirEn(45, 4, "Curso: Estructura de Datos Avanzados", Lila, ColorFondo1);
+
+    Pantalla::escribirEn(45, 6, string(110, '-'), ColorFondo3, ColorFondo1);
+
+    // --- LEYLA ---
+    Pantalla::dibujarMatriz(Vistas::rostroLeyla, 45, 8);
+    Pantalla::escribirEn(65, 10, "Leyla Diaz", Blanco, ColorFondo1);
+    Pantalla::escribirEn(65, 11, "Codigo : U202521310", Lila, ColorFondo1);
+
+    // --- VALERIA ---
+    Pantalla::dibujarMatriz(Vistas::rostroValeria, 110, 8);
+    Pantalla::escribirEn(130, 10, "Valeria Villa", Blanco, ColorFondo1);
+    Pantalla::escribirEn(130, 11, "Codigo: U20241J331", Lila, ColorFondo1);
+
+    // --- MICHAEL ---
+    Pantalla::dibujarMatriz(Vistas::rostroMichael, 45, 30);
+    Pantalla::escribirEn(65, 32, "Michael Ustua", Blanco, ColorFondo1);
+    Pantalla::escribirEn(65, 33, "Codigo: U202524877 ", Lila, ColorFondo1);
+}
+
+// =========================================================
+// CLASE GESTOR REPOSITORIO
+// =========================================================
+
 class GestorRepositorio {
 private:
     Repositorio* repo;
@@ -370,6 +400,10 @@ public:
     void ejecutar();
 };
 
+// =========================================================
+// IMPLEMENTACION DE METODOS
+// =========================================================
+
 void GestorRepositorio::ejecutar() {
     bool salir = false;
 
@@ -386,7 +420,7 @@ void GestorRepositorio::ejecutar() {
 
         int accion = -1;
         do {
-            accion = VistaMenu::ejecutarMenu(
+            accion = VistaMenu::ejecutarSubMenu(
                 usuarioActual->getUsername(),
                 usuarioActual->getRol(),
                 {
@@ -398,9 +432,15 @@ void GestorRepositorio::ejecutar() {
                     { "Guardar Datos",       6 },
                     { "Generar Dataset",     7, usuarioActual->getRol() == "Administrador" },
                     { "Cerrar Sesion",       8 },
+                    { "Integrantes",         9 },
                     { "Salir del sistema",   0 }
+                },
+                [this]() {
+                    dibujarPanelIntegrantes();
                 }
             );
+
+            Pantalla::escribirEn(45, 38, string(90, ' '), Blanco, ColorFondo1);
 
             if (accion == -1) accion = 8;
 
@@ -419,6 +459,9 @@ void GestorRepositorio::ejecutar() {
                 GeneradorDataset::poblarRepositorio(repo, 500, 200, 150);
                 break;
             case 8: cerrarSesion = true; break;
+            case 9:
+                _getch();
+                break;
             case 0:
                 cout << "\nSaliendo del sistema... bye bye!\n";
                 salir = true;

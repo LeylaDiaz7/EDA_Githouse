@@ -18,4 +18,11 @@ namespace Colores {
     // Texto
     const Color Blanco = { 255, 255, 255 }; // #ffffff
     const Color Lila = { 185, 168, 224 }; // #b9a8e0
+
+    const Color Beige = { 254, 235, 203 }; // #feebcb
+    const Color Negro = { 0, 0, 0 }; // #000000
+    const Color Marron = { 139, 69, 19 }; // #8b4513
+    const Color Gris = { 166, 166, 166 }; // #a6a6a6
+
+    const Color Azul = { 70, 124, 180 }; // #467cb4
 }
