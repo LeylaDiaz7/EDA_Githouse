@@ -164,6 +164,7 @@
     <ClInclude Include="GestorArchivos.h" />
     <ClInclude Include="GestorRepositorio.h" />
     <ClInclude Include="GestorUsuarios.h" />
+    <ClInclude Include="GrafoDAG.h" />
     <ClInclude Include="HashTable.h" />
     <ClInclude Include="Issue.h" />
     <ClInclude Include="ListaCircular.h" />

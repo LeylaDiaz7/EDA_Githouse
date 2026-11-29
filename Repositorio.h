@@ -13,7 +13,8 @@
 #include "ListaCircular.h"
 #include "Pila.h"
 #include "Cola.h"
-#include "HashTable.h" 
+#include "HashTable.h"
+#include "GrafoDAG.h"
 #include "Utils.h"
 #include "ArbolAVL.h"
 #include "Archivo.h"
@@ -31,10 +32,10 @@ private:
     ListaSimple<Issue*>* issues;
     Pila<Commit*>* commits;
     HashTable<string, Commit*>* tablaCommits;
+    GrafoDAG<Commit*>* grafoCommits;
     ListaDoble<PullRequest*>* pullRequests;
     Cola<Notificacion*>* notificaciones;
     ListaCircular<Rama*>* ramas;
-    
     ArbolAVL<Archivo>* arbolArchivos;
     ArbolAVL<Issue>* arbolIssues;
 
@@ -50,6 +51,7 @@ public:
         this->issues = new ListaSimple<Issue*>();
         this->commits = new Pila<Commit*>();
         this->tablaCommits = new HashTable<string, Commit*>(100);
+        this->grafoCommits = new GrafoDAG<Commit*>();
         this->pullRequests = new ListaDoble<PullRequest*>();
         this->notificaciones = new Cola<Notificacion*>();
         this->ramas = new ListaCircular<Rama*>();
@@ -61,6 +63,7 @@ public:
         delete issues;
         delete commits;
         delete tablaCommits;
+        delete grafoCommits;
         delete pullRequests;
         delete notificaciones;
         delete ramas;
@@ -72,25 +75,50 @@ public:
     ListaCircular<Rama*>* getRamas() { return ramas; }
     Pila<Commit*>* getCommits() { return commits; }
     HashTable<string, Commit*>* getTablaCommits() { return tablaCommits; }
+    GrafoDAG<Commit*>* getGrafoCommits() { return grafoCommits; }
     Cola<Notificacion*>* getNotificaciones() { return notificaciones; }
     ListaSimple<Issue*>* getIssues() { return issues; }
     ListaDoble<PullRequest*>* getPullRequests() { return pullRequests; }
     ArbolAVL<Issue>* getArbolIssues() { return arbolIssues; }
+    ArbolAVL<Archivo>* getArbolArchivos() { return arbolArchivos; }
 
     void agregarIssue(Issue* i) {
         issues->insertar(i);
-
         arbolIssues->insertar(i, [](Issue* x, Issue* y) {
-            return x->getPrioridad() > y->getPrioridad(); // Mayor prioridad primero
+            return x->getPrioridad() > y->getPrioridad();
             });
-
         cout << "Issue agregado correctamente.\n";
     }
 
     void agregarCommit(Commit* c) {
+        Commit* anterior = commits->estaVacia() ? nullptr : commits->peek();
         commits->push(c);
         tablaCommits->insertar(c->getHash(), c);
-        cout << "Commit apilado y guardado en Hash Table correctamente.\n";
+        grafoCommits->agregarVertice(c);
+        if (anterior != nullptr) {
+            grafoCommits->agregarArista(anterior, c);
+        }
+        cout << "Commit apilado, guardado en Hash Table y enlazado en Grafo DAG.\n";
+    }
+
+    bool registrarMerge(string hashPadre1, string hashPadre2, Commit* commitMerge) {
+        Commit* p1 = tablaCommits->buscar(hashPadre1);
+        Commit* p2 = tablaCommits->buscar(hashPadre2);
+        if (p1 == nullptr || p2 == nullptr || p1 == p2) return false;
+
+        commits->push(commitMerge);
+        tablaCommits->insertar(commitMerge->getHash(), commitMerge);
+        grafoCommits->agregarVertice(commitMerge);
+        bool ok1 = grafoCommits->agregarArista(p1, commitMerge);
+        bool ok2 = grafoCommits->agregarArista(p2, commitMerge);
+        return ok1 && ok2;
+    }
+
+    bool conectarCommits(string hashOrigen, string hashDestino) {
+        Commit* origen = tablaCommits->buscar(hashOrigen);
+        Commit* destino = tablaCommits->buscar(hashDestino);
+        if (origen == nullptr || destino == nullptr) return false;
+        return grafoCommits->agregarArista(origen, destino);
     }
 
     Commit* buscarCommitPorHash(string hash) {
@@ -220,8 +248,6 @@ public:
         cout << " " << string(100, '-') << endl;
     }
 
-    ArbolAVL<Archivo>* getArbolArchivos() { return arbolArchivos; }
-
     bool agregarArchivo(Archivo* a) {
         bool ok = arbolArchivos->insertar(a, [](Archivo* x, Archivo* y) {
             return x->getNombre() < y->getNombre();
@@ -249,5 +275,4 @@ public:
         }
         return false;
     }
-
 };

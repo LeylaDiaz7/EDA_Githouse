@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <string>
+#include <vector>
 #include <conio.h>
 #include "ConsoleHelpers.h"
 #include "Repositorio.h"
@@ -325,7 +326,72 @@ void dibujarDashboardRamas(Repositorio* repo) {
         return false;
         });
 }
-//
+
+void dibujarFormularioRama() {
+    int x = 111;
+    int y = 12;
+
+    Pantalla::dibujarMatriz(Vistas::panelFormularioCorto, x, y);
+    Pantalla::escribirEn(x + 3, y + 2, "NOMBRE DE LA RAMA:", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 5, "RAMA PADRE (OPCIONAL):", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 10, Pantalla::centrar("CREAR / BUSCAR RAMA", 32), ColorFondo1, Rosa);
+}
+
+void dibujarDashboardGrafo(Repositorio* repo) {
+    VistaMenu::dibujarTituloPanel("GRAFO DAG (MERGES)", "Grafo Dirigido Aciclico: historial, BFS, DFS y Merges");
+
+    GrafoDAG<Commit*>* grafo = repo->getGrafoCommits();
+    int vertices = grafo->getCantidadVertices();
+    int aristas = grafo->getCantidadAristas();
+    int merges = (int)grafo->obtenerMerges().size();
+
+    dibujarTarjetaMatriz(45, 5, "VERTICES", to_string(vertices), Blanco);
+    dibujarTarjetaMatriz(71, 5, "ARISTAS", to_string(aristas), Cian);
+    dibujarTarjetaMatriz(97, 5, "MERGES (>=2)", to_string(merges), Verde);
+
+    Pantalla::dibujarMatriz(Vistas::barraTablaPR, 45, 12);
+    Pantalla::escribirEn(47, 13, "HASH", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(57, 13, "MENSAJE", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(88, 13, "PADRES", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(98, 13, "TIPO", Amarillo, ColorFondo2);
+
+    for (int f = 16; f < 36; f++) {
+        Pantalla::escribirEn(45, f, string(64, ' '), Blanco, ColorFondo1);
+    }
+
+    if (grafo->estaVacio()) {
+        Pantalla::escribirEn(47, 17, "No hay commits en el Grafo DAG.", Lila, ColorFondo1);
+        return;
+    }
+
+    vector<Commit*> orden = grafo->ordenamientoTopologico();
+    int y = 16;
+    for (int i = 0; i < (int)orden.size() && i < 9; i++) {
+        Commit* c = orden[i];
+        int padres = grafo->gradoEntrada(c);
+        string tipo = padres >= 2 ? "MERGE" : (padres == 0 ? "RAIZ" : "NORMAL");
+        Color colorTipo = padres >= 2 ? Verde : (padres == 0 ? Amarillo : Lila);
+
+        Pantalla::escribirEn(47, y, Pantalla::rellenar(c->getHash(), 8), Cian, ColorFondo2);
+        Pantalla::escribirEn(57, y, Pantalla::rellenar(c->getMensaje(), 29), Blanco, ColorFondo1);
+        Pantalla::escribirEn(88, y, Pantalla::centrar(to_string(padres), 8), Blanco, ColorFondo1);
+        Pantalla::escribirEn(98, y, Pantalla::centrar(tipo, 8), colorTipo, ColorFondo2);
+        y += 2;
+    }
+}
+
+void dibujarFormularioGrafo() {
+    int x = 111;
+    int y = 12;
+
+    Pantalla::dibujarMatriz(Vistas::panelFormularioPR, x, y);
+    Pantalla::escribirEn(x + 3, y + 2, "HASH PADRE 1 / ORIGEN:", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 5, "HASH PADRE 2 / DESTINO:", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 8, "MENSAJE DEL MERGE:", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 11, "ARCHIVOS (OPCIONAL):", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 18, Pantalla::centrar("OPERACION DAG", 32), ColorFondo1, Rosa);
+}
+
 void dibujarDashboardArchivos(Repositorio* repo, int paginaActual = 0) {
     VistaMenu::dibujarTituloPanel("ARCHIVOS", "Arbol Binario Balanceado (AVL) - O(log n)");
 
@@ -395,16 +461,6 @@ void dibujarFormularioArchivo() {
     Pantalla::escribirEn(x + 3, y + 5, "CONTENIDO (opcional):", Amarillo, ColorFondo2);
     Pantalla::escribirEn(x + 3, y + 10, Pantalla::centrar("CREAR ARCHIVO (AVL)", 32), ColorFondo1, Rosa);
 }
-//
-void dibujarFormularioRama() {
-    int x = 111;
-    int y = 12;
-
-    Pantalla::dibujarMatriz(Vistas::panelFormularioCorto, x, y);
-    Pantalla::escribirEn(x + 3, y + 2, "NOMBRE DE LA RAMA:", Amarillo, ColorFondo2);
-    Pantalla::escribirEn(x + 3, y + 5, "RAMA PADRE (OPCIONAL):", Amarillo, ColorFondo2);
-    Pantalla::escribirEn(x + 3, y + 10, Pantalla::centrar("CREAR / BUSCAR RAMA", 32), ColorFondo1, Rosa);
-}
 
 void dibujarPanelIntegrantes() {
     Pantalla::escribirEn(45, 3, "NUESTRO EQUIPO - Grupo 3", Amarillo, ColorFondo1);
@@ -412,23 +468,18 @@ void dibujarPanelIntegrantes() {
 
     Pantalla::escribirEn(45, 6, string(110, '-'), ColorFondo3, ColorFondo1);
 
-    // --- LEYLA ---
     Pantalla::dibujarMatriz(Vistas::rostroLeyla, 45, 8);
     Pantalla::escribirEn(65, 10, "Leyla Diaz", Blanco, ColorFondo1);
     Pantalla::escribirEn(65, 11, "Codigo : U202521310", Lila, ColorFondo1);
 
-    // --- VALERIA ---
     Pantalla::dibujarMatriz(Vistas::rostroValeria, 110, 8);
     Pantalla::escribirEn(130, 10, "Valeria Villa", Blanco, ColorFondo1);
     Pantalla::escribirEn(130, 11, "Codigo: U20241J331", Lila, ColorFondo1);
 
-    // --- MICHAEL ---
     Pantalla::dibujarMatriz(Vistas::rostroMichael, 45, 30);
     Pantalla::escribirEn(65, 32, "Michael Ustua", Blanco, ColorFondo1);
     Pantalla::escribirEn(65, 33, "Codigo: U202524877 ", Lila, ColorFondo1);
 }
-
-// =========================================================
 
 class GestorRepositorio {
 private:
@@ -445,6 +496,7 @@ private:
     void menuPullRequests();
     void menuNotificaciones();
     void menuRamas();
+    void menuGrafo();
     void menuArchivos();
 
     PullRequest* obtenerPRPorIndice(int indice);
@@ -466,8 +518,6 @@ public:
     void mostrarMenuGeneral();
     void ejecutar();
 };
-
-// =========================================================
 
 void GestorRepositorio::ejecutar() {
     bool salir = false;
@@ -969,6 +1019,7 @@ void GestorRepositorio::menuRamas() {
                 { "Rotar Lista Circular", 3 },
                 { "Contar Subramas",      4 },
                 { "Buscar por Nombre",    5 },
+                { "Grafo DAG (Merges)",   6 },
                 { "Volver al Menu",       0 }
             },
             [this]() {
@@ -1061,6 +1112,177 @@ void GestorRepositorio::menuRamas() {
             _getch();
             break;
         }
+        case 6:
+            menuGrafo();
+            break;
+        }
+    } while (accion != 0);
+}
+
+void GestorRepositorio::menuGrafo() {
+    int accion = -1;
+    do {
+        accion = VistaMenu::ejecutarSubMenu(
+            usuarioActual->getUsername(),
+            usuarioActual->getRol(),
+            {
+                { "Orden Topologico",    1 },
+                { "Crear Merge (2->1)",  2 },
+                { "Conectar Commits",    3 },
+                { "Recorrido BFS",       4 },
+                { "Recorrido DFS",       5 },
+                { "Ver Solo Merges",     6 },
+                { "Volver a Ramas",      0 }
+            },
+            [this]() {
+                dibujarDashboardGrafo(this->repo);
+                dibujarFormularioGrafo();
+            }
+        );
+
+        Pantalla::escribirEn(45, 38, string(90, ' '), Blanco, ColorFondo1);
+
+        switch (accion) {
+        case 1:
+            break;
+
+        case 2: {
+            int x = 114;
+            int y = 12;
+
+            string hashP1 = leerTextoEn(x, y + 3, "Hash padre 1...", 30);
+            if (hashP1.empty()) break;
+
+            string hashP2 = leerTextoEn(x, y + 6, "Hash padre 2...", 30);
+            if (hashP2.empty()) break;
+
+            string msg = leerTextoEn(x, y + 9, "merge: rama a main", 30);
+            if (msg.empty()) msg = "Merge commit";
+
+            string arch = leerTextoEn(x, y + 12, "main.cpp", 30);
+
+            Usuario* autorMerge = new Usuario(1, "29/11/2026", usuarioActual->getUsername(), "mail@mail.com", usuarioActual->getNombre(), "29/11/2026");
+            int nuevoId = repo->getCommits()->getLongitud() + 1;
+            Commit* cMerge = new Commit(nuevoId, "29/11/2026", "", msg, autorMerge, nullptr, arch);
+
+            if (repo->registrarMerge(hashP1, hashP2, cMerge)) {
+                Pantalla::escribirEn(45, 38, ">>> Merge creado [" + cMerge->getHash() + "] desde " + hashP1 + " y " + hashP2, Verde, ColorFondo1);
+            }
+            else {
+                delete cMerge;
+                delete autorMerge;
+                Pantalla::escribirEn(45, 38, "[!] Error: hashes invalidos, iguales o generan ciclo.", Rosa, ColorFondo1);
+            }
+            _getch();
+            break;
+        }
+        case 3: {
+            int x = 114;
+            int y = 12;
+
+            string hashOrigen = leerTextoEn(x, y + 3, "Hash origen...", 30);
+            if (hashOrigen.empty()) break;
+
+            string hashDestino = leerTextoEn(x, y + 6, "Hash destino...", 30);
+            if (hashDestino.empty()) break;
+
+            if (repo->conectarCommits(hashOrigen, hashDestino)) {
+                Pantalla::escribirEn(45, 38, ">>> Arista creada: " + hashOrigen + " -> " + hashDestino, Verde, ColorFondo1);
+            }
+            else {
+                Pantalla::escribirEn(45, 38, "[!] Bloqueado: no existe el hash o formaria un ciclo (DAG).", Rosa, ColorFondo1);
+            }
+            _getch();
+            break;
+        }
+        case 4: {
+            int x = 114;
+            int y = 12;
+
+            string hashInicio = leerTextoEn(x, y + 3, "Hash inicial BFS...", 30);
+            if (hashInicio.empty()) break;
+
+            Commit* inicio = repo->buscarCommitPorHash(hashInicio);
+            if (inicio == nullptr) {
+                Pantalla::escribirEn(45, 38, "[!] No se encontro el hash: " + hashInicio, Rosa, ColorFondo1);
+                _getch();
+                break;
+            }
+
+            for (int f = 16; f < 36; f++) Pantalla::escribirEn(45, f, string(64, ' '), Blanco, ColorFondo1);
+
+            int yRow = 16;
+            int cont = 0;
+            repo->getGrafoCommits()->recorrerBFS(inicio, [&](Commit* c) {
+                if (cont < 9) {
+                    Pantalla::escribirEn(47, yRow, Pantalla::rellenar(c->getHash(), 8), Cian, ColorFondo2);
+                    Pantalla::escribirEn(57, yRow, Pantalla::rellenar(c->getMensaje(), 29), Blanco, ColorFondo1);
+                    Pantalla::escribirEn(88, yRow, Pantalla::centrar("BFS #" + to_string(cont + 1), 8), Amarillo, ColorFondo1);
+                    yRow += 2;
+                }
+                cont++;
+                });
+
+            Pantalla::escribirEn(45, 38, ">>> Recorrido BFS completado (" + to_string(cont) + " nodos alcanzados).", Cian, ColorFondo1);
+            _getch();
+            break;
+        }
+        case 5: {
+            int x = 114;
+            int y = 12;
+
+            string hashInicio = leerTextoEn(x, y + 3, "Hash inicial DFS...", 30);
+            if (hashInicio.empty()) break;
+
+            Commit* inicio = repo->buscarCommitPorHash(hashInicio);
+            if (inicio == nullptr) {
+                Pantalla::escribirEn(45, 38, "[!] No se encontro el hash: " + hashInicio, Rosa, ColorFondo1);
+                _getch();
+                break;
+            }
+
+            for (int f = 16; f < 36; f++) Pantalla::escribirEn(45, f, string(64, ' '), Blanco, ColorFondo1);
+
+            int yRow = 16;
+            int cont = 0;
+            repo->getGrafoCommits()->recorrerDFS(inicio, [&](Commit* c) {
+                if (cont < 9) {
+                    Pantalla::escribirEn(47, yRow, Pantalla::rellenar(c->getHash(), 8), Cian, ColorFondo2);
+                    Pantalla::escribirEn(57, yRow, Pantalla::rellenar(c->getMensaje(), 29), Blanco, ColorFondo1);
+                    Pantalla::escribirEn(88, yRow, Pantalla::centrar("DFS #" + to_string(cont + 1), 8), Verde, ColorFondo1);
+                    yRow += 2;
+                }
+                cont++;
+                });
+
+            Pantalla::escribirEn(45, 38, ">>> Recorrido DFS completado (" + to_string(cont) + " nodos alcanzados).", Verde, ColorFondo1);
+            _getch();
+            break;
+        }
+        case 6: {
+            vector<Commit*> merges = repo->getGrafoCommits()->obtenerMerges();
+            for (int f = 16; f < 36; f++) Pantalla::escribirEn(45, f, string(64, ' '), Blanco, ColorFondo1);
+
+            if (merges.empty()) {
+                Pantalla::escribirEn(47, 17, "No hay commits de Merge registrados.", Lila, ColorFondo1);
+            }
+            else {
+                int yRow = 16;
+                for (int i = 0; i < (int)merges.size() && i < 9; i++) {
+                    Commit* c = merges[i];
+                    int padres = repo->getGrafoCommits()->gradoEntrada(c);
+                    Pantalla::escribirEn(47, yRow, Pantalla::rellenar(c->getHash(), 8), Cian, ColorFondo2);
+                    Pantalla::escribirEn(57, yRow, Pantalla::rellenar(c->getMensaje(), 29), Blanco, ColorFondo1);
+                    Pantalla::escribirEn(88, yRow, Pantalla::centrar(to_string(padres), 8), Blanco, ColorFondo1);
+                    Pantalla::escribirEn(98, yRow, Pantalla::centrar("MERGE", 8), Verde, ColorFondo2);
+                    yRow += 2;
+                }
+            }
+
+            Pantalla::escribirEn(45, 38, ">>> Total de commits de Merge detectados: " + to_string(merges.size()), Verde, ColorFondo1);
+            _getch();
+            break;
+        }
         }
     } while (accion != 0);
 }
@@ -1075,7 +1297,6 @@ PullRequest* GestorRepositorio::obtenerPRPorIndice(int indice) {
     return aux ? aux->getDato() : nullptr;
 }
 
-//
 void GestorRepositorio::menuArchivos() {
     int accion = -1;
     do {
@@ -1102,7 +1323,6 @@ void GestorRepositorio::menuArchivos() {
 
         switch (accion) {
         case 1: {
-
             int pagina = 0;
             bool salirLista = false;
 
@@ -1234,7 +1454,6 @@ void GestorRepositorio::menuArchivos() {
             _getch();
             break;
         }
-
         }
     } while (accion != 0);
 }
