@@ -93,6 +93,8 @@ namespace VistaLogin {
             Pantalla::escribirEn(xi, yi + 3, "leyla      / dev123   (Desarrollador)", Lila, ColorFondo1);
             Pantalla::escribirEn(xi, yi + 4, "valeria      / rev123   (Revisor)", Lila, ColorFondo1);
         }
+
+        cout.flush();
     }
 
 

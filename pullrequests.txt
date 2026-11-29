@@ -1,3 +1,153 @@
 1;29/09/2026;Feature A;main.cpp;master.cpp;abierto;2
 3;04/10/2026;Ayuda 2;Master;Main;aprobado;2
 1;29/09/2026;Ayuda;Master;Main;fusionado;1
+500;13/05/2026;Docs: Update readme #658;bugfix/ui;develop;abierto;2
+501;05/03/2024;Bugfix: Null pointer exception #914;develop;develop;abierto;2
+502;01/12/2025;Refactor: Cleanup UI #97;feature/dataset;develop;abierto;2
+503;01/03/2024;Hotfix: DB Crash #960;hotfix/v1.1;develop;abierto;2
+504;23/04/2025;Docs: Update readme #150;hotfix/v1.1;develop;abierto;3
+505;18/10/2026;Bugfix: Null pointer exception #975;feature/auth;develop;abierto;3
+506;01/06/2026;Feature: Login module #483;bugfix/ui;develop;abierto;1
+507;14/10/2025;Bugfix: Null pointer exception #855;feature/dataset;develop;abierto;2
+508;26/03/2025;Bugfix: Null pointer exception #654;main;develop;abierto;3
+509;25/09/2025;Bugfix: Null pointer exception #14;feature/auth;develop;abierto;1
+510;09/08/2026;Docs: Update readme #64;hotfix/v1.1;develop;abierto;1
+511;27/03/2025;Feature: Login module #504;develop;develop;abierto;3
+512;04/11/2026;Hotfix: DB Crash #957;feature/auth;develop;abierto;2
+513;20/03/2024;Refactor: Cleanup UI #138;main;develop;abierto;3
+514;09/08/2025;Feature: Login module #93;feature/dataset;develop;abierto;2
+515;21/05/2026;Hotfix: DB Crash #525;develop;develop;abierto;3
+516;04/12/2025;Docs: Update readme #294;develop;develop;abierto;1
+517;17/05/2024;Feature: Login module #398;bugfix/ui;develop;abierto;1
+518;21/08/2025;Hotfix: DB Crash #522;main;develop;abierto;3
+519;10/05/2024;Bugfix: Null pointer exception #128;feature/auth;develop;abierto;2
+520;12/07/2026;Feature: Login module #273;hotfix/v1.1;develop;abierto;3
+521;21/05/2024;Docs: Update readme #713;develop;develop;abierto;1
+522;18/04/2024;Docs: Update readme #987;bugfix/ui;develop;abierto;2
+523;04/04/2026;Hotfix: DB Crash #601;bugfix/ui;develop;abierto;1
+524;24/06/2024;Hotfix: DB Crash #382;feature/dataset;develop;abierto;2
+525;12/03/2024;Refactor: Cleanup UI #528;hotfix/v1.1;develop;abierto;1
+526;08/01/2025;Bugfix: Null pointer exception #321;hotfix/v1.1;develop;abierto;3
+527;08/07/2026;Docs: Update readme #25;hotfix/v1.1;develop;abierto;3
+528;23/12/2024;Refactor: Cleanup UI #848;develop;develop;abierto;1
+529;07/11/2024;Hotfix: DB Crash #611;feature/dataset;develop;abierto;3
+530;16/05/2024;Docs: Update readme #943;develop;develop;abierto;2
+531;17/06/2026;Docs: Update readme #236;feature/auth;develop;abierto;3
+532;08/01/2026;Docs: Update readme #365;main;develop;abierto;2
+533;06/06/2024;Hotfix: DB Crash #532;feature/auth;develop;abierto;1
+534;06/12/2026;Docs: Update readme #681;feature/dataset;develop;abierto;1
+535;19/01/2026;Refactor: Cleanup UI #427;bugfix/ui;develop;abierto;2
+536;07/08/2024;Refactor: Cleanup UI #69;feature/dataset;develop;abierto;3
+537;01/03/2024;Refactor: Cleanup UI #357;feature/dataset;develop;abierto;2
+538;03/07/2024;Hotfix: DB Crash #33;hotfix/v1.1;develop;abierto;1
+539;16/12/2026;Bugfix: Null pointer exception #298;develop;develop;abierto;3
+540;01/02/2025;Refactor: Cleanup UI #577;hotfix/v1.1;develop;abierto;3
+541;28/04/2026;Refactor: Cleanup UI #105;feature/dataset;develop;abierto;3
+542;08/03/2024;Refactor: Cleanup UI #555;feature/auth;develop;abierto;3
+543;21/01/2024;Hotfix: DB Crash #927;bugfix/ui;develop;abierto;2
+544;21/05/2026;Docs: Update readme #557;feature/auth;develop;abierto;3
+545;01/10/2026;Refactor: Cleanup UI #989;hotfix/v1.1;develop;abierto;3
+546;23/05/2024;Refactor: Cleanup UI #28;develop;develop;abierto;2
+547;08/02/2025;Docs: Update readme #916;hotfix/v1.1;develop;abierto;1
+548;07/09/2025;Feature: Login module #800;bugfix/ui;develop;abierto;1
+549;22/08/2026;Feature: Login module #720;develop;develop;abierto;1
+550;26/04/2026;Refactor: Cleanup UI #941;feature/dataset;develop;abierto;3
+551;10/12/2026;Feature: Login module #479;main;develop;abierto;2
+552;26/10/2024;Docs: Update readme #939;develop;develop;abierto;2
+553;23/03/2024;Feature: Login module #144;develop;develop;abierto;2
+554;24/03/2026;Feature: Login module #62;develop;develop;abierto;2
+555;15/02/2025;Feature: Login module #735;main;develop;abierto;3
+556;13/12/2026;Bugfix: Null pointer exception #560;main;develop;abierto;3
+557;17/02/2025;Docs: Update readme #110;feature/auth;develop;abierto;2
+558;16/04/2024;Docs: Update readme #504;feature/auth;develop;abierto;2
+559;09/10/2026;Bugfix: Null pointer exception #512;bugfix/ui;develop;abierto;1
+560;22/07/2024;Hotfix: DB Crash #100;develop;develop;abierto;3
+561;08/11/2026;Docs: Update readme #685;feature/auth;develop;abierto;1
+562;15/09/2026;Refactor: Cleanup UI #163;hotfix/v1.1;develop;abierto;2
+563;06/06/2026;Refactor: Cleanup UI #883;main;develop;abierto;1
+564;10/02/2024;Refactor: Cleanup UI #720;feature/dataset;develop;abierto;3
+565;01/11/2025;Refactor: Cleanup UI #214;main;develop;abierto;3
+566;14/06/2026;Docs: Update readme #545;hotfix/v1.1;develop;abierto;1
+567;27/10/2024;Feature: Login module #223;main;develop;abierto;1
+568;28/09/2026;Hotfix: DB Crash #76;bugfix/ui;develop;abierto;1
+569;28/06/2024;Docs: Update readme #743;develop;develop;abierto;2
+570;03/02/2025;Hotfix: DB Crash #714;hotfix/v1.1;develop;abierto;2
+571;26/05/2025;Refactor: Cleanup UI #260;main;develop;abierto;3
+572;21/09/2026;Hotfix: DB Crash #892;main;develop;abierto;2
+573;09/06/2024;Feature: Login module #149;feature/dataset;develop;abierto;3
+574;23/10/2024;Feature: Login module #513;hotfix/v1.1;develop;abierto;3
+575;27/12/2025;Hotfix: DB Crash #945;feature/dataset;develop;abierto;3
+576;28/03/2024;Refactor: Cleanup UI #567;main;develop;abierto;3
+577;20/05/2026;Feature: Login module #703;develop;develop;abierto;1
+578;17/07/2026;Refactor: Cleanup UI #798;feature/auth;develop;abierto;1
+579;05/06/2025;Feature: Login module #323;feature/auth;develop;abierto;3
+580;18/04/2025;Bugfix: Null pointer exception #229;bugfix/ui;develop;abierto;3
+581;09/04/2024;Refactor: Cleanup UI #669;feature/dataset;develop;abierto;3
+582;10/02/2024;Feature: Login module #6;feature/dataset;develop;abierto;2
+583;21/02/2024;Refactor: Cleanup UI #633;feature/auth;develop;abierto;3
+584;08/08/2026;Feature: Login module #489;main;develop;abierto;3
+585;04/10/2024;Refactor: Cleanup UI #272;feature/auth;develop;abierto;2
+586;09/09/2024;Refactor: Cleanup UI #159;feature/dataset;develop;abierto;1
+587;02/05/2025;Docs: Update readme #870;feature/dataset;develop;abierto;1
+588;19/09/2026;Refactor: Cleanup UI #399;bugfix/ui;develop;abierto;2
+589;19/09/2026;Feature: Login module #10;develop;develop;abierto;3
+590;12/04/2026;Docs: Update readme #95;bugfix/ui;develop;abierto;1
+591;23/03/2024;Docs: Update readme #894;bugfix/ui;develop;abierto;3
+592;24/06/2026;Bugfix: Null pointer exception #679;feature/auth;develop;abierto;3
+593;14/11/2024;Refactor: Cleanup UI #121;hotfix/v1.1;develop;abierto;2
+594;23/02/2025;Feature: Login module #39;develop;develop;abierto;1
+595;20/08/2025;Hotfix: DB Crash #12;bugfix/ui;develop;abierto;2
+596;28/04/2025;Bugfix: Null pointer exception #354;bugfix/ui;develop;abierto;1
+597;27/04/2025;Bugfix: Null pointer exception #240;hotfix/v1.1;develop;abierto;1
+598;12/10/2025;Hotfix: DB Crash #900;feature/auth;develop;abierto;1
+599;23/11/2024;Hotfix: DB Crash #195;feature/dataset;develop;abierto;2
+600;22/05/2026;Bugfix: Null pointer exception #867;feature/dataset;develop;abierto;3
+601;25/03/2026;Refactor: Cleanup UI #79;develop;develop;abierto;1
+602;22/05/2025;Feature: Login module #958;develop;develop;abierto;1
+603;07/07/2026;Refactor: Cleanup UI #850;hotfix/v1.1;develop;abierto;1
+604;03/11/2025;Docs: Update readme #337;main;develop;abierto;1
+605;25/03/2026;Feature: Login module #683;bugfix/ui;develop;abierto;2
+606;19/12/2024;Hotfix: DB Crash #27;feature/dataset;develop;abierto;3
+607;18/05/2025;Docs: Update readme #13;develop;develop;abierto;3
+608;10/06/2026;Docs: Update readme #116;bugfix/ui;develop;abierto;3
+609;19/12/2026;Feature: Login module #800;feature/auth;develop;abierto;1
+610;20/05/2024;Hotfix: DB Crash #814;feature/auth;develop;abierto;2
+611;28/09/2025;Feature: Login module #481;develop;develop;abierto;1
+612;01/08/2024;Refactor: Cleanup UI #454;hotfix/v1.1;develop;abierto;1
+613;15/09/2025;Feature: Login module #373;bugfix/ui;develop;abierto;3
+614;24/06/2026;Docs: Update readme #804;main;develop;abierto;3
+615;02/03/2024;Bugfix: Null pointer exception #848;develop;develop;abierto;1
+616;19/04/2025;Refactor: Cleanup UI #211;feature/auth;develop;abierto;1
+617;09/11/2025;Refactor: Cleanup UI #616;hotfix/v1.1;develop;abierto;1
+618;13/02/2025;Hotfix: DB Crash #855;feature/dataset;develop;abierto;1
+619;04/05/2026;Feature: Login module #22;feature/auth;develop;abierto;1
+620;23/06/2025;Feature: Login module #955;bugfix/ui;develop;abierto;1
+621;08/10/2024;Feature: Login module #532;feature/auth;develop;abierto;1
+622;28/08/2026;Refactor: Cleanup UI #982;feature/dataset;develop;abierto;3
+623;14/10/2024;Docs: Update readme #186;feature/auth;develop;abierto;1
+624;16/02/2026;Feature: Login module #455;bugfix/ui;develop;abierto;2
+625;09/07/2026;Docs: Update readme #864;feature/auth;develop;abierto;1
+626;11/08/2025;Refactor: Cleanup UI #436;feature/auth;develop;abierto;3
+627;09/05/2024;Hotfix: DB Crash #577;develop;develop;abierto;3
+628;14/12/2026;Bugfix: Null pointer exception #539;feature/dataset;develop;abierto;1
+629;27/11/2024;Hotfix: DB Crash #282;develop;develop;abierto;3
+630;19/07/2024;Hotfix: DB Crash #552;bugfix/ui;develop;abierto;3
+631;25/03/2025;Refactor: Cleanup UI #239;hotfix/v1.1;develop;abierto;3
+632;24/11/2025;Docs: Update readme #626;feature/dataset;develop;abierto;2
+633;19/10/2024;Feature: Login module #459;feature/auth;develop;abierto;1
+634;01/10/2024;Hotfix: DB Crash #180;develop;develop;abierto;3
+635;24/02/2024;Feature: Login module #454;feature/auth;develop;abierto;2
+636;15/12/2026;Hotfix: DB Crash #591;bugfix/ui;develop;abierto;3
+637;22/07/2025;Docs: Update readme #779;bugfix/ui;develop;abierto;3
+638;22/07/2025;Docs: Update readme #785;develop;develop;abierto;2
+639;15/07/2025;Docs: Update readme #939;feature/dataset;develop;abierto;1
+640;15/01/2026;Hotfix: DB Crash #890;main;develop;abierto;3
+641;05/11/2025;Feature: Login module #647;main;develop;abierto;3
+642;01/04/2026;Feature: Login module #698;develop;develop;abierto;1
+643;24/02/2026;Refactor: Cleanup UI #95;develop;develop;abierto;1
+644;16/09/2026;Bugfix: Null pointer exception #913;bugfix/ui;develop;abierto;2
+645;07/03/2026;Bugfix: Null pointer exception #354;feature/auth;develop;abierto;2
+646;23/03/2024;Feature: Login module #864;hotfix/v1.1;develop;abierto;1
+647;03/04/2026;Docs: Update readme #963;feature/auth;develop;abierto;1
+648;10/10/2025;Bugfix: Null pointer exception #953;feature/auth;develop;abierto;3
+649;12/06/2025;Bugfix: Null pointer exception #242;feature/auth;develop;abierto;1

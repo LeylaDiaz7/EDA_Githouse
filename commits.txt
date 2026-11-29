@@ -1,3 +1,503 @@
 1;04/10/2026;4300de0;Crear nuevo cpp;estilos.cpp;michael
 1;29/09/2026;ea8b07f;Refactorizacion de las clases "constructores";Entidad.h;admin_root
 2;29/09/2026;e4f5g6h;Nuevo fix;main.cpp;admin_root
+100;18/01/2024;64bf71f;Optimizacion de codigo Login.h;App.java;leyla
+101;01/03/2024;cdbd197;Se agrega nueva vista Database.sql;main.cpp;sofia
+102;21/04/2024;5c486e0;Se agrega nueva vista index.html;Utils.h;juan
+103;09/09/2024;da5cf1b;Refactorizacion de Database.sql;index.html;maria
+104;03/05/2026;05bac66;Correccion de bug en modulo App.java;Database.sql;sofia
+105;20/10/2026;dfba2e1;Correccion de bug en modulo style.css;App.java;leyla
+106;13/02/2025;a513182;Actualizacion de dependencias Database.sql;Gestor.cpp;juan
+107;12/06/2025;8389937;Se agrega nueva vista Database.sql;Gestor.cpp;juan
+108;24/10/2024;a6a6d6b;Actualizacion de dependencias main.cpp;main.cpp;sofia
+109;21/10/2026;22ab83c;Optimizacion de codigo Utils.h;App.java;sofia
+110;23/07/2025;c4f8f9c;Se agrega nueva vista index.html;Utils.h;michael
+111;17/10/2026;f94a796;Se agrega nueva vista Utils.h;Database.sql;maria
+112;28/05/2024;10e47b3;Correccion de bug en modulo App.java;style.css;juan
+113;08/11/2026;add001d;Se agrega nueva vista Utils.h;Login.h;valeria
+114;15/02/2026;b057cb3;Refactorizacion de main.cpp;index.html;pedro
+115;24/10/2026;f5f05de;Correccion de bug en modulo main.cpp;main.cpp;maria
+116;15/04/2026;2db58d3;Correccion de bug en modulo style.css;index.html;valeria
+117;02/03/2026;1c8b819;Refactorizacion de Utils.h;index.html;michael
+118;14/02/2026;237378c;Refactorizacion de main.cpp;Database.sql;valeria
+119;23/03/2025;50db263;Refactorizacion de Gestor.cpp;Login.h;juan
+120;05/03/2026;a47ab6f;Actualizacion de dependencias Gestor.cpp;Utils.h;valeria
+121;21/06/2024;452cdb5;Actualizacion de dependencias App.java;index.html;pedro
+122;18/05/2025;e5abb7d;Actualizacion de dependencias main.cpp;App.java;juan
+123;19/06/2024;d33e9fb;Correccion de bug en modulo index.html;index.html;pedro
+124;24/07/2025;6065fee;Refactorizacion de Gestor.cpp;Login.h;juan
+125;12/02/2024;13e5b86;Se agrega nueva vista App.java;Utils.h;valeria
+126;15/12/2024;d03062b;Actualizacion de dependencias style.css;main.cpp;maria
+127;28/04/2024;566990b;Correccion de bug en modulo Gestor.cpp;main.cpp;michael
+128;05/10/2025;38e60e3;Refactorizacion de Gestor.cpp;style.css;pedro
+129;14/04/2026;3f27f31;Actualizacion de dependencias style.css;Utils.h;pedro
+130;23/08/2024;bd85429;Correccion de bug en modulo style.css;Gestor.cpp;valeria
+131;08/02/2025;94cdd27;Actualizacion de dependencias Login.h;style.css;luis
+132;22/04/2024;d74fb04;Correccion de bug en modulo Database.sql;style.css;luis
+133;06/12/2025;913173b;Se agrega nueva vista main.cpp;Database.sql;luis
+134;09/06/2024;64c930e;Optimizacion de codigo style.css;Database.sql;ana
+135;28/10/2026;849b3e4;Se agrega nueva vista Gestor.cpp;main.cpp;carlos
+136;05/03/2025;35cfec6;Optimizacion de codigo App.java;Database.sql;juan
+137;03/12/2026;f257f1a;Actualizacion de dependencias style.css;Utils.h;juan
+138;25/02/2026;af5f04e;Actualizacion de dependencias Utils.h;App.java;sofia
+139;08/07/2024;d1249d9;Refactorizacion de style.css;style.css;sofia
+140;22/06/2025;1bc94bd;Se agrega nueva vista style.css;Utils.h;leyla
+141;17/12/2026;2bf8581;Optimizacion de codigo main.cpp;index.html;pedro
+142;21/02/2024;479589e;Optimizacion de codigo Database.sql;Login.h;carlos
+143;02/11/2025;52d9a98;Optimizacion de codigo Utils.h;Utils.h;leyla
+144;05/12/2025;338dc70;Refactorizacion de Database.sql;main.cpp;sofia
+145;01/02/2026;06455e7;Correccion de bug en modulo App.java;style.css;ana
+146;12/03/2026;24bf764;Actualizacion de dependencias Login.h;Login.h;michael
+147;11/04/2024;f1eb499;Se agrega nueva vista Login.h;Gestor.cpp;ana
+148;03/10/2025;846d292;Se agrega nueva vista Login.h;main.cpp;sofia
+149;04/10/2025;4ca0cff;Actualizacion de dependencias index.html;Utils.h;sofia
+150;11/06/2024;102db64;Actualizacion de dependencias Login.h;Login.h;michael
+151;19/02/2024;67bb48f;Correccion de bug en modulo main.cpp;style.css;michael
+152;16/11/2025;c9b9389;Se agrega nueva vista style.css;main.cpp;pedro
+153;04/10/2024;d569820;Correccion de bug en modulo main.cpp;style.css;juan
+154;02/04/2025;d32f004;Optimizacion de codigo index.html;main.cpp;leyla
+155;04/05/2026;8d7a7ef;Refactorizacion de index.html;style.css;michael
+156;07/10/2026;b9b1cfa;Correccion de bug en modulo Utils.h;Login.h;juan
+157;12/03/2026;7ad261e;Se agrega nueva vista Database.sql;App.java;leyla
+158;02/05/2026;38f75e8;Actualizacion de dependencias Gestor.cpp;main.cpp;juan
+159;06/08/2026;1b99b40;Correccion de bug en modulo App.java;Gestor.cpp;pedro
+160;07/08/2024;4fc9b7a;Actualizacion de dependencias App.java;App.java;pedro
+161;23/05/2025;f44c25e;Refactorizacion de index.html;Utils.h;ana
+162;09/04/2024;1505595;Optimizacion de codigo Login.h;Database.sql;sofia
+163;28/11/2024;fc69b34;Optimizacion de codigo Utils.h;App.java;valeria
+164;10/12/2026;232fc8e;Actualizacion de dependencias main.cpp;main.cpp;leyla
+165;09/06/2025;3df7965;Refactorizacion de App.java;Login.h;ana
+166;23/12/2026;369cea0;Se agrega nueva vista Login.h;Gestor.cpp;ana
+167;20/07/2024;f72b553;Se agrega nueva vista Login.h;Utils.h;juan
+168;01/09/2026;3e36cba;Refactorizacion de index.html;index.html;michael
+169;07/10/2024;ee449d8;Se agrega nueva vista Utils.h;main.cpp;juan
+170;21/11/2026;72fbcaf;Se agrega nueva vista main.cpp;App.java;luis
+171;10/09/2026;e721510;Correccion de bug en modulo Utils.h;style.css;pedro
+172;09/12/2024;5a3e8a5;Actualizacion de dependencias Database.sql;Database.sql;michael
+173;18/07/2026;fe85e5c;Se agrega nueva vista Login.h;Database.sql;leyla
+174;01/06/2024;9374d26;Correccion de bug en modulo App.java;Utils.h;juan
+175;05/10/2024;83baa20;Optimizacion de codigo Database.sql;Utils.h;pedro
+176;23/12/2025;3e88dd2;Se agrega nueva vista App.java;main.cpp;michael
+177;03/02/2025;280b656;Correccion de bug en modulo main.cpp;index.html;sofia
+178;15/05/2026;7168eab;Se agrega nueva vista Login.h;Database.sql;valeria
+179;18/11/2024;b5380f9;Correccion de bug en modulo index.html;Gestor.cpp;luis
+180;08/08/2024;b5769d7;Correccion de bug en modulo App.java;Gestor.cpp;michael
+181;28/11/2026;5516d7b;Optimizacion de codigo style.css;Login.h;valeria
+182;09/11/2025;d628cd1;Refactorizacion de index.html;index.html;sofia
+183;20/01/2024;46ec430;Refactorizacion de Login.h;index.html;leyla
+184;01/08/2026;a648849;Optimizacion de codigo index.html;Login.h;ana
+185;08/12/2025;3d07130;Actualizacion de dependencias main.cpp;Login.h;leyla
+186;07/07/2026;8be432f;Actualizacion de dependencias style.css;Database.sql;juan
+187;22/10/2025;ff17369;Se agrega nueva vista Gestor.cpp;index.html;luis
+188;10/06/2026;ec5f7ac;Refactorizacion de App.java;main.cpp;maria
+189;22/05/2024;b910e3b;Actualizacion de dependencias style.css;Database.sql;pedro
+190;22/03/2024;680e13a;Actualizacion de dependencias index.html;style.css;maria
+191;05/05/2026;b92a91a;Se agrega nueva vista App.java;main.cpp;valeria
+192;13/10/2025;2fec397;Correccion de bug en modulo Database.sql;style.css;carlos
+193;14/04/2024;93a21ff;Se agrega nueva vista Utils.h;App.java;carlos
+194;20/12/2024;47e73a6;Se agrega nueva vista style.css;Utils.h;maria
+195;28/05/2024;2d575e7;Se agrega nueva vista index.html;index.html;luis
+196;12/09/2026;4851a9d;Refactorizacion de App.java;main.cpp;maria
+197;09/05/2026;a30d823;Optimizacion de codigo Utils.h;Login.h;valeria
+198;13/11/2024;d0bf5e8;Refactorizacion de App.java;Gestor.cpp;ana
+199;10/05/2025;44fd346;Actualizacion de dependencias main.cpp;App.java;ana
+200;18/09/2025;11ed734;Actualizacion de dependencias App.java;style.css;michael
+201;12/06/2026;b28202a;Refactorizacion de Login.h;style.css;valeria
+202;10/09/2024;1ee9595;Se agrega nueva vista Login.h;index.html;valeria
+203;04/12/2026;c66efec;Optimizacion de codigo Utils.h;Gestor.cpp;pedro
+204;05/10/2026;61f4911;Optimizacion de codigo App.java;Login.h;valeria
+205;16/11/2026;9a745bb;Correccion de bug en modulo Login.h;Database.sql;pedro
+206;25/02/2024;b8b4033;Correccion de bug en modulo Login.h;index.html;sofia
+207;04/10/2025;8deb83d;Refactorizacion de Gestor.cpp;App.java;carlos
+208;18/09/2025;f2d4cb9;Actualizacion de dependencias Gestor.cpp;style.css;luis
+209;14/07/2025;231144a;Correccion de bug en modulo Database.sql;Database.sql;pedro
+210;23/05/2024;8762376;Se agrega nueva vista main.cpp;Database.sql;michael
+211;07/11/2026;53c69ee;Actualizacion de dependencias Utils.h;App.java;carlos
+212;22/08/2025;bec0db1;Actualizacion de dependencias Database.sql;Utils.h;michael
+213;24/04/2025;27dcb7b;Se agrega nueva vista Login.h;Login.h;juan
+214;23/09/2026;6564ad3;Optimizacion de codigo Utils.h;Login.h;carlos
+215;10/06/2026;ff6e176;Se agrega nueva vista Login.h;main.cpp;sofia
+216;18/11/2026;6d28a9d;Actualizacion de dependencias Utils.h;Login.h;pedro
+217;05/02/2024;6ee66c5;Se agrega nueva vista index.html;App.java;maria
+218;12/12/2026;1bfa3d0;Se agrega nueva vista Login.h;index.html;maria
+219;21/11/2025;4b05b77;Actualizacion de dependencias style.css;main.cpp;carlos
+220;10/03/2026;d83dee3;Correccion de bug en modulo Database.sql;Utils.h;michael
+221;24/11/2026;b1af3ec;Actualizacion de dependencias main.cpp;App.java;maria
+222;07/03/2025;6166a21;Actualizacion de dependencias Login.h;App.java;juan
+223;01/03/2025;10fc589;Se agrega nueva vista Login.h;Login.h;carlos
+224;17/05/2024;d850848;Se agrega nueva vista style.css;main.cpp;maria
+225;21/07/2025;fa69e35;Refactorizacion de Gestor.cpp;main.cpp;ana
+226;04/10/2025;3109e3b;Optimizacion de codigo style.css;Utils.h;maria
+227;25/03/2025;2795d1f;Correccion de bug en modulo index.html;Database.sql;valeria
+228;10/03/2024;26d3431;Refactorizacion de Utils.h;style.css;luis
+229;13/01/2024;d164576;Correccion de bug en modulo Gestor.cpp;Utils.h;michael
+230;12/08/2025;5424aa4;Optimizacion de codigo App.java;Database.sql;michael
+231;20/08/2025;592fede;Optimizacion de codigo Login.h;Utils.h;maria
+232;12/06/2026;bcf6f43;Refactorizacion de App.java;index.html;luis
+233;09/11/2026;4012412;Actualizacion de dependencias Gestor.cpp;App.java;luis
+234;09/08/2026;8227b00;Actualizacion de dependencias index.html;App.java;juan
+235;23/08/2025;7efc63d;Optimizacion de codigo App.java;style.css;valeria
+236;22/05/2024;310a713;Se agrega nueva vista Gestor.cpp;Login.h;sofia
+237;19/01/2025;0fa38af;Correccion de bug en modulo Utils.h;index.html;luis
+238;27/12/2025;95350e5;Optimizacion de codigo index.html;index.html;luis
+239;05/06/2026;516e2ee;Actualizacion de dependencias Gestor.cpp;main.cpp;leyla
+240;22/11/2026;9071825;Se agrega nueva vista Gestor.cpp;Database.sql;leyla
+241;06/04/2025;f779fd3;Refactorizacion de Login.h;main.cpp;pedro
+242;11/05/2025;66bd4d6;Actualizacion de dependencias Gestor.cpp;style.css;leyla
+243;25/01/2024;b9b4f69;Correccion de bug en modulo Login.h;main.cpp;maria
+244;13/12/2026;916be1f;Se agrega nueva vista index.html;index.html;pedro
+245;21/11/2026;c2d4601;Refactorizacion de App.java;Database.sql;maria
+246;15/08/2025;cd0156a;Actualizacion de dependencias index.html;App.java;juan
+247;12/04/2026;7131a40;Refactorizacion de main.cpp;Utils.h;valeria
+248;12/02/2026;fd59866;Se agrega nueva vista Login.h;main.cpp;maria
+249;04/01/2024;68169f0;Refactorizacion de style.css;App.java;juan
+250;07/05/2024;6451f16;Actualizacion de dependencias App.java;style.css;leyla
+251;13/02/2024;603402b;Actualizacion de dependencias index.html;Utils.h;juan
+252;20/09/2026;9d7c3bf;Actualizacion de dependencias App.java;main.cpp;juan
+253;08/07/2026;938f513;Refactorizacion de Database.sql;Utils.h;juan
+254;01/03/2024;441f19d;Se agrega nueva vista App.java;style.css;sofia
+255;10/02/2024;401fe7d;Correccion de bug en modulo style.css;index.html;sofia
+256;22/06/2026;5a16a7f;Correccion de bug en modulo Utils.h;Utils.h;pedro
+257;10/11/2024;2b61801;Correccion de bug en modulo Utils.h;Database.sql;carlos
+258;25/09/2024;058d556;Optimizacion de codigo Utils.h;style.css;juan
+259;03/03/2025;fa241ec;Actualizacion de dependencias main.cpp;Database.sql;luis
+260;18/10/2026;ed96c6a;Actualizacion de dependencias main.cpp;Database.sql;michael
+261;23/10/2025;e92ce5e;Se agrega nueva vista Database.sql;index.html;michael
+262;20/09/2025;91f9b06;Actualizacion de dependencias Login.h;Utils.h;luis
+263;07/05/2026;47926ec;Refactorizacion de Gestor.cpp;main.cpp;sofia
+264;23/07/2024;20405e7;Refactorizacion de Gestor.cpp;main.cpp;pedro
+265;08/04/2026;b7f258f;Se agrega nueva vista App.java;index.html;michael
+266;12/08/2025;c0a7e10;Actualizacion de dependencias Gestor.cpp;App.java;ana
+267;08/09/2026;00dca23;Actualizacion de dependencias main.cpp;index.html;pedro
+268;16/02/2024;eb622a9;Correccion de bug en modulo Login.h;Utils.h;sofia
+269;19/03/2025;4d34928;Optimizacion de codigo Login.h;App.java;ana
+270;13/11/2024;5c06d2b;Refactorizacion de Gestor.cpp;Utils.h;michael
+271;18/12/2024;fd21a25;Optimizacion de codigo App.java;Database.sql;sofia
+272;27/10/2026;065f036;Actualizacion de dependencias main.cpp;App.java;pedro
+273;15/03/2024;84317e0;Se agrega nueva vista index.html;App.java;ana
+274;09/02/2024;2e592cc;Optimizacion de codigo Utils.h;main.cpp;ana
+275;23/03/2026;f9e4278;Correccion de bug en modulo Login.h;App.java;ana
+276;17/02/2026;3c67d13;Se agrega nueva vista App.java;style.css;luis
+277;19/10/2026;363de3c;Correccion de bug en modulo style.css;main.cpp;pedro
+278;08/04/2024;feffd86;Refactorizacion de index.html;Database.sql;leyla
+279;04/03/2025;cb541a0;Actualizacion de dependencias Gestor.cpp;Database.sql;michael
+280;15/10/2026;55db4d4;Actualizacion de dependencias Gestor.cpp;Login.h;luis
+281;03/09/2025;3ba78bf;Refactorizacion de index.html;Login.h;luis
+282;15/12/2026;96199f0;Optimizacion de codigo Database.sql;Login.h;sofia
+283;13/05/2026;5ec4353;Refactorizacion de Utils.h;App.java;luis
+284;02/08/2024;3bfc400;Actualizacion de dependencias Utils.h;index.html;luis
+285;12/12/2026;3db04ef;Actualizacion de dependencias index.html;Gestor.cpp;leyla
+286;28/12/2024;ef1a49e;Actualizacion de dependencias Database.sql;Utils.h;valeria
+287;16/10/2024;59934f6;Optimizacion de codigo style.css;Utils.h;michael
+288;27/11/2026;a52c94a;Correccion de bug en modulo Utils.h;App.java;juan
+289;07/09/2026;24cae61;Optimizacion de codigo style.css;Login.h;ana
+290;15/01/2025;a141a16;Refactorizacion de Gestor.cpp;App.java;luis
+291;14/08/2025;960433d;Optimizacion de codigo Gestor.cpp;index.html;valeria
+292;27/07/2024;7dbb128;Refactorizacion de style.css;App.java;juan
+293;02/08/2026;ca264cb;Optimizacion de codigo Utils.h;index.html;carlos
+294;05/11/2024;b600aec;Correccion de bug en modulo style.css;main.cpp;leyla
+295;15/06/2025;0e67b9e;Refactorizacion de Database.sql;style.css;michael
+296;14/10/2025;6dfa71f;Correccion de bug en modulo index.html;Utils.h;leyla
+297;28/11/2026;e623380;Refactorizacion de Database.sql;main.cpp;luis
+298;20/09/2024;d788fa5;Actualizacion de dependencias style.css;Login.h;luis
+299;05/03/2025;5a0cbad;Refactorizacion de Database.sql;main.cpp;maria
+300;27/07/2026;6d1bad4;Refactorizacion de Utils.h;Login.h;michael
+301;24/06/2024;5405647;Correccion de bug en modulo Login.h;style.css;sofia
+302;01/02/2026;ec396f7;Actualizacion de dependencias App.java;index.html;leyla
+303;05/06/2025;6346ef0;Correccion de bug en modulo main.cpp;Login.h;ana
+304;25/02/2026;369d6cc;Actualizacion de dependencias Login.h;Gestor.cpp;ana
+305;05/11/2024;fa3bd83;Optimizacion de codigo Gestor.cpp;main.cpp;leyla
+306;19/04/2024;af56e46;Optimizacion de codigo style.css;main.cpp;sofia
+307;23/06/2025;f16421c;Actualizacion de dependencias Database.sql;Gestor.cpp;luis
+308;10/04/2024;a1a489b;Optimizacion de codigo style.css;Login.h;sofia
+309;26/07/2025;83e62eb;Se agrega nueva vista Gestor.cpp;App.java;valeria
+310;01/08/2025;e82e237;Optimizacion de codigo main.cpp;index.html;maria
+311;01/07/2024;efc9595;Actualizacion de dependencias Utils.h;Gestor.cpp;juan
+312;20/03/2026;77aedc8;Optimizacion de codigo App.java;Gestor.cpp;juan
+313;23/02/2025;d8795f3;Actualizacion de dependencias Database.sql;index.html;michael
+314;08/03/2024;8212050;Optimizacion de codigo index.html;App.java;leyla
+315;27/01/2024;04a5211;Optimizacion de codigo Login.h;Utils.h;sofia
+316;06/11/2025;91dd3f6;Optimizacion de codigo Gestor.cpp;style.css;juan
+317;26/10/2024;b032040;Correccion de bug en modulo App.java;Database.sql;ana
+318;04/10/2026;5365425;Actualizacion de dependencias style.css;Gestor.cpp;sofia
+319;15/07/2024;2b58714;Optimizacion de codigo Utils.h;Login.h;ana
+320;10/02/2024;c9935ab;Optimizacion de codigo App.java;Utils.h;leyla
+321;22/07/2024;f774257;Optimizacion de codigo style.css;index.html;juan
+322;10/09/2025;1766c5b;Correccion de bug en modulo Utils.h;style.css;michael
+323;06/01/2024;0b35114;Correccion de bug en modulo Utils.h;App.java;carlos
+324;20/04/2026;c62027c;Refactorizacion de Database.sql;Gestor.cpp;carlos
+325;13/07/2025;73708cd;Actualizacion de dependencias main.cpp;main.cpp;michael
+326;04/07/2025;9567568;Correccion de bug en modulo index.html;index.html;juan
+327;01/12/2026;8e7cdc5;Correccion de bug en modulo main.cpp;Database.sql;leyla
+328;27/02/2025;83e66dd;Actualizacion de dependencias Gestor.cpp;App.java;juan
+329;21/06/2026;ffa6e17;Actualizacion de dependencias style.css;main.cpp;juan
+330;10/03/2026;b7b9cdf;Refactorizacion de index.html;index.html;carlos
+331;24/09/2025;7d9e8ad;Actualizacion de dependencias Login.h;Utils.h;maria
+332;27/05/2026;b824f85;Optimizacion de codigo index.html;Gestor.cpp;pedro
+333;26/10/2024;43371ea;Actualizacion de dependencias Database.sql;Utils.h;michael
+334;13/11/2024;35add48;Optimizacion de codigo App.java;Login.h;juan
+335;04/10/2024;a1bbf51;Correccion de bug en modulo Database.sql;Login.h;leyla
+336;28/07/2026;4e2d8e7;Refactorizacion de Gestor.cpp;Login.h;maria
+337;13/04/2024;3986fcb;Se agrega nueva vista style.css;main.cpp;michael
+338;07/04/2026;f993655;Actualizacion de dependencias App.java;style.css;maria
+339;20/06/2024;d346f45;Optimizacion de codigo Utils.h;Gestor.cpp;michael
+340;05/08/2026;ee310a9;Actualizacion de dependencias Gestor.cpp;style.css;pedro
+341;07/12/2024;99e1430;Actualizacion de dependencias index.html;Gestor.cpp;juan
+342;20/06/2024;bcbe47d;Correccion de bug en modulo Gestor.cpp;Database.sql;maria
+343;23/11/2024;ec8f52f;Optimizacion de codigo style.css;Gestor.cpp;sofia
+344;01/09/2025;72c2350;Refactorizacion de Database.sql;App.java;carlos
+345;17/04/2025;4d9bedc;Se agrega nueva vista Database.sql;Login.h;leyla
+346;18/04/2024;566d344;Optimizacion de codigo App.java;App.java;leyla
+347;02/11/2025;94d7e63;Optimizacion de codigo Utils.h;Utils.h;juan
+348;06/08/2025;d100e71;Se agrega nueva vista main.cpp;Login.h;pedro
+349;20/04/2024;fd05926;Se agrega nueva vista style.css;Gestor.cpp;pedro
+350;09/09/2026;9101150;Optimizacion de codigo main.cpp;Database.sql;pedro
+351;11/09/2025;c66f7b7;Refactorizacion de Gestor.cpp;Login.h;luis
+352;25/01/2026;b64ce90;Refactorizacion de main.cpp;main.cpp;juan
+353;17/06/2026;926f3d1;Optimizacion de codigo Login.h;Login.h;ana
+354;06/11/2024;55cdb25;Optimizacion de codigo index.html;main.cpp;carlos
+355;11/08/2024;49a7d90;Optimizacion de codigo style.css;style.css;luis
+356;03/02/2026;f9e7154;Se agrega nueva vista App.java;Login.h;maria
+357;02/07/2026;f62b854;Correccion de bug en modulo index.html;Gestor.cpp;luis
+358;11/03/2025;5d10e68;Actualizacion de dependencias main.cpp;style.css;pedro
+359;15/04/2024;e7e2c92;Actualizacion de dependencias Database.sql;style.css;valeria
+360;17/10/2026;6232330;Actualizacion de dependencias style.css;Utils.h;valeria
+361;23/07/2024;c179632;Refactorizacion de Database.sql;App.java;michael
+362;08/06/2026;6f3c69e;Optimizacion de codigo Utils.h;Login.h;ana
+363;19/09/2025;6960342;Refactorizacion de index.html;Database.sql;luis
+364;20/12/2024;dc7f1ca;Se agrega nueva vista index.html;Database.sql;michael
+365;13/08/2025;fcab912;Actualizacion de dependencias Utils.h;Gestor.cpp;juan
+366;03/05/2025;677213d;Correccion de bug en modulo Login.h;Database.sql;maria
+367;13/02/2024;a872e37;Se agrega nueva vista Login.h;Utils.h;luis
+368;20/09/2025;10fe8a7;Se agrega nueva vista Database.sql;Utils.h;luis
+369;09/02/2026;3121e88;Optimizacion de codigo style.css;style.css;michael
+370;12/04/2024;2c22bfa;Se agrega nueva vista index.html;App.java;luis
+371;09/07/2024;7d69903;Se agrega nueva vista Database.sql;main.cpp;sofia
+372;28/01/2026;f52055c;Refactorizacion de Login.h;style.css;juan
+373;16/03/2025;783d309;Se agrega nueva vista Gestor.cpp;Gestor.cpp;ana
+374;24/01/2026;589f348;Refactorizacion de main.cpp;App.java;leyla
+375;01/09/2024;a19633e;Actualizacion de dependencias App.java;Database.sql;leyla
+376;23/05/2026;453766d;Refactorizacion de style.css;Database.sql;maria
+377;19/03/2025;8b1f43a;Se agrega nueva vista style.css;Database.sql;michael
+378;17/09/2026;f3184ce;Se agrega nueva vista style.css;Login.h;sofia
+379;18/05/2024;fd4a74b;Correccion de bug en modulo style.css;style.css;pedro
+380;23/06/2026;da73671;Optimizacion de codigo Gestor.cpp;App.java;sofia
+381;07/12/2024;1229fa0;Refactorizacion de Utils.h;Gestor.cpp;maria
+382;03/05/2024;a7feb00;Optimizacion de codigo main.cpp;Gestor.cpp;carlos
+383;20/04/2025;4ad64ef;Optimizacion de codigo Utils.h;Database.sql;sofia
+384;22/02/2024;7c4541b;Actualizacion de dependencias Database.sql;style.css;ana
+385;10/07/2025;16bb1e1;Se agrega nueva vista style.css;App.java;leyla
+386;11/02/2024;6d84794;Se agrega nueva vista style.css;main.cpp;valeria
+387;17/04/2025;507b590;Actualizacion de dependencias App.java;Utils.h;carlos
+388;11/05/2025;f4fedb1;Actualizacion de dependencias Utils.h;Gestor.cpp;juan
+389;24/12/2026;3117570;Refactorizacion de App.java;Utils.h;maria
+390;27/01/2026;dd1930d;Correccion de bug en modulo Gestor.cpp;Login.h;valeria
+391;06/04/2024;19a99e3;Refactorizacion de Gestor.cpp;Utils.h;michael
+392;04/12/2025;1bc0c18;Actualizacion de dependencias App.java;Utils.h;carlos
+393;17/01/2026;6b8ebe3;Correccion de bug en modulo Database.sql;main.cpp;ana
+394;11/06/2024;e100dd3;Se agrega nueva vista Login.h;App.java;ana
+395;07/10/2024;3f83b7c;Se agrega nueva vista Login.h;Login.h;ana
+396;17/09/2025;ca1b094;Se agrega nueva vista Utils.h;main.cpp;luis
+397;04/06/2026;7e7fdd0;Optimizacion de codigo Database.sql;main.cpp;carlos
+398;13/07/2025;62871b8;Correccion de bug en modulo App.java;main.cpp;maria
+399;06/12/2025;89899b1;Actualizacion de dependencias index.html;index.html;michael
+400;13/04/2026;ca204ec;Refactorizacion de Utils.h;index.html;carlos
+401;14/01/2025;121eada;Actualizacion de dependencias Gestor.cpp;App.java;juan
+402;25/05/2025;1802e13;Se agrega nueva vista Database.sql;style.css;luis
+403;16/05/2025;f1ec057;Refactorizacion de Gestor.cpp;Gestor.cpp;sofia
+404;28/06/2024;d450783;Refactorizacion de Utils.h;Utils.h;maria
+405;06/02/2026;30caf78;Refactorizacion de App.java;Database.sql;carlos
+406;21/01/2026;cdb1fa8;Se agrega nueva vista index.html;Gestor.cpp;sofia
+407;17/04/2024;30fded2;Optimizacion de codigo index.html;Utils.h;ana
+408;26/01/2024;e2fd610;Optimizacion de codigo main.cpp;App.java;michael
+409;14/03/2025;92d483d;Se agrega nueva vista Database.sql;main.cpp;ana
+410;28/08/2024;59041dc;Actualizacion de dependencias Gestor.cpp;style.css;sofia
+411;03/05/2024;2f1eeb7;Optimizacion de codigo style.css;Database.sql;ana
+412;22/05/2024;ac47c16;Actualizacion de dependencias Gestor.cpp;App.java;michael
+413;12/05/2026;009e2b0;Refactorizacion de Gestor.cpp;App.java;luis
+414;22/02/2026;963d345;Actualizacion de dependencias style.css;Gestor.cpp;luis
+415;06/04/2025;868eebc;Correccion de bug en modulo index.html;main.cpp;ana
+416;11/11/2024;0b9f72a;Optimizacion de codigo Login.h;App.java;carlos
+417;11/12/2026;5458b75;Actualizacion de dependencias style.css;App.java;sofia
+418;21/10/2026;3d9c087;Correccion de bug en modulo Gestor.cpp;style.css;ana
+419;08/12/2024;309fb36;Actualizacion de dependencias index.html;Gestor.cpp;carlos
+420;11/05/2025;b8575b3;Refactorizacion de Gestor.cpp;style.css;carlos
+421;22/10/2025;5654021;Correccion de bug en modulo index.html;style.css;carlos
+422;28/03/2026;3764628;Actualizacion de dependencias main.cpp;App.java;valeria
+423;26/05/2026;05a22da;Se agrega nueva vista Login.h;Utils.h;luis
+424;27/11/2024;acae285;Correccion de bug en modulo Login.h;App.java;ana
+425;21/03/2026;eff3d29;Actualizacion de dependencias index.html;Database.sql;juan
+426;28/03/2025;3c141bc;Actualizacion de dependencias Gestor.cpp;Database.sql;carlos
+427;09/04/2026;cdf802b;Refactorizacion de App.java;Login.h;luis
+428;20/06/2025;8007bf4;Actualizacion de dependencias Login.h;App.java;maria
+429;01/01/2025;c985f32;Optimizacion de codigo Login.h;Login.h;luis
+430;05/11/2026;36fefc8;Correccion de bug en modulo style.css;App.java;michael
+431;01/10/2024;32e22c1;Actualizacion de dependencias Utils.h;index.html;leyla
+432;07/08/2024;3da3eb6;Se agrega nueva vista Database.sql;index.html;leyla
+433;16/05/2024;cc5b4c1;Actualizacion de dependencias index.html;style.css;juan
+434;24/08/2025;dd33dd1;Refactorizacion de Database.sql;Utils.h;valeria
+435;23/05/2024;3da143f;Se agrega nueva vista Login.h;Utils.h;valeria
+436;17/05/2024;8dd1750;Refactorizacion de style.css;Login.h;ana
+437;25/03/2024;b2b786b;Actualizacion de dependencias Database.sql;Utils.h;valeria
+438;06/02/2024;0b3489d;Actualizacion de dependencias style.css;index.html;luis
+439;06/08/2024;97a650b;Actualizacion de dependencias Database.sql;main.cpp;michael
+440;11/06/2024;5804257;Se agrega nueva vista main.cpp;Utils.h;sofia
+441;19/04/2025;62fa8c6;Optimizacion de codigo App.java;App.java;sofia
+442;05/11/2026;9941c70;Correccion de bug en modulo Login.h;index.html;juan
+443;01/05/2024;19321c9;Se agrega nueva vista Login.h;App.java;pedro
+444;13/09/2026;575ce4f;Actualizacion de dependencias App.java;Gestor.cpp;carlos
+445;17/11/2026;b854255;Se agrega nueva vista main.cpp;main.cpp;pedro
+446;26/05/2026;4fcc72f;Optimizacion de codigo Database.sql;App.java;michael
+447;13/01/2024;9c8750f;Se agrega nueva vista index.html;Database.sql;juan
+448;22/06/2025;634b8bf;Actualizacion de dependencias style.css;style.css;ana
+449;02/06/2024;6a373ae;Optimizacion de codigo Utils.h;Login.h;leyla
+450;08/03/2026;e7e6610;Refactorizacion de style.css;main.cpp;maria
+451;17/06/2025;e904d51;Optimizacion de codigo Database.sql;main.cpp;luis
+452;05/06/2026;5500b4a;Actualizacion de dependencias main.cpp;style.css;carlos
+453;26/05/2025;43e3767;Optimizacion de codigo Database.sql;style.css;ana
+454;15/02/2026;591f5e7;Correccion de bug en modulo Login.h;style.css;luis
+455;23/04/2024;d90b855;Refactorizacion de main.cpp;Database.sql;valeria
+456;16/03/2024;f6ee686;Correccion de bug en modulo App.java;Database.sql;ana
+457;26/11/2026;2cb9bf3;Actualizacion de dependencias App.java;index.html;pedro
+458;25/09/2025;608a22a;Correccion de bug en modulo style.css;index.html;luis
+459;11/07/2026;24bd17f;Se agrega nueva vista App.java;main.cpp;luis
+460;04/08/2025;1f454f8;Correccion de bug en modulo Gestor.cpp;Gestor.cpp;ana
+461;03/01/2024;edfbd19;Optimizacion de codigo Login.h;Login.h;ana
+462;21/07/2024;c2a6a6c;Refactorizacion de Utils.h;Utils.h;carlos
+463;16/02/2025;b58c765;Se agrega nueva vista index.html;Utils.h;leyla
+464;26/01/2026;8a77425;Actualizacion de dependencias Login.h;Utils.h;valeria
+465;27/01/2025;3feaa3d;Refactorizacion de index.html;Utils.h;luis
+466;15/11/2025;7bb5925;Actualizacion de dependencias index.html;Gestor.cpp;valeria
+467;28/09/2026;53c75ac;Refactorizacion de main.cpp;App.java;luis
+468;15/04/2026;1fb33a2;Correccion de bug en modulo style.css;Gestor.cpp;juan
+469;05/04/2024;0cf6ef4;Correccion de bug en modulo index.html;Utils.h;ana
+470;17/04/2024;1208e17;Refactorizacion de Gestor.cpp;Gestor.cpp;juan
+471;11/09/2025;c8a0ac8;Se agrega nueva vista Database.sql;style.css;michael
+472;16/08/2025;866cc13;Actualizacion de dependencias style.css;Utils.h;sofia
+473;24/10/2026;1c516d3;Actualizacion de dependencias Login.h;Utils.h;luis
+474;19/12/2026;91df4a9;Actualizacion de dependencias Utils.h;main.cpp;leyla
+475;16/10/2024;ed9815f;Refactorizacion de App.java;Gestor.cpp;valeria
+476;02/05/2025;cac2e0e;Correccion de bug en modulo main.cpp;index.html;valeria
+477;04/05/2025;486b07f;Refactorizacion de Login.h;App.java;michael
+478;11/08/2025;c0ac88f;Se agrega nueva vista style.css;main.cpp;carlos
+479;25/04/2026;8be19e6;Se agrega nueva vista Utils.h;Gestor.cpp;ana
+480;09/05/2026;93375e8;Correccion de bug en modulo Login.h;main.cpp;michael
+481;10/10/2026;4a7686d;Correccion de bug en modulo Login.h;style.css;juan
+482;04/08/2024;699092e;Actualizacion de dependencias index.html;Database.sql;ana
+483;02/01/2025;6bcad11;Refactorizacion de Database.sql;Login.h;pedro
+484;24/04/2025;cbfbe66;Optimizacion de codigo Login.h;Gestor.cpp;michael
+485;15/05/2025;0ad2b22;Optimizacion de codigo Database.sql;Login.h;valeria
+486;10/11/2024;550c22c;Correccion de bug en modulo Login.h;Gestor.cpp;leyla
+487;22/03/2025;66a5b55;Optimizacion de codigo Login.h;Utils.h;juan
+488;18/03/2026;196f61d;Se agrega nueva vista style.css;App.java;luis
+489;04/03/2024;42c1763;Optimizacion de codigo style.css;style.css;leyla
+490;11/12/2024;5c4001d;Correccion de bug en modulo App.java;Database.sql;sofia
+491;26/03/2024;54d4058;Correccion de bug en modulo Login.h;Gestor.cpp;juan
+492;17/04/2025;78d4a72;Refactorizacion de App.java;Gestor.cpp;carlos
+493;10/03/2024;daa3985;Se agrega nueva vista main.cpp;main.cpp;ana
+494;14/09/2025;38af286;Se agrega nueva vista Login.h;Gestor.cpp;ana
+495;13/10/2026;008699f;Actualizacion de dependencias index.html;Login.h;luis
+496;22/03/2024;9f8b819;Actualizacion de dependencias index.html;Login.h;maria
+497;07/03/2024;8bdad3e;Actualizacion de dependencias main.cpp;Utils.h;pedro
+498;16/11/2025;d28830d;Actualizacion de dependencias App.java;main.cpp;leyla
+499;06/02/2025;312d3ae;Correccion de bug en modulo Gestor.cpp;Database.sql;juan
+500;14/05/2025;69d6c98;Refactorizacion de Gestor.cpp;style.css;pedro
+501;14/11/2025;3f86001;Actualizacion de dependencias Database.sql;style.css;sofia
+502;13/03/2025;f21d126;Optimizacion de codigo style.css;App.java;valeria
+503;02/10/2025;c2fbb1b;Refactorizacion de index.html;App.java;leyla
+504;18/07/2025;9e15374;Refactorizacion de Database.sql;App.java;leyla
+505;10/02/2024;9e09085;Correccion de bug en modulo index.html;Utils.h;juan
+506;02/01/2025;72ce876;Actualizacion de dependencias index.html;Utils.h;maria
+507;23/05/2026;8a5fe7b;Se agrega nueva vista style.css;Gestor.cpp;ana
+508;15/03/2025;178aa42;Actualizacion de dependencias App.java;Login.h;luis
+509;19/01/2024;91c3a3d;Optimizacion de codigo Login.h;Gestor.cpp;carlos
+510;13/08/2026;1bcd673;Refactorizacion de Utils.h;Database.sql;carlos
+511;02/07/2026;338c952;Correccion de bug en modulo index.html;Gestor.cpp;maria
+512;06/02/2026;9d74fa7;Actualizacion de dependencias App.java;Utils.h;valeria
+513;14/06/2025;f2f69b0;Actualizacion de dependencias Gestor.cpp;index.html;sofia
+514;10/07/2024;b58c8c1;Se agrega nueva vista Utils.h;Login.h;maria
+515;04/08/2026;b6d1955;Actualizacion de dependencias index.html;Login.h;valeria
+516;11/11/2025;fa46d17;Actualizacion de dependencias Login.h;index.html;michael
+517;08/06/2026;9a02d82;Actualizacion de dependencias index.html;App.java;juan
+518;22/08/2025;1a49b05;Refactorizacion de main.cpp;index.html;ana
+519;05/07/2026;dca1bfb;Optimizacion de codigo Gestor.cpp;Utils.h;michael
+520;25/05/2025;0540339;Refactorizacion de Utils.h;Gestor.cpp;michael
+521;19/05/2024;2029058;Actualizacion de dependencias main.cpp;index.html;valeria
+522;03/12/2024;1258ba5;Optimizacion de codigo index.html;App.java;leyla
+523;07/08/2026;6e3bcb6;Actualizacion de dependencias style.css;Gestor.cpp;leyla
+524;15/12/2025;a9b4d80;Optimizacion de codigo Database.sql;main.cpp;carlos
+525;02/09/2024;9fbb287;Correccion de bug en modulo Login.h;Gestor.cpp;michael
+526;09/04/2025;7708645;Se agrega nueva vista Utils.h;Database.sql;juan
+527;22/04/2026;24d294e;Se agrega nueva vista Utils.h;Utils.h;pedro
+528;19/02/2025;8ef1992;Se agrega nueva vista Utils.h;Gestor.cpp;sofia
+529;04/10/2026;a00add4;Refactorizacion de Utils.h;Database.sql;sofia
+530;13/04/2026;02ac97a;Correccion de bug en modulo style.css;Gestor.cpp;sofia
+531;08/12/2026;f9e5e36;Actualizacion de dependencias Gestor.cpp;App.java;sofia
+532;26/02/2026;8d5a204;Optimizacion de codigo index.html;App.java;leyla
+533;05/06/2024;2b570b4;Correccion de bug en modulo Database.sql;App.java;maria
+534;09/03/2025;ab831ca;Actualizacion de dependencias index.html;App.java;luis
+535;18/05/2025;9497af3;Optimizacion de codigo App.java;index.html;juan
+536;17/12/2025;7f1f75b;Refactorizacion de App.java;Utils.h;sofia
+537;25/06/2024;e9118cc;Refactorizacion de Gestor.cpp;App.java;michael
+538;06/04/2024;2cfeac9;Correccion de bug en modulo index.html;Database.sql;leyla
+539;28/08/2024;f06792b;Se agrega nueva vista Gestor.cpp;main.cpp;luis
+540;09/06/2024;2d8242b;Se agrega nueva vista Gestor.cpp;Database.sql;luis
+541;24/06/2024;c47c181;Actualizacion de dependencias main.cpp;Gestor.cpp;pedro
+542;11/05/2026;3e402fc;Refactorizacion de Gestor.cpp;Gestor.cpp;maria
+543;04/07/2025;c478763;Refactorizacion de Login.h;main.cpp;leyla
+544;03/11/2024;60026fa;Optimizacion de codigo App.java;App.java;leyla
+545;08/11/2024;84d7899;Actualizacion de dependencias style.css;Utils.h;maria
+546;20/03/2026;d9d8509;Se agrega nueva vista Gestor.cpp;style.css;valeria
+547;19/05/2026;da3932f;Actualizacion de dependencias style.css;main.cpp;maria
+548;28/11/2026;02e2a5e;Refactorizacion de Database.sql;Login.h;ana
+549;15/04/2025;e283b77;Se agrega nueva vista Database.sql;App.java;sofia
+550;19/11/2024;b7d8264;Se agrega nueva vista Gestor.cpp;Login.h;carlos
+551;17/12/2024;1bed815;Refactorizacion de Database.sql;App.java;ana
+552;12/08/2024;da63eea;Se agrega nueva vista Login.h;Login.h;leyla
+553;06/12/2026;e8d26d1;Optimizacion de codigo Utils.h;Database.sql;valeria
+554;07/09/2026;a1b14c2;Actualizacion de dependencias App.java;Login.h;pedro
+555;08/10/2025;30e35b9;Optimizacion de codigo index.html;App.java;ana
+556;10/01/2025;a3e4d23;Se agrega nueva vista style.css;Gestor.cpp;sofia
+557;27/04/2026;2e0572d;Actualizacion de dependencias Gestor.cpp;Utils.h;luis
+558;12/11/2024;7fa3899;Se agrega nueva vista index.html;Utils.h;michael
+559;13/07/2026;127e591;Refactorizacion de Gestor.cpp;style.css;maria
+560;17/02/2025;35b86b0;Refactorizacion de index.html;App.java;michael
+561;26/06/2024;8e8caff;Refactorizacion de Database.sql;Utils.h;maria
+562;16/07/2024;1b11d7c;Actualizacion de dependencias Utils.h;Gestor.cpp;leyla
+563;12/03/2025;79ee742;Correccion de bug en modulo App.java;Utils.h;luis
+564;28/09/2024;791f515;Actualizacion de dependencias index.html;index.html;carlos
+565;04/11/2025;e088deb;Actualizacion de dependencias Login.h;style.css;juan
+566;15/08/2024;2d4aef3;Correccion de bug en modulo Utils.h;index.html;carlos
+567;27/09/2024;3093660;Correccion de bug en modulo style.css;Database.sql;maria
+568;18/05/2024;286a8d6;Correccion de bug en modulo Utils.h;main.cpp;ana
+569;22/07/2026;0d6bc88;Se agrega nueva vista App.java;main.cpp;luis
+570;03/11/2026;907f8a0;Se agrega nueva vista Gestor.cpp;Gestor.cpp;maria
+571;18/09/2024;2fb0061;Optimizacion de codigo index.html;Login.h;juan
+572;25/02/2026;0ceba99;Optimizacion de codigo Gestor.cpp;main.cpp;pedro
+573;09/11/2024;bf7656a;Refactorizacion de Gestor.cpp;main.cpp;michael
+574;11/07/2026;3a13a1a;Optimizacion de codigo main.cpp;Login.h;michael
+575;07/12/2025;1ec52f9;Se agrega nueva vista Database.sql;Gestor.cpp;maria
+576;22/09/2024;0cf2ad3;Actualizacion de dependencias Login.h;Utils.h;pedro
+577;26/02/2024;de09406;Se agrega nueva vista App.java;Gestor.cpp;ana
+578;23/12/2024;c765fc6;Actualizacion de dependencias Utils.h;Login.h;carlos
+579;15/03/2025;c7e299e;Actualizacion de dependencias index.html;Gestor.cpp;michael
+580;02/08/2024;d3d0429;Correccion de bug en modulo Utils.h;Database.sql;juan
+581;27/03/2026;14556f1;Optimizacion de codigo App.java;Login.h;ana
+582;09/10/2026;1eb7567;Actualizacion de dependencias Utils.h;Database.sql;luis
+583;14/03/2024;138a2d4;Refactorizacion de main.cpp;Database.sql;ana
+584;01/07/2024;69e652f;Actualizacion de dependencias Utils.h;main.cpp;sofia
+585;11/03/2024;69dd9e0;Optimizacion de codigo Database.sql;Database.sql;luis
+586;28/03/2026;095a964;Actualizacion de dependencias App.java;style.css;pedro
+587;02/05/2025;dbedb41;Refactorizacion de main.cpp;Database.sql;maria
+588;02/08/2024;6766a5c;Correccion de bug en modulo main.cpp;Utils.h;leyla
+589;17/12/2024;86bfa48;Optimizacion de codigo Database.sql;style.css;carlos
+590;13/08/2025;50af771;Actualizacion de dependencias style.css;main.cpp;pedro
+591;24/06/2025;c86cf7a;Se agrega nueva vista Utils.h;App.java;leyla
+592;20/11/2025;c6c0153;Optimizacion de codigo index.html;Database.sql;michael
+593;09/11/2024;455e5bf;Correccion de bug en modulo Gestor.cpp;Utils.h;luis
+594;12/10/2026;edd6d04;Refactorizacion de Gestor.cpp;Database.sql;ana
+595;20/03/2026;d337cf3;Correccion de bug en modulo main.cpp;Gestor.cpp;carlos
+596;26/09/2024;3f255aa;Correccion de bug en modulo main.cpp;App.java;luis
+597;20/08/2026;8e0b7b8;Correccion de bug en modulo style.css;main.cpp;valeria
+598;06/09/2025;78428b1;Se agrega nueva vista Login.h;App.java;valeria
+599;24/02/2024;a5d1e62;Actualizacion de dependencias Utils.h;Database.sql;sofia

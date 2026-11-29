@@ -14,10 +14,6 @@
 using namespace Utils;
 using namespace std;
 
-// =========================================================
-// FUNCIONES AUXILIARES
-// =========================================================
-
 string leerTextoEn(int x, int y, const string& placeholder, int maxCaracteres = 30) {
     string texto = "";
     ConsoleHelpers::mostrarCursor(true);
@@ -329,7 +325,77 @@ void dibujarDashboardRamas(Repositorio* repo) {
         return false;
         });
 }
+//
+void dibujarDashboardArchivos(Repositorio* repo, int paginaActual = 0) {
+    VistaMenu::dibujarTituloPanel("ARCHIVOS", "Arbol Binario Balanceado (AVL) - O(log n)");
 
+    Pantalla::dibujarMatriz(Vistas::iconoArbol, 150, 5);
+
+    int cantArchivos = repo->getArbolArchivos()->getCantidadNodos();
+    int alturaArbol = repo->getArbolArchivos()->getAltura();
+
+    dibujarTarjetaMatriz(45, 5, "TOTAL ARCHIVOS", to_string(cantArchivos), Cian);
+    dibujarTarjetaMatriz(71, 5, "ALTURA DEL ARBOL", to_string(alturaArbol), Amarillo);
+    dibujarTarjetaMatriz(97, 5, "BALANCE", "AVL: OK", Verde);
+
+    Pantalla::dibujarMatriz(Vistas::barraTablaPR, 45, 12);
+    Pantalla::escribirEn(47, 13, "ARCHIVO", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(80, 13, "TAMANIO", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(93, 13, "ESTADO", Amarillo, ColorFondo2);
+
+    for (int f = 16; f < 36; f++) {
+        Pantalla::escribirEn(45, f, string(64, ' '), Blanco, ColorFondo1);
+    }
+
+    if (repo->getArbolArchivos()->estaVacio()) {
+        Pantalla::escribirEn(47, 17, "No hay archivos en el repositorio.", Lila, ColorFondo1);
+        Pantalla::escribirEn(47, 19, "Presione 'Crear Nuevo Archivo' para empezar.", ColorFondo3, ColorFondo1);
+        return;
+    }
+
+    Archivo* listaCompleta[500];
+    int totalN = repo->getArbolArchivos()->obtenerArchivosInOrden(listaCompleta, 500);
+
+    int archivosPorPagina = 9;
+    int totalPaginas = (totalN + archivosPorPagina - 1) / archivosPorPagina;
+
+    if (paginaActual >= totalPaginas) paginaActual = totalPaginas - 1;
+    if (paginaActual < 0) paginaActual = 0;
+
+    int inicio = paginaActual * archivosPorPagina;
+    int fin = min(inicio + archivosPorPagina, totalN);
+
+    int yRow = 16;
+    for (int i = inicio; i < fin; i++) {
+        Color fondoFila = ((i - inicio) % 2 == 0) ? ColorFondo1 : ColorFondo2;
+
+        Pantalla::escribirEn(47, yRow, Pantalla::rellenar(listaCompleta[i]->getNombre(), 30), Blanco, fondoFila);
+
+        string tamanioStr = to_string(listaCompleta[i]->getTamanio()) + " bytes";
+        Pantalla::escribirEn(80, yRow, Pantalla::rellenar(tamanioStr, 10), Cian, fondoFila);
+        Pantalla::escribirEn(93, yRow, Pantalla::centrar("OK", 8), Verde, fondoFila);
+
+        yRow += 2;
+    }
+
+    string textoPag = "Pagina " + to_string(paginaActual + 1) + " de " + to_string(totalPaginas);
+    Pantalla::escribirEn(45, 36, Pantalla::centrar(textoPag, 64), Amarillo, ColorFondo1);
+
+    if (totalPaginas > 1) {
+        Pantalla::escribirEn(45, 37, Pantalla::centrar("Usa las flechas ARRIBA/ABAJO para navegar", 64), Lila, ColorFondo1);
+    }
+}
+
+void dibujarFormularioArchivo() {
+    int x = 111;
+    int y = 12;
+
+    Pantalla::dibujarMatriz(Vistas::panelFormularioCorto, x, y);
+    Pantalla::escribirEn(x + 3, y + 2, "NOMBRE DEL ARCHIVO:", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 5, "CONTENIDO (opcional):", Amarillo, ColorFondo2);
+    Pantalla::escribirEn(x + 3, y + 10, Pantalla::centrar("CREAR ARCHIVO (AVL)", 32), ColorFondo1, Rosa);
+}
+//
 void dibujarFormularioRama() {
     int x = 111;
     int y = 12;
@@ -363,8 +429,6 @@ void dibujarPanelIntegrantes() {
 }
 
 // =========================================================
-// CLASE GESTOR REPOSITORIO
-// =========================================================
 
 class GestorRepositorio {
 private:
@@ -381,6 +445,7 @@ private:
     void menuPullRequests();
     void menuNotificaciones();
     void menuRamas();
+    void menuArchivos();
 
     PullRequest* obtenerPRPorIndice(int indice);
 
@@ -389,19 +454,19 @@ public:
         Usuario* admin = new Usuario(1, "29/09/2026", "admin_root", "admin@gmail.com", "Administrador Principal", "29/09/2026");
         repo = new Repositorio(100, "29/09/2026", 1, "Proyecto_EDA", "Repositorio Central", true, admin);
         GestorArchivos::cargarDatos(repo);
+
+        ConsoleHelpers::habilitarANSI();
+        ConsoleHelpers::fillBackgroundRGB(ColorFondo1);
     }
 
     ~GestorRepositorio() {
         delete repo;
     }
 
-    void mostrarLogo();
     void mostrarMenuGeneral();
     void ejecutar();
 };
 
-// =========================================================
-// IMPLEMENTACION DE METODOS
 // =========================================================
 
 void GestorRepositorio::ejecutar() {
@@ -409,8 +474,6 @@ void GestorRepositorio::ejecutar() {
 
     while (!salir) {
         cin.clear();
-        cin.ignore(1000, '\n');
-        system("cls");
 
         usuarioActual = VistaLogin::pedirCredenciales(usuarios);
         if (usuarioActual == nullptr) break;
@@ -429,6 +492,7 @@ void GestorRepositorio::ejecutar() {
                     { "Pull Requests",       3 },
                     { "Notificaciones",      4 },
                     { "Ramas",               5 },
+                    { "Archivos (AVL)",      10 },
                     { "Guardar Datos",       6 },
                     { "Generar Dataset",     7, usuarioActual->getRol() == "Administrador" },
                     { "Cerrar Sesion",       8 },
@@ -462,6 +526,7 @@ void GestorRepositorio::ejecutar() {
             case 9:
                 _getch();
                 break;
+            case 10: menuArchivos(); break;
             case 0:
                 cout << "\nSaliendo del sistema... bye bye!\n";
                 salir = true;
@@ -1010,7 +1075,170 @@ PullRequest* GestorRepositorio::obtenerPRPorIndice(int indice) {
     return aux ? aux->getDato() : nullptr;
 }
 
-void GestorRepositorio::mostrarLogo() {}
+//
+void GestorRepositorio::menuArchivos() {
+    int accion = -1;
+    do {
+        accion = VistaMenu::ejecutarSubMenu(
+            usuarioActual->getUsername(),
+            usuarioActual->getRol(),
+            {
+                { "Listar Archivos (InOrden)", 1 },
+                { "Crear Nuevo Archivo",       2 },
+                { "Buscar Archivo",            3 },
+                { "Eliminar Archivo",          4 },
+                { "Ver Estructura del Arbol",  5 },
+                { "Contar Archivos por Extension", 6 },
+                { "Buscar por Contenido",          7 },
+                { "Volver al Menu",            0 }
+            },
+            [this]() {
+                dibujarDashboardArchivos(this->repo);
+                dibujarFormularioArchivo();
+            }
+        );
+
+        Pantalla::escribirEn(45, 38, string(90, ' '), Blanco, ColorFondo1);
+
+        switch (accion) {
+        case 1: {
+
+            int pagina = 0;
+            bool salirLista = false;
+
+            while (!salirLista) {
+                dibujarDashboardArchivos(this->repo, pagina);
+                dibujarFormularioArchivo();
+
+                int tecla = _getch();
+
+                if (tecla == 0 || tecla == 224) {
+                    tecla = _getch();
+                    if (tecla == 72) {
+                        if (pagina > 0) pagina--;
+                    }
+                    else if (tecla == 80) {
+                        pagina++;
+                    }
+                }
+                else {
+                    salirLista = true;
+                }
+            }
+
+            Pantalla::escribirEn(45, 36, string(64, ' '), Blanco, ColorFondo1);
+            Pantalla::escribirEn(45, 37, string(64, ' '), Blanco, ColorFondo1);
+            dibujarDashboardArchivos(this->repo, 0);
+            break;
+        }
+        case 2: {
+            int x = 114;
+            int y = 12;
+
+            string nombre = leerTextoEn(x, y + 3, "main.cpp", 30);
+            if (nombre.empty()) break;
+
+            string contenido = leerTextoEn(x, y + 6, "// codigo...", 30);
+
+            Archivo* a = new Archivo(nombre, contenido);
+            if (repo->agregarArchivo(a)) {
+                Pantalla::escribirEn(45, 38,
+                    ">>> Archivo '" + nombre + "' insertado en el AVL.",
+                    Verde, ColorFondo1);
+            }
+            else {
+                delete a;
+                Pantalla::escribirEn(45, 38,
+                    "[!] Ya existe un archivo con ese nombre.",
+                    Rosa, ColorFondo1);
+            }
+            _getch();
+            break;
+        }
+        case 3: {
+            int x = 114;
+            int y = 12;
+            string nombre = leerTextoEn(x, y + 3, "Nombre a buscar...", 30);
+            if (nombre.empty()) break;
+
+            Archivo* a = repo->buscarArchivo(nombre);
+            if (a != nullptr) {
+                Pantalla::escribirEn(45, 38,
+                    ">>> [OK] Encontrado: " + a->toString(),
+                    Verde, ColorFondo1);
+            }
+            else {
+                Pantalla::escribirEn(45, 38,
+                    "[!] No se encontro '" + nombre + "'.",
+                    Rosa, ColorFondo1);
+            }
+            _getch();
+            break;
+        }
+        case 4: {
+            int x = 114;
+            int y = 12;
+            string nombre = leerTextoEn(x, y + 3, "Nombre a eliminar...", 30);
+            if (nombre.empty()) break;
+
+            if (repo->eliminarArchivo(nombre)) {
+                Pantalla::escribirEn(45, 38,
+                    ">>> Archivo '" + nombre + "' eliminado y AVL re-balanceado.",
+                    Verde, ColorFondo1);
+            }
+            else {
+                Pantalla::escribirEn(45, 38,
+                    "[!] No se encontro '" + nombre + "'.",
+                    Rosa, ColorFondo1);
+            }
+            _getch();
+            break;
+        }
+        case 5: {
+            for (int f = 12; f < 36; f++) {
+                Pantalla::escribirEn(45, f, string(110, ' '), Blanco, ColorFondo1);
+            }
+
+            Pantalla::escribirEn(45, 12, "ESTRUCTURA VISUAL DEL ARBOL AVL:", Amarillo, ColorFondo1);
+            Pantalla::escribirEn(45, 13, "Presiona cualquier tecla para volver...", Lila, ColorFondo1);
+
+            if (repo->getArbolArchivos()->estaVacio()) {
+                Pantalla::escribirEn(45, 16, "[!] El arbol esta vacio.", Rosa, ColorFondo1);
+            }
+            else {
+                repo->getArbolArchivos()->dibujarArbolEnPantalla(110, 18, 70);
+            }
+
+            _getch();
+
+            dibujarDashboardArchivos(this->repo);
+            dibujarFormularioArchivo();
+            break;
+        }
+        case 6: {
+            string ext = leerTextoEn(114, 15, ".cpp", 10);
+            if (!ext.empty()) {
+                int cant = repo->getArbolArchivos()->contarArchivosPorExtension(ext);
+                Pantalla::escribirEn(45, 38, ">>> Hay " + to_string(cant) + " archivos con extension " + ext, Verde, ColorFondo1);
+            }
+            _getch();
+            break;
+        }
+        case 7: {
+            string palabra = leerTextoEn(114, 15, "main", 30);
+            if (!palabra.empty()) {
+                Archivo* resultados[50];
+                int n = repo->getArbolArchivos()->buscarArchivosConPalabra(palabra, resultados);
+                Pantalla::escribirEn(45, 38, ">>> " + to_string(n) + " archivos contienen '" + palabra + "'", Verde, ColorFondo1);
+            }
+            _getch();
+            break;
+        }
+
+        }
+    } while (accion != 0);
+}
+
 void GestorRepositorio::mostrarMenuGeneral() {}
 bool GestorRepositorio::tieneRol(const string& rol1, const string& rol2) { return true; }
 void GestorRepositorio::accesoDenegado() {}

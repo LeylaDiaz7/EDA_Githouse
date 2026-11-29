@@ -102,7 +102,21 @@ public:
             archRamas.close();
             cout << " [OK] ramas.txt guardado.\n";
         }
+
+        ofstream archArchivos("archivos.txt");
+        if (archArchivos.is_open()) {
+            Archivo* lista[100];
+            int n = repo->getArbolArchivos()->obtenerArchivosInOrden(lista, 100);
+            for (int i = 0; i < n; i++) {
+                archArchivos << lista[i]->getNombre() << ";"
+                    << lista[i]->getContenido() << "\n";
+            }
+            archArchivos.close();
+            cout << " [OK] archivos.txt guardado (" << n << " archivos).\n";
+        }
+
         cout << endl;
+
     }
 
     static void cargarDatos(Repositorio* repo) {
@@ -210,6 +224,23 @@ public:
             }
             archRamas.close();
             cout << " [OK] " << cont << " ramas detectadas (no se restauran objetos complejos).\n";
+        }
+
+        ifstream archArchivos("archivos.txt");
+        if (archArchivos.is_open()) {
+            int cont = 0;
+            while (getline(archArchivos, linea)) {
+                stringstream ss(linea);
+                string nombre, contenido;
+                getline(ss, nombre, ';');
+                getline(ss, contenido, ';');
+                if (!nombre.empty()) {
+                    repo->agregarArchivo(new Archivo(nombre, contenido));
+                    cont++;
+                }
+            }
+            archArchivos.close();
+            cout << " [OK] " << cont << " archivos restaurados en AVL.\n";
         }
 
         cout << endl;

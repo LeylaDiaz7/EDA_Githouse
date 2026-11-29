@@ -32,18 +32,20 @@ public:
 
         string usuariosNombres[] = { "michael", "leyla", "valeria", "juan", "carlos", "ana", "luis", "maria", "pedro", "sofia" };
         string archivos[] = { "main.cpp", "Utils.h", "Gestor.cpp", "Login.h", "index.html", "style.css", "App.java", "Database.sql" };
-        string etiquetas[] = { "Bug", "Mejora", "Documentacion", "Urgente", "Testing", "Diseño" };
+        string etiquetas[] = { "Bug", "Mejora", "Documentacion", "Urgente", "Testing", "Diseno" };
         string mensajesCommit[] = { "Correccion de bug en modulo", "Optimizacion de codigo", "Refactorizacion de", "Actualizacion de dependencias", "Se agrega nueva vista" };
         string titulosPR[] = { "Feature: Login module", "Bugfix: Null pointer exception", "Hotfix: DB Crash", "Docs: Update readme", "Refactor: Cleanup UI" };
         string ramasNombres[] = { "main", "develop", "feature/auth", "bugfix/ui", "hotfix/v1.1", "feature/dataset" };
 
         cout << "\n>>> [GeneradorDataset] Iniciando inyeccion masiva de datos...\n";
 
+        // 1. Poblar ramas
         for (int i = 0; i < 6; i++) {
             Rama* r = new Rama(i + 1, generarFecha(), ramasNombres[i]);
             repo->getRamas()->insertar(r);
         }
 
+        // 2. Poblar commits
         for (int i = 0; i < cantCommits; i++) {
             string userStr = usuariosNombres[rand() % 10];
             Usuario* autor = new Usuario(i + 1000, generarFecha(), userStr, userStr + "@mail.com", "Developer " + userStr, generarFecha());
@@ -55,6 +57,7 @@ public:
             repo->agregarCommit(c);
         }
 
+        // 3. Poblar issues
         for (int i = 0; i < cantIssues; i++) {
             string titulo = "Issue autogenerado #" + to_string(rand() % 9999);
             string desc = "Se detecto un comportamiento inesperado en produccion.";
@@ -65,6 +68,7 @@ public:
             repo->agregarIssue(issue);
         }
 
+        // 4. Poblar Pull Requests
         for (int i = 0; i < cantPRs; i++) {
             string titulo = titulosPR[rand() % 5] + " #" + to_string(rand() % 1000);
             string rO = ramasNombres[rand() % 6];
@@ -81,10 +85,30 @@ public:
             repo->agregarPullRequest(pr);
         }
 
+        // 5. POBLAR EL ARBOL AVL CON ARCHIVOS
+        string archivosDataset[] = {
+            "api_v1.py", "server.js", "styles.css", "index.html",
+        "database.sql", "script.sh", "main.java", "utils.py",
+        "config.yml", "auth.cpp", "router.go", "models.py",
+        "views.js", "test_main.cpp", "README.md"
+        };
+
+        int totalArchivos = sizeof(archivosDataset) / sizeof(archivosDataset[0]);
+
+        for (int i = 0; i < 15; i++) {
+            string nombreArch = archivosDataset[i];
+            string contenido = "// Codigo generado para " + nombreArch;
+
+            Archivo* a = new Archivo(nombreArch, contenido);
+            repo->agregarArchivo(a);
+        }
+
+        // Resumen
         cout << ">>> [OK] Dataset generado exitosamente.\n";
         cout << "    - Commits inyectados: " << cantCommits << "\n";
         cout << "    - Issues inyectados: " << cantIssues << "\n";
         cout << "    - Pull Requests inyectados: " << cantPRs << "\n";
+        cout << "    - Archivos insertados en AVL: " << totalArchivos << "\n";
         system("pause");
     }
 };

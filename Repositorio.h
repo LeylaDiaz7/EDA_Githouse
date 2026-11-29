@@ -15,6 +15,8 @@
 #include "Cola.h"
 #include "HashTable.h" 
 #include "Utils.h"
+#include "ArbolAVL.h"
+#include "Archivo.h"
 
 using namespace std;
 using namespace Utils;
@@ -28,10 +30,13 @@ private:
     Usuario* dueno;
     ListaSimple<Issue*>* issues;
     Pila<Commit*>* commits;
-    HashTable<string, Commit*>* tablaCommits; // <-- Atributo añadido para búsquedas O(1) de commits[cite: 2]
+    HashTable<string, Commit*>* tablaCommits;
     ListaDoble<PullRequest*>* pullRequests;
     Cola<Notificacion*>* notificaciones;
     ListaCircular<Rama*>* ramas;
+    
+    ArbolAVL<Archivo>* arbolArchivos;
+    ArbolAVL<Issue>* arbolIssues;
 
 public:
     Repositorio(int idEntidad, string fechaCreacion, int idRepo, string nombre,
@@ -44,41 +49,50 @@ public:
         this->dueno = dueno;
         this->issues = new ListaSimple<Issue*>();
         this->commits = new Pila<Commit*>();
-        this->tablaCommits = new HashTable<string, Commit*>(100); // <-- Inicializado
+        this->tablaCommits = new HashTable<string, Commit*>(100);
         this->pullRequests = new ListaDoble<PullRequest*>();
         this->notificaciones = new Cola<Notificacion*>();
         this->ramas = new ListaCircular<Rama*>();
+        this->arbolArchivos = new ArbolAVL<Archivo>();
+        this->arbolIssues = new ArbolAVL<Issue>();
     }
 
     ~Repositorio() {
         delete issues;
         delete commits;
-        delete tablaCommits; // <-- Liberación de memoria añadida
+        delete tablaCommits;
         delete pullRequests;
         delete notificaciones;
         delete ramas;
+        delete arbolArchivos;
+        delete arbolIssues;
     }
 
     Usuario* getDueno() { return dueno; }
     ListaCircular<Rama*>* getRamas() { return ramas; }
     Pila<Commit*>* getCommits() { return commits; }
-    HashTable<string, Commit*>* getTablaCommits() { return tablaCommits; } // <-- Getter añadido
+    HashTable<string, Commit*>* getTablaCommits() { return tablaCommits; }
     Cola<Notificacion*>* getNotificaciones() { return notificaciones; }
     ListaSimple<Issue*>* getIssues() { return issues; }
     ListaDoble<PullRequest*>* getPullRequests() { return pullRequests; }
+    ArbolAVL<Issue>* getArbolIssues() { return arbolIssues; }
 
     void agregarIssue(Issue* i) {
         issues->insertar(i);
+
+        arbolIssues->insertar(i, [](Issue* x, Issue* y) {
+            return x->getPrioridad() > y->getPrioridad(); // Mayor prioridad primero
+            });
+
         cout << "Issue agregado correctamente.\n";
     }
 
     void agregarCommit(Commit* c) {
         commits->push(c);
-        tablaCommits->insertar(c->getHash(), c); // <-- Se guarda simultáneamente en la tabla hash[cite: 2]
+        tablaCommits->insertar(c->getHash(), c);
         cout << "Commit apilado y guardado en Hash Table correctamente.\n";
     }
 
-    // Nuevo método para aprovechar la estructura Hash[cite: 2, 4]
     Commit* buscarCommitPorHash(string hash) {
         return tablaCommits->buscar(hash);
     }
@@ -205,4 +219,35 @@ public:
         cout << " Total de commits: " << commits->getLongitud() << endl;
         cout << " " << string(100, '-') << endl;
     }
+
+    ArbolAVL<Archivo>* getArbolArchivos() { return arbolArchivos; }
+
+    bool agregarArchivo(Archivo* a) {
+        bool ok = arbolArchivos->insertar(a, [](Archivo* x, Archivo* y) {
+            return x->getNombre() < y->getNombre();
+            });
+        if (ok) cout << "Archivo '" << a->getNombre() << "' insertado en el Arbol AVL.\n";
+        else    cout << "[!] Ya existe un archivo con ese nombre.\n";
+        return ok;
+    }
+
+    Archivo* buscarArchivo(string nombre) {
+        Archivo temp(nombre, "");
+        return arbolArchivos->buscar(&temp, [](Archivo* x, Archivo* y) {
+            return x->getNombre() < y->getNombre();
+            });
+    }
+
+    bool eliminarArchivo(string nombre) {
+        Archivo temp(nombre, "");
+        Archivo* eliminado = arbolArchivos->eliminar(&temp, [](Archivo* x, Archivo* y) {
+            return x->getNombre() < y->getNombre();
+            });
+        if (eliminado) {
+            delete eliminado;
+            return true;
+        }
+        return false;
+    }
+
 };
